@@ -1,6 +1,7 @@
 """Portable build checks without game data or network access."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,17 @@ import build
 
 
 class BuildTests(unittest.TestCase):
+    def test_lock_with_custom_default_index(self):
+        uv = os.environ.get("UV") or shutil.which("uv")
+        if not uv:
+            self.skipTest("uv is not available")
+        result = subprocess.run(
+            [uv, "lock", "--check", "--offline", "--python", sys.executable,
+             "--default-index", "https://mirror.invalid/simple"],
+            cwd=build.ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_builder_without_test_files(self):
         argv = ["build.py", "angel2", "--game", str(build.ROOT)]
         with patch.object(build, "HAS_TESTS", False), patch.object(sys, "argv", argv):
