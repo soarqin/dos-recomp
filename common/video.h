@@ -284,6 +284,11 @@ uint8_t port_in8(CPU *c, uint16_t port) {
             return seed >> 16;
         }
     }
+#ifdef DOS_PORT_READ
+    uint8_t value;
+    if (DOS_PORT_READ(port, &value))
+        return value;
+#endif
     return sound_read(port);
 }
 uint16_t port_in16(CPU *c, uint16_t p) { return port_in8(c, p) | (port_in8(c, p + 1) << 8); }

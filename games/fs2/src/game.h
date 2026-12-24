@@ -1,0 +1,15 @@
+#define GAME_TITLE "古大陸物語 II"
+#define GAME_ID "FS2"
+#define GAME_ARCHIVE "TITLE.GEM"
+#define IMAGE_COUNT 2
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1200
+#define DOS_TICKS_PER_MS 4
+#define DOS_REUSE_MEMORY
+#define DOS_READONLY_ASSETS
+#define DOS_EMS_DEVICE
+#define DOS_INTERRUPT_HOOK
+#define DOS_VGA_70HZ
+#define VGA_EGA_PALETTE 1
