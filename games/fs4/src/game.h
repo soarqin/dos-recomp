@@ -1,0 +1,16 @@
+#define GAME_TITLE "古大陸物語 IV"
+#define GAME_ID "FS4"
+#define GAME_ARCHIVE "CD/FS4.CUE"
+#define IMAGE_COUNT 5
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1200
+#define DOS_TICKS_PER_MS 4
+#define DOS_REUSE_MEMORY
+#define DOS_READONLY_ASSETS
+#define DOS_EMS_DEVICE
+#define DOS_CDROM 1
+#define DOS_CD_AUDIO 1
+#define DOS_VGA_70HZ
+#define VGA_EGA_PALETTE 1
