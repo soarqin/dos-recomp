@@ -32,6 +32,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [魔界之泉 外传 ～动乱的魔都～](games/gse/README.md) | `gse` | [Changelog](games/gse/CHANGELOG.md) | [81.13%](games/gse/docs/port.md#coverage) | 100% | Complete |
 | [Lords of Ancient Kingdom (古文明霸王传)](games/loak/README.md) | `loak` | [Changelog](games/loak/CHANGELOG.md) | [38.51%](games/loak/docs/port.md#coverage) | 100% | Complete |
 | [天晴傳](games/orfd/README.md) | `orfd` | [Changelog](games/orfd/CHANGELOG.md) | [73.39%](games/orfd/docs/port.md#coverage) | 100% | Complete |
+| [Farland Story V (古大陆物语5)](games/fs5/README.md) | `fs5` | [Changelog](games/fs5/CHANGELOG.md) | [40.18%](games/fs5/docs/port.md#coverage) | 100% | Complete |
 | [Farland Story IV (古大陆物语4)](games/fs4/README.md) | `fs4` | [Changelog](games/fs4/CHANGELOG.md) | [49.21%](games/fs4/docs/port.md#coverage) | 100% | Complete |
 | [Farland Story II (古大陆物语2)](games/fs2/README.md) | `fs2` | [Changelog](games/fs2/CHANGELOG.md) | [50.40%](games/fs2/docs/port.md#coverage) | 100% | Complete |
 | [Hiōden II (绯王传2)](games/hio2/README.md) | `hio2` | [Changelog](games/hio2/CHANGELOG.md) | [76.15%](games/hio2/docs/port.md#coverage) | 100% | Complete |
