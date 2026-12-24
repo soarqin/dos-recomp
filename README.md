@@ -51,6 +51,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [阿曼尼斯开国启示录：革命](games/amakh/README.md) | `amakh` | [Changelog](games/amakh/CHANGELOG.md) | [70.29%](games/amakh/docs/port.md#coverage) | 100% | Complete |
 | [Dune (沙丘魔堡)](games/dune/README.md) | `dune` | [Changelog](games/dune/CHANGELOG.md) | [70.70%](games/dune/docs/port.md#coverage) | 100% | Complete |
 | [嬉笑春秋](games/xxwar/README.md) | `xxwar` | [Changelog](games/xxwar/CHANGELOG.md) | [49.31%](games/xxwar/docs/port.md#coverage) | 100% | Complete |
+| [Farland Story (古大陆物语)](games/fs1/README.md) | `fs1` | [Changelog](games/fs1/CHANGELOG.md) | [57.81%](games/fs1/docs/port.md#coverage) | 100% | Complete |
 
 [Windows x64 coverage](docs/build.md#guest-block-coverage) counts each eligible DOS block once. Gameplay measures normal starts and menu-loaded saves in `--verify --coverage`. The all-tests figure also includes special entries and DOS path comparisons. The [startup survey](docs/build.md#startup-and-save-survey) explains how restored programs affect the percentages. The [long replay survey](docs/build.md#long-replay-survey) compares gameplay before and after extending the tests. **Complete** means the remaining gaps are hard to reach with prepared saves and normal input.
 
