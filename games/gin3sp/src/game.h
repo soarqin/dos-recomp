@@ -1,0 +1,11 @@
+#define GAME_TITLE "銀河英雄傳說 III SP"
+#define GAME_ID "GIN3SP"
+#define GAME_ARCHIVE "GRAPH.IMG"
+#define IMAGE_COUNT 4
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define VGA_TOP_MARGIN (module == 1 ? 0 : 40)
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1200
+#define DOS_REUSE_MEMORY 1
+#define DOS_READONLY_ASSETS 1

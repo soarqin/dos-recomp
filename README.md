@@ -18,6 +18,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Taikou Risshiden (太阁立志传)](games/taikou/README.md) | `taikou` | [Changelog](games/taikou/CHANGELOG.md) | [51.30%](games/taikou/docs/port.md#coverage) | 100% | Complete |
 | [Richman 2 (大富翁 2)](games/rich2/README.md) | `rich2` | [Changelog](games/rich2/CHANGELOG.md) | [68.01%](games/rich2/docs/port.md#coverage) | 100% | Complete |
 | [Richman 3 (大富翁 3)](games/rich3/README.md) | `rich3` | [Changelog](games/rich3/CHANGELOG.md) | [68.23%](games/rich3/docs/port.md#extended-replay-coverage) | 100% | Complete |
+| [Legend of the Galactic Heroes III SP (银河英雄传说 III SP)](games/gin3sp/README.md) | `gin3sp` | [Changelog](games/gin3sp/CHANGELOG.md) | [75.44%](games/gin3sp/docs/port.md#coverage) | 100% | Complete |
 | [Legend of the Galactic Heroes IV EX (银河英雄传说 IV EX)](games/gin4ex/README.md) | `gin4ex` | [Changelog](games/gin4ex/CHANGELOG.md) | [52.88%](games/gin4ex/docs/checkpoints.md#extended-coverage) | 100% | Complete |
 | [Romance of the Three Kingdoms IV with Power Up Kit (三国志 IV 威力加强版)](games/san4pk/README.md) | `san4pk` | [Changelog](games/san4pk/CHANGELOG.md) | [53.14%](games/san4pk/docs/port.md#extended-coverage) | 100% | Complete |
 | [The Legend of Heroes III: The White Witch (英雄传说 III 白发魔女)](games/ed3/README.md) | `ed3` | [Changelog](games/ed3/CHANGELOG.md) | [75.18%](games/ed3/docs/port.md#reading-the-block-results) | 100% | Complete · [83.57% in extended survey](games/ed3/docs/uncovered.md) |

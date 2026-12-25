@@ -3,6 +3,10 @@
 This log covers the build system, project architecture and shared code in `common/`.
 The [game table](README.md#description) links to each port's own changelog.
 
+## [Unreleased]
+
+- Added an optional row address hook for planar VGA output. GIN3SP uses it to display the scrolling credits across a split screen.
+
 ## [0.1.1] - 2026-12-21
 
 - Fixed a startup error when uv uses a custom default package index. The desktop builder and command-line launcher now recognize the PyPI packages in `uv.lock` without requiring a lockfile update.

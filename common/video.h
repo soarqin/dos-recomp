@@ -342,7 +342,10 @@ static void render_screen(void) {
         memset(pixels, 0, sizeof pixels);
     }
 #endif
-    for (int y = top; y < SCREEN_HEIGHT - top; y++)
+    for (int y = top; y < SCREEN_HEIGHT - top; y++) {
+#ifdef DOS_PLANAR_ROW
+        at = DOS_PLANAR_ROW(y, at);
+#endif
         for (int x = left; x < SCREEN_WIDTH - left; x += 8, at++) {
             for (int k = 0; k < 8; k++) {
                 int color = 0;
@@ -351,6 +354,7 @@ static void render_screen(void) {
                 pixels[y][x + k] = rgb[color];
             }
         }
+    }
 }
 
 static const void *render(int *width, int *height) {
