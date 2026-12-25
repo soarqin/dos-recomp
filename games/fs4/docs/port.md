@@ -74,4 +74,4 @@ These are groups of unvisited blocks from `uncovered.md`. Addresses are guest CS
 
 ### Reusable code review
 
-The generator uses the existing pcrecomp loader, relocation helpers, switch recognition and block lifter. The callbacks, EMS font exception, resource format and stage tables remain local to this port. No pcrecomp changes were needed.
+The generator uses the pcrecomp loader, relocation helpers and block lifter. Its 27 sparse switches use the [shared recognizer](../../../docs/build.md#switch-discovery-and-dos4gw-dispatch). The callbacks, EMS font exception, resource format and stage tables remain local to this port.

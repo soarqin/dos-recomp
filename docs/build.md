@@ -281,3 +281,17 @@ The survey above used pcrecomp `49c23867de677a25996ab5f921de4f1bc70ea10e`. The [
 The change passed 32 disassembly tests and 53 lifting tests. The generator comparison reproduced 117 files across 14 games byte for byte. On Windows x64, the coverage and regular suites for High Reward and [JXQY](../games/jxqy/docs/port.md#coverage) reproduced the survey results. The ordered block inventories, 98 replay bitmaps, DOS comparison reports, saved games and 255 retained frames all matched the baseline.
 
 Both ports passed `--verify` again with the pin set to `f32e9a498fea50891485f508960c3277ffc1b978`. A fresh checkout of the fork's `dos-recomp` branch retrieved the same commit and passed all 85 toolchain tests.
+
+### Switch discovery and DOS/4GW dispatch
+
+The [pinned pcrecomp revision](https://github.com/soarqin/pcrecomp/commit/f682cc3e0baff31f9bbf730afae43e762eef4c7c) builds on upstream `6cc2fcd`. The original comparison used DOS Ports `81e2c9a` with the previous pin `f32e9a4` on Windows x64. All eight ports added since `1bcf48b` retained their ordered block inventories.
+
+FS1, FS2, FS4 and FS5 share 46 switches that scan word keys before jumping through an adjacent array of offsets. GIN3SP supplies DS for another 27 dense and sparse switches. The five generators reproduced their C sources byte for byte. Before and after extraction, the ordered inventories, DOS path reports, 648 replay bitmaps and 541 retained frames matched.
+
+The DOS/4GW dispatchers use `dos32_default_vector` to recognize chained interrupt handlers. The runtime now places them below 64 KiB. The [APS replay](../games/aps/docs/port.md#reproducing-the-tests) also specifies the timer and conventional memory layout used by the original recordings.
+
+Before the rebase, the regular FS1 and GIN3SP suites passed, as did all DOS block comparisons for APS (17,349) and DART (9,393). All 210 APS frames and 675 save files matched the original run, including repeated copies.
+
+The rebased runtime keeps unsupported SVGA registers separate from the standard VGA registers. This prevents the [Magic Dynasty](../games/dynasty/docs/port.md#original-installation) probe from reading the vertical retrace start as a chip ID. The port still advances Sound Blaster DMA once per retrace.
+
+On Windows x64, APS, DART, Magic Dynasty, FS1 and GIN3SP passed `--verify` with the new pin. Magic Dynasty reproduced all 12 stage saves and 90 replays with the existing frame checks. A fresh checkout and an update from `f32e9a4` both retrieved the pinned revision.

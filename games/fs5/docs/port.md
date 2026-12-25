@@ -86,4 +86,4 @@ The [path fixtures](../tests/path_cases.py) set a VGA destination for horizontal
 
 ### Generator review
 
-The MZ loader, relocated pointer helpers, switch discovery and instruction lifter handled the linked programs. The sparse dispatch uses a short or near jump past a specific key scan. No toolchain fix was needed. The handlers, table layout, MIMIC services and CD format remain local to FS5.
+The [shared recognizer](../../../docs/build.md#switch-discovery-and-dos4gw-dispatch) follows the short and near default branches of the 11 sparse switches. The handlers, MIMIC services and CD format remain local to FS5.

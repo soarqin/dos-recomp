@@ -5,7 +5,7 @@ import shutil
 import step16
 
 from analyze import Analyzer, load_dos, relocated_far_immediates, relocated_far_pointers
-from blocks16 import bx_switch_targets, discover, near_table
+from blocks16 import discover, near_table, switch_targets
 
 from common.dos import checked_file, word
 from common.translate import generate_images
@@ -50,17 +50,7 @@ def analyze(module, base, data, raw):
     def indirect(cs, inst, add):
         if inst.mnemonic != "jmp":
             return
-        targets = bx_switch_targets(data, base, cs, inst)
-        # Sparse switches search keys, then jump through the parallel IP array.
-        if not targets and inst.op1.seg == "cs" and inst.op1.base == "bx":
-            at = inst.offset - base * 16
-            for start in (at - 22, at - 21):
-                if data[start] == 0xB9 and data[start + 3] == 0xBB:
-                    count, table = word(data, start + 1), word(data, start + 4)
-                    if 2 * count == inst.op1.disp:
-                        offset = (cs - base) * 16 + table + 2 * count
-                        targets = near_table(data, cs, offset, count)
-                        break
+        targets = switch_targets(data, base, cs, inst)
         if not targets:
             raise ValueError(f"FSMAIN: unknown jump at {cs:04x}:{inst.address:04x}")
         for target in targets:

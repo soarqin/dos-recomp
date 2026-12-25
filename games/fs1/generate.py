@@ -39,23 +39,7 @@ def analyze(module, base, data):
                 at = 0x29030 + offset
                 roots.append((word(data, at + 2), word(data, at)))
     switch = blocks16.bx_switch_hook(module, base, data)
-    # These sparse switches scan keys with LOOP before indexing the second half.
-    sparse = {
-        (0x3733, 0xE73): (0x1021, 4),
-        (0x3733, 0xCE3): (0x10B5, 4),
-        (0x3733, 0xCA0): (0x10C5, 7),
-        (0x1B05, 0x10D0): (0x148E, 9),
-    }
-
-    def indirect(cs, inst, add):
-        if (cs, inst.address) in sparse:
-            keys, count = sparse[cs, inst.address]
-            for target in blocks16.near_tables(data, base, [(cs, cs, keys + 2 * count, count)]):
-                add(*target)
-        else:
-            switch(cs, inst, add)
-
-    return blocks16.discover(module, base, data, roots, indirect=indirect)
+    return blocks16.discover(module, base, data, roots, indirect=switch)
 
 
 def generate(game, out):

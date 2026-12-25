@@ -3,7 +3,7 @@
 import re
 
 from analyze import load_com, load_mz
-from blocks16 import bx_switch_targets, discover, near_table
+from blocks16 import discover, switch_targets
 from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INTR, UC_MODE_16, Uc
 from unicorn.x86_const import (
     UC_X86_REG_AH, UC_X86_REG_CS, UC_X86_REG_DS, UC_X86_REG_ES,
@@ -81,22 +81,6 @@ def images(game):
         yield module, base, data, ss, sp
 
 
-def campaign_targets(data, cs, inst):
-    # Datalight C stores both dense switches and SCASW search tables in DS.
-    at = inst.offset - 0x6000
-    before = data[at - 18:at]
-    if inst.raw.startswith(b"\xff\xa7"):
-        guard = re.search(rb"\x83\xfb(.)(?:\x77.|\x76\x03\xe9..)\xd1\xe3\Z", before, re.S)
-        if guard:
-            return near_table(data, cs, DGROUP + word(inst.raw, 2), guard[1][0] + 1)
-    if inst.raw.startswith(b"\xff\x65"):
-        search = re.search(rb"\xbf(..)\xb9(..)\x1e\x07\xfc\xf2\xaf", before, re.S)
-        if search:
-            table = DGROUP + word(search[1], 0) + 2 + inst.raw[2]
-            return near_table(data, cs, table, word(search[2], 0))
-    raise ValueError(f"GIN3PS switch at {cs:04x}:{inst.address:04x}")
-
-
 def analyze(module, base, data):
     cs, ip = ENTRY[module]
     roots = [(cs, ip), *HANDLERS.get(module, ())]
@@ -127,9 +111,11 @@ def analyze(module, base, data):
         if inst.mnemonic != "jmp":
             return
         if module == 2:
-            targets = campaign_targets(data, segment, inst)
+            targets = switch_targets(data, base, segment, inst, ds=base + DGROUP // 16)
+            if not targets:
+                raise ValueError(f"GIN3PS switch at {segment:04x}:{inst.address:04x}")
         else:
-            targets = bx_switch_targets(data, base, segment, inst, default_count=8)
+            targets = switch_targets(data, base, segment, inst, default_count=8)
         for target in targets:
             add(*target)
 

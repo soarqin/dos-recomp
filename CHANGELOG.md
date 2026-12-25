@@ -5,6 +5,7 @@ The [game table](README.md#description) links to each port's own changelog.
 
 ## [Unreleased]
 
+- Updated pcrecomp for shared 16-bit switch discovery and migrated DOS/4GW dispatchers to its default interrupt vector lookup.
 - Added an optional row address hook for planar VGA output. GIN3SP uses it to display the scrolling credits across a split screen.
 
 ## [0.1.1] - 2026-12-21

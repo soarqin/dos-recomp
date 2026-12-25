@@ -54,4 +54,4 @@ The local baseline under `.work/gin3sp/coverage-jbz2hfom/` includes the ordered 
 
 ## Generator review
 
-The pinned pcrecomp loader, block discovery, switch helpers and lifter handled the four programs. The nested loader stop, Datalight tables, audio continuations and vector addresses are specific to these images. No separate toolchain change was needed.
+The campaign supplies its data segment to [pcrecomp's switch recognizer](../../../docs/build.md#switch-discovery-and-dos4gw-dispatch) for both indexed BX jumps and DI searches with REPNE SCASW. The nested loader stop, data segment address, audio continuations and vector addresses remain specific to these images.
