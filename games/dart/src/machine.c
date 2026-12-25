@@ -20,7 +20,7 @@ void run_guest(uint32_t pc) {
     direction = 1;
     while (pc != RECOMP_RETADDR) {
         // IRQ0 ends in a far jump to the BIOS timer saved at 4528DEh.
-        if (pc == 0xfff00080u) {
+        if (dos32_default_vector(pc) == 8) {
             uint32_t resume = MEM32(g_esp);
             recomp_lookup_manual(pc)();
             recomp_set_if(MEM32(g_esp) & 512);

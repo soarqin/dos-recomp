@@ -21,9 +21,9 @@ void run_guest(uint32_t pc) {
     while (pc != RECOMP_RETADDR) {
         // MGL chains with PUSHFD / CALL FAR. The BIOS timer also
         // delivers INT 1Ch before returning through that interrupt frame.
-        if (pc - 0xfff00000u < 4096) {
+        if (dos32_default_vector(pc) >= 0) {
             uint32_t resume = MEM32(g_esp);
-            if (pc == 0xfff00080u)
+            if (dos32_default_vector(pc) == 8)
                 recomp_int(0x1c);
             recomp_lookup_manual(pc)();
             recomp_set_if(MEM32(g_esp) & 512);
@@ -37,7 +37,7 @@ void run_guest(uint32_t pc) {
             MEM32(g_esp + 8) = 0;
         g_cur_func = pc;
         pc = step(pc);
-        if (pc != RECOMP_RETADDR && pc - 0x400000u >= 0xa6195u && pc - 0xfff00000u >= 4096)
+        if (pc != RECOMP_RETADDR && pc - 0x400000u >= 0xa6195u && dos32_default_vector(pc) < 0)
             fail("Unexpected target %08x from %08x", pc, g_cur_func);
         if (++g_backedges == 512) {
             g_backedges = 0;

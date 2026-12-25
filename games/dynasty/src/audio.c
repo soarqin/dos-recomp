@@ -74,6 +74,12 @@ void start_audio(bool replay) {
     audio_open();
 }
 
+// DOS32 also requests audio on virtual-clock polls. Its scratch mix is
+// discarded. Keep DMA and IRQ timing tied to the recorded 70 Hz retraces.
+void audio_render(int16_t *samples, int count) {
+    SDL_memset(samples, 0, 2 * count * sizeof(*samples));
+}
+
 void mix_frame(void) {
     static unsigned remainder;
     int16_t samples[2 * 711];

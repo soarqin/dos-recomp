@@ -20,7 +20,7 @@ void run_guest(uint32_t pc) {
         g_cur_func = pc;
         pc = step(pc);
         // INT 1Ch chains to the saved vector with PUSHFD / CALL FAR.
-        if (pc == 0xfff001c0u) {
+        if (dos32_default_vector(pc) == 0x1c) {
             uint32_t resume = MEM32(g_esp);
             recomp_lookup_manual(pc)();
             recomp_set_if(MEM32(g_esp) & 512);

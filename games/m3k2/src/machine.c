@@ -39,7 +39,7 @@ void run_guest(uint32_t pc) {
     int df = direction, cmp = fpu_cmp;
     direction = 1;
     while (pc != RECOMP_RETADDR) {
-        if (pc - 0xfff00000u < 4096) {
+        if (dos32_default_vector(pc) >= 0) {
             uint32_t resume = MEM32(g_esp);
             recomp_lookup_manual(pc)();
             recomp_set_if(MEM32(g_esp) & 512);

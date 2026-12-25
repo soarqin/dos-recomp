@@ -21,7 +21,7 @@ void run_guest(uint32_t pc) {
         pc = step(pc);
         // The music timer jumps to the saved INT 08h vector every other
         // interrupt. Finish the BIOS return frame, including the saved IF.
-        if (pc == 0xfff00080u) {
+        if (dos32_default_vector(pc) == 8) {
             uint32_t resume = MEM32(g_esp);
             recomp_lookup_manual(pc)();
             recomp_set_if(MEM32(g_esp) & 512);

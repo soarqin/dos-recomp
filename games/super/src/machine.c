@@ -18,7 +18,7 @@ void run_guest(uint32_t pc) {
     direction = 1;
     while (pc != RECOMP_RETADDR) {
         // The timer chains to the previous protected-mode vector with RETF.
-        if (pc - 0xfff00000u < 4096) {
+        if (dos32_default_vector(pc) >= 0) {
             recomp_lookup_manual(pc)();
             break;
         }

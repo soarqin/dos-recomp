@@ -6,6 +6,8 @@
 
 The verified configuration uses Sound Blaster at 220h with IRQ 7 and DMA 1 and MIDI at 330h. Tests also exercise raw music, MIDI without effects and silent playback. Only replay copies receive fixed speed, volume and sound options. The original directory and its saves are never used for writes.
 
+The port mixes audio once per 70 Hz video retrace. During replays DOS32 also requests a scratch buffer when it polls the virtual clock. The port returns silence for that buffer so the extra polls do not advance DMA or deliver the next Sound Blaster interrupt early.
+
 ## Controls
 
 Left-click to select a unit or a command. Drag a rectangle to select a group. Right-click to give an order. Use F10 for save, load, speed, volume, objectives and return to title. Press F11 or Alt+Enter to switch fullscreen. The window accepts an initial integer `--scale`.

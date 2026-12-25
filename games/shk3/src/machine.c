@@ -24,9 +24,10 @@ void run_guest(uint32_t pc) {
     direction = 1;
     while (pc != RECOMP_RETADDR) {
         // The PIT handler chains through PUSHFD / CALL FAR to the BIOS.
-        if (pc == 0xfff00080u) {
-            pc = MEM32(g_esp);
-            recomp_lookup_manual(0xfff00080u)();
+        if (dos32_default_vector(pc) == 8) {
+            uint32_t resume = MEM32(g_esp);
+            recomp_lookup_manual(pc)();
+            pc = resume;
             recomp_set_if(MEM32(g_esp) & 512);
             g_esp += 4;
             continue;

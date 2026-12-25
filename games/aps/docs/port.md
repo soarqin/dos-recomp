@@ -20,6 +20,8 @@ APS writes `8013h` to VGA port `3D4h`. The host reflects that 1024-byte pitch in
 
 ## Reproducing the tests
 
+Replay mode samples timer counter 0 high byte first and starts DPMI conventional memory at segment `0100h`. The recorded actions depend on the clock and the number of allocation attempts during sound driver startup. Desktop play uses the runtime defaults, including low-byte-first reads and segment `0800h`.
+
 From the repository root on Windows x64 run
 
 ```powershell
