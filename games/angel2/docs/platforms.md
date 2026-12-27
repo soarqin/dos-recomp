@@ -16,13 +16,13 @@ The x86-64 output is `.work/angel2/linux-x86_64/x86_64-linux-gnu/release/bin/Ang
 
 ## Prepare packaged resources
 
-Run this step on the build host before any of the web, Android or iOS commands. Replace `/path/to/ANGEL2` with your game directory. On Windows, use `.\build.cmd` in place of `./build.sh`.
+Angel II uses the [shared web and mobile projects](../../../docs/packaged-platforms.md). Stage the resources again when upgrading from the dedicated projects. Replace `/path/to/ANGEL2` with your game directory. On Windows, use `.\build.cmd` in place of `./build.sh`.
 
 ```sh
 ./build.sh angel2 --game /path/to/ANGEL2 --generate-only --package-assets
 ```
 
-The staging directory `.work/angel2/generated/assets/` contains the 16 named SWF resources and `SET.TXT`. A missing configuration defaults to Y13. The packager excludes DOS saves and unrelated files. Rerun this step when changing game data. Keep temporary build files under `.work` by setting `TMPDIR` on Unix or `TEMP` and `TMP` on Windows to its absolute path.
+The staging directory `.work/angel2/generated/assets/` contains the 16 named SWF resources, `SET.TXT` and their inventory, `dosports.lst`. A missing configuration defaults to Y13. The packager excludes DOS saves and unrelated files. Use `angel2` as the game ID and `Angel2` as the CMake target. Rerun this step when changing game data.
 
 ## WebAssembly
 
@@ -34,17 +34,17 @@ cmake --build .work/angel2/web --parallel 8 --target Angel2
 python -m http.server 8000 --bind 127.0.0.1 --directory .work/angel2/web/bin
 ```
 
-Open [Angel2.html](http://127.0.0.1:8000/Angel2.html). Keep the HTML, JS, WASM and data files together. Click or tap to enable browser audio. IDBFS restores `/saves` from IndexedDB before startup and persists changes automatically. Use the same browser profile, hostname and port to resume. Clearing site data removes saves. Private browsing or storage restrictions may prevent persistence. See the [browser replay test](testing.md#browser-replay).
+Open [Angel2.html](http://127.0.0.1:8000/Angel2.html). Keep the HTML, JS, WASM and data files together. Click or tap to enable browser audio. The shared page restores files from the original `/saves` IndexedDB store into `/game` before startup. Use the same browser profile, protocol, hostname and port to resume. Clearing site data removes saves. See the [browser replay test](testing.md#browser-replay).
 
 ## Android
 
-Open `games/angel2/android` in Android Studio after staging the resources, or use Gradle 8.13 with JDK 21. Set `ANDROID_HOME` to the SDK directory and `JAVA_HOME` to the JDK. The project uses Android Gradle Plugin 8.9.1, SDK 35, NDK 28.2.13676358 and the SDK's CMake 3.31.6. Gradle may need network access on the first run. Gradle compiles SDL's Java activity from the CPM checkout and packages SDL, Nuked-OPL3 and the game.
+Open `common/android` in Android Studio with `ORG_GRADLE_PROJECT_game=angel2` set in the environment, or run Gradle from the repository root. See the [Android prerequisites](../../../docs/packaged-platforms.md#android).
 
 ```sh
-gradle -p games/angel2/android --project-cache-dir ../../../.work/angel2/android/gradle assembleDebug
+gradle -p common/android -Pgame=angel2 assembleDebug
 ```
 
-The APK at `.work/angel2/android/build/outputs/apk/debug/Angel2-debug.apk` includes `arm64-v8a` and `x86_64`. Use an API 24+ device or emulator. The game reads resources from the APK and stores saves under the app's internal files directory. Uninstalling the app or clearing its data removes them.
+The APK at `.work/angel2/android/build/outputs/apk/debug/DOSPorts-debug.apk` includes `arm64-v8a` and `x86_64`. The application ID remains `org.dosports.angel2`. Update the app with the same signing key to retain saves in its internal files directory. Uninstalling the app or clearing its data removes them.
 
 ## macOS
 
@@ -68,6 +68,6 @@ cmake --build .work/angel2/ios --config Release --target Angel2 -- \
   -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 ```
 
-The simulator app is `.work/angel2/ios/bin/Release/Angel2.app`. The scene delegate connects SDL's native window to the active UIKit scene. Keep `ios/Info.plist.in` and `ios/SceneDelegate.m` together when changing the bundle configuration.
+The simulator app is `.work/angel2/ios/bin/Release/Angel2.app`. Reconfigure existing Xcode projects to use the shared [Info.plist template](../../../common/ios/Info.plist.in) and [scene delegate](../../../common/ios/SceneDelegate.m). The bundle ID remains `org.dosports.angel2`.
 
-When updating an existing Xcode project, rerun configuration before building so the scene delegate is included. For an unsigned device build, use a separate build directory and replace both occurrences of `iphonesimulator` with `iphoneos`. Running on hardware requires signing with your own team. The bundle contains read-only resources. Saves use SDL's app-specific preferences directory.
+The first launch copies missing resources into `Library/Application Support/DOSPorts/Angel2` inside the app container, preserving existing saves. For hardware, use a separate `iphoneos` build and sign with your own team.

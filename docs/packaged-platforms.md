@@ -1,6 +1,6 @@
 # WebAssembly, Android and iOS
 
-Use a full source checkout and your own supported DOS installation. Generated packages contain game code, resources and possibly existing game state. Keep them private. For Angel II, use its [dedicated projects and instructions](../games/angel2/docs/platforms.md).
+Use a full source checkout and your own supported DOS installation. Generated packages contain game code, resources and possibly existing game state. Keep them private. All ports use the shared projects below. See [Angel II](../games/angel2/docs/platforms.md) for its resource list and save locations.
 
 ## Prepare the resources
 
@@ -10,7 +10,7 @@ Run the launcher on the build host. The example uses Richman 3. Substitute the b
 ./build.sh rich3 --game /path/to/RICH3 --generate-only --package-assets
 ```
 
-Each generator selects resources for its game. The build writes a fresh tree in `.work/rich3/generated/assets`, including a directory and file inventory named `dosports.lst`. It also writes the CMake target name to `.work/rich3/generated/target.txt`. Use the target name in place of `Rich3Native` below. Run one build at a time per checkout.
+Each generator selects resources for its game. The build writes a fresh tree in `.work/rich3/generated/assets`, including a directory and file inventory named `dosports.lst`. In the parent directory, `target.txt` gives the CMake target and `title.txt` gives the browser title and Android label. Use the target name in place of `Rich3Native` below. Run one build at a time per checkout.
 
 When changing the game installation, stage it again and rebuild. A package can include initial save indexes, working files and configuration. On mobile the first launch seeds missing files in the app's writable directory. Existing files are preserved across launches and app updates. A CD edition needs room for the package and the writable copy. Back up saves before replacing the data or removing an app.
 

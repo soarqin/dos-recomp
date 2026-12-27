@@ -6,7 +6,4 @@
 #define SCREEN_HEIGHT 350
 #define MOUSE_SCALE 8
 #define BLOCKS_PER_MS 1800
-#ifdef SDL_PLATFORM_IOS
-#define SETUP_WINDOW angel2_ios_window
-#endif
 void enter_overlay(CPU *);

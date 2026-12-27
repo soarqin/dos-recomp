@@ -36,6 +36,7 @@ class AssetsTest(unittest.TestCase):
         self.assertEqual((self.assets / "dosports.lst").read_bytes(),
                          b"DRV/\nDRV/SOUND.COM\nSAVE/\nTRACK01.ISO\n")
         self.assertEqual((self.root / "target.txt").read_text().strip(), "Game")
+        self.assertEqual((self.root / "title.txt").read_text(encoding="utf-8").strip(), "Game")
         (self.game / "Track01.Iso").unlink()
         package(port, self.game, self.root)
         self.assertFalse((self.assets / "TRACK01.ISO").exists())

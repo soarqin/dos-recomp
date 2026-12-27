@@ -255,12 +255,9 @@ def main():
     work = WORK / args.port
     generate(port, args.game, work, cd_audio)
     if args.package_assets:
-        if args.port == "angel2":
-            port.package_assets(args.game, work / "generated" / "assets")
-        else:
-            from common.assets import package as stage
+        from common.assets import package as stage
 
-            stage(port, args.game, work / "generated")
+        stage(port, args.game, work / "generated")
     if args.generate_only:
         return
     exe = compile_game(args, port, work)

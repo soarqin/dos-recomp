@@ -11,8 +11,6 @@ static void open_directory(void) {
     const char *base = dos_game_root();
     if (!base || chdir(base))
         fail("Cannot open game directory");
-#elif defined(SDL_PLATFORM_ANDROID) || defined(__EMSCRIPTEN__)
-    // SDL resolves relative names against Android internal storage and APK assets.
 #elif defined(_WIN32)
     const char *base = SDL_GetBasePath();
     wchar_t *path =
@@ -39,8 +37,6 @@ static void resolve_name(char *name) {
     char full[1024];
     if (dos_local_path(full, sizeof full, name))
         SDL_strlcpy(name, full + strlen(dos_game_root()), 64);
-#elif defined(SDL_PLATFORM_ANDROID) || defined(SDL_PLATFORM_IOS) || defined(__EMSCRIPTEN__)
-    SDL_strupr(name);
 #elif !defined(_WIN32)
     // DOS lookup ignores case, including when replacing an existing save.
     if (!SDL_GetPathInfo(name, NULL)) {
@@ -65,22 +61,6 @@ static SDL_IOStream *game_file(const char *path, const char *mode) {
 #else
     char name[64];
     SDL_strlcpy(name, path, sizeof name);
-#if defined(SDL_PLATFORM_IOS) || defined(__EMSCRIPTEN__)
-    if (save_file(name)) {
-        char *full = NULL;
-#ifdef __EMSCRIPTEN__
-        SDL_asprintf(&full, "/saves/%s", SDL_strupr(name));
-#else
-        char *dir = SDL_GetPrefPath("DOSPorts", GAME_ID);
-        if (dir)
-            SDL_asprintf(&full, "%s%s", dir, SDL_strupr(name));
-        SDL_free(dir);
-#endif
-        SDL_IOStream *file = full ? SDL_IOFromFile(full, mode) : NULL;
-        SDL_free(full);
-        return file;
-    }
-#endif
     resolve_name(name);
     return SDL_IOFromFile(name, mode);
 #endif

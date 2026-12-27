@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>@target@</title>
+<title>@title@</title>
 <style>
 body { margin:0; background:#101419; color:white; text-align:center; font:16px system-ui }
 canvas { display:block; width:min(100vw,133.33vh); aspect-ratio:4/3; margin:auto;
@@ -15,7 +15,7 @@ canvas { display:block; width:min(100vw,133.33vh); aspect-ratio:4/3; margin:auto
 <script>
 const canvas = document.querySelector('canvas');
 const notice = document.querySelector('#status');
-const saves = '/saves-@DOS_GAME@';
+const saves = '@DOS_WEB_SAVES@';
 function copyFile(fs, from, to) {
     fs.mkdirTree(to.slice(0, to.lastIndexOf('/')));
     fs.writeFile(to, fs.readFile(from));

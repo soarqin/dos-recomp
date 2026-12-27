@@ -12,6 +12,7 @@ SAVE = "b3c502e950d8c45fb352a4a22a74dd55329639f6be93584c4574e6fac58f85a8"
 
 PAGE = r"""<!doctype html>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>Angel II replay</title>
 <pre id="output">Running replay…</pre>
 <script>
@@ -23,11 +24,11 @@ window.addEventListener('error', e => fail(e.message));
 async function check() {
     const {FS} = Module;
     for (const [name, expected] of Object.entries(EXPECTED)) {
-        const digest = await crypto.subtle.digest('SHA-256', FS.readFile(name));
+        const digest = await crypto.subtle.digest('SHA-256', FS.readFile('/game/' + name));
         const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
         if (actual !== expected) throw Error(name + ' ' + actual);
     }
-    const log = FS.readFile('trace.txt', {encoding: 'utf8'});
+    const log = FS.readFile('/game/trace.txt', {encoding: 'utf8'});
     if (!/OPL [1-9]\d* PCM [1-9]\d* peak [1-9]\d*/.test(log)) throw Error('Missing sound');
     if (log.split('wb+ WAR4.TST ').at(-1).split('rb WAR4.TST ').length < 3)
         throw Error('Missing reload');
@@ -37,9 +38,8 @@ var Module = {
     arguments: ['--replay'],
     onRuntimeInitialized() {
         const {FS} = Module;
-        FS.mkdir('/saves');
-        FS.writeFile('/SET.TXT', new Uint8Array([89,49,51,13,10,26]));
-        FS.writeFile('/replay.txt', REPLAY);
+        FS.writeFile('/game/SET.TXT', new Uint8Array([89,49,51,13,10,26]));
+        FS.writeFile('/game/replay.txt', REPLAY);
     },
     postRun: [() => check().catch(fail)],
     onAbort: fail
@@ -55,7 +55,7 @@ def main():
     for suffix in ("js", "wasm", "data"):
         shutil.copy(work / "web/bin" / f"Angel2.{suffix}", run)
     hashes = {f"frame{n}.raw": digest for n, digest in FRAMES.items()}
-    hashes["/saves/WAR4.TST"] = SAVE
+    hashes["WAR4.TST"] = SAVE
     page = PAGE.replace("EXPECTED", json.dumps(hashes)).replace("REPLAY", json.dumps(replay_text()))
     (run / "index.html").write_text(page, encoding="utf-8")
     print(run)

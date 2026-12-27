@@ -6,12 +6,14 @@ import struct
 from blocks16 import discover, near_table
 from decode16 import OpType
 
-from common.dos import dos_file, word
+from common.assets import copy_assets
+from common.dos import word
 from common.translate import generate_images
 
 from .extract import images
 
 TARGET = "Angel2"
+PACKAGE_TITLE = "天使帝國 II"
 VERIFY_TARGETS = ("angel2_rules", "angel2_mouse")
 
 
@@ -181,32 +183,13 @@ def generate(game, out):
 
 def package_assets(game, out):
     """Stage only known read-only resources, never the player's saves."""
-    files = [
-        "A",
-        "B",
-        "BK",
-        "C",
-        "CHA",
-        "D",
-        "DATA",
-        "E",
-        "M_00",
-        "MAGIC",
-        "MAP",
-        "MUSIC",
-        "NUM",
-        "SAY",
-        "UN",
-        "Y_00",
-    ]
-    assets = {f"{name}.SWF": dos_file(game, f"{name}.SWF").read_bytes() for name in files}
-    config = dos_file(game, "SET.TXT")
-    assets["SET.TXT"] = config.read_bytes() if config.exists() else b"Y13\r\n\x1a"
-    out.mkdir(exist_ok=True)
-    for entry in out.iterdir():
-        if entry.name not in assets or entry.is_symlink():
-            raise ValueError(f"Unexpected file in package directory: {entry}")
-    for name, data in assets.items():
-        path = out / name
-        if not path.exists() or path.read_bytes() != data:
-            path.write_bytes(data)
+    resources = (
+        "A.SWF B.SWF BK.SWF C.SWF CHA.SWF D.SWF DATA.SWF E.SWF M_00.SWF "
+        "MAGIC.SWF MAP.SWF MUSIC.SWF NUM.SWF SAY.SWF UN.SWF Y_00.SWF"
+    )
+    copy_assets(game, out, resources + " SET.TXT")
+    for name in resources.split():
+        if not (out / name).is_file():
+            raise FileNotFoundError(game / name)
+    if not (out / "SET.TXT").exists():
+        (out / "SET.TXT").write_bytes(b"Y13\r\n\x1a")

@@ -37,9 +37,34 @@ class BuildTests(unittest.TestCase):
                     with patch.object(sys, "stderr"), self.assertRaises(SystemExit):
                         build.arguments()
 
+    def test_package_assets_without_compiling(self):
+        work = Path(self.enterContext(tempfile.TemporaryDirectory(dir=build.WORK)))
+        generated = work / "angel2" / "generated"
+        generated.mkdir(parents=True)
+
+        def stage(game, out):
+            (out / "DATA.BIN").write_bytes(b"test")
+
+        port = SimpleNamespace(TARGET="Angel2", PACKAGE_TITLE="測試 II", package_assets=stage)
+        argv = ["build.py", "angel2", "--game", str(work), "--generate-only", "--package-assets"]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(build, "WORK", work),
+            patch.dict(sys.modules, {"games.angel2.generate": port}),
+            patch.object(build, "prepare"),
+            patch.object(build, "generate"),
+            patch.object(build, "compile_game") as compile_game,
+        ):
+            build.main()
+        compile_game.assert_not_called()
+        self.assertEqual((generated / "assets/dosports.lst").read_bytes(), b"DATA.BIN\n")
+        self.assertEqual((generated / "target.txt").read_text().strip(), port.TARGET)
+        title = (generated / "title.txt").read_text(encoding="utf-8")
+        self.assertEqual(title.strip(), port.PACKAGE_TITLE)
+
     def test_verification_targets_are_opt_in(self):
         port = SimpleNamespace(TARGET="Angel2", VERIFY_TARGETS=("angel2_rules",))
-        checks = ["angel2_rules", "dos_audio_test", "dos_display_test"]
+        checks = ["angel2_rules", "dos_audio_test", "dos_display_test", "dos_files_test"]
         self.enterContext(patch.dict(os.environ))
         self.enterContext(patch.dict(sys.modules, ziglang=SimpleNamespace(__file__=__file__)))
         configure = self.enterContext(patch.object(build, "configure"))
