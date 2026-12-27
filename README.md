@@ -43,6 +43,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [七英雄物語 II](games/nana2/README.md) | `nana2` | [Changelog](games/nana2/CHANGELOG.md) | [68.07%](games/nana2/docs/port.md#coverage) | 100% | Complete |
 | [轩辕圣战录](games/xys/README.md) | `xys` | [Changelog](games/xys/CHANGELOG.md) | [32.20%](games/xys/docs/port.md#coverage) | 100% | Complete |
 | [侠客英雄传3](games/shk3/README.md) | `shk3` | [Changelog](games/shk3/CHANGELOG.md) | [50.63%](games/shk3/docs/port.md#coverage) | 100% | Complete |
+| [Heroes of Might and Magic II (魔法门之英雄无敌2中文版)](games/homm2cn/README.md) | `homm2cn` | [Changelog](games/homm2cn/CHANGELOG.md) | [43.00%](games/homm2cn/docs/port.md#coverage) | 100% | Complete |
 | [Magic Dynasty (风雪江山)](games/dynasty/README.md) | `dynasty` | [Changelog](games/dynasty/CHANGELOG.md) | [60.95%](games/dynasty/docs/port.md#coverage) | 100% | Complete |
 | [Lunatic Dawn II (侠客游2)](games/luna2/README.md) | `luna2` | [Changelog](games/luna2/CHANGELOG.md) | [51.81%](games/luna2/docs/port.md#coverage) | 100% | Complete |
 | [吞食天地2](games/sango2/README.md) | `sango2` | [Changelog](games/sango2/CHANGELOG.md) | [47.85%](games/sango2/docs/port.md#coverage) | 100% | Complete |
