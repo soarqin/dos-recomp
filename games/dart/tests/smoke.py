@@ -2,18 +2,10 @@
 
 import hashlib
 import re
-import shutil
 
 from common import replay
 
-
-def prepare(game, run):
-    for path in game.iterdir():
-        name = path.name.upper()
-        if name.startswith(("LEVEL_", "SAVE_")) or path.suffix.upper() in {
-            ".15", ".SCN", ".FNT", ".DIC", ".PAK", ".BUH", ".JMC", ".HED", ".DAT", ".INI"
-        } or name == "TEMP":
-            shutil.copyfile(path, run / name)
+from ..generate import package_assets as prepare
 
 
 def click(t, x, y, button=1):

@@ -64,9 +64,9 @@ int main(int argc, char **argv) {
         setenv("DOS32_EPOCH", "946684800", 1);
 #endif
         char path[1024];
-        snprintf(path, sizeof path, "%sreplay.txt", SDL_GetBasePath());
+        snprintf(path, sizeof path, "%sreplay.txt", dos_game_root());
         script = fopen(path, "r");
-        snprintf(path, sizeof path, "%strace.txt", SDL_GetBasePath());
+        snprintf(path, sizeof path, "%strace.txt", dos_game_root());
         trace = fopen(path, "w");
         if (!script || !trace)
             fail("Replay files unavailable");
@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
     }
     start_audio(replay_mode);
     dos32_on_retrace = frame;
-    dos32_config cfg = {.root = SDL_GetBasePath(),
+    dos32_config cfg = {.root = dos_game_root(),
                         .cwd = "\\",
                         .args = "",
                         .progname = "C:\\MAP.EXE",

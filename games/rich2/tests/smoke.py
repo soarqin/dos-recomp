@@ -2,10 +2,10 @@
 
 import hashlib
 import re
-import shutil
 
-from common.dos import dos_file
 from common.replay import directory, replay
+
+from ..generate import package_assets
 
 TITLE = (
     (500, 28), (1000, 28), (2000, 28),
@@ -19,17 +19,7 @@ LOAD = BOARD + ((28000, 251, 8), (28500, 278, 48), (29000, 265, 67))
 
 def stage(game, work):
     run = directory(work)
-    for path in game.iterdir():
-        name = path.name.upper()
-        if name in ("RUN.EXE", "256.PAT", "KATO.P", "SS.MUS") or name.endswith(
-            (".PAK", ".PIX", ".PXX", ".RIX", ".VOC", ".YJA")
-        ):
-            shutil.copyfile(path, run / name)
-    # SAVE_7..9 are the three original map templates. Never depend on
-    # personal slots, even if the supplied installation contains saves.
-    for i in range(1, 10):
-        source = dos_file(game, f"SAVE_{max(7, i)}.DSK")
-        shutil.copyfile(source, run / f"SAVE_{i}.DSK")
+    package_assets(game, run)
     return run
 
 

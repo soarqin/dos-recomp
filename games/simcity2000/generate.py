@@ -1,6 +1,7 @@
 """SimCity 2000 Chinese DOS/4GW Professional edition."""
 
 import re
+import shutil
 
 from blocks32 import discover, interrupt_stubs
 from le_parse import LEImage, code_pointers, relocated_callbacks
@@ -59,3 +60,15 @@ def analyze(game):
 def generate(game, out):
     generate_flat(out, "simcity2000", *analyze(game), HANDLERS,
                   Step32(idtr=IDTR, flat_far=True), executable="SC2000.EXE")
+
+
+CITIES = ("HAPPYLND", "LAKELAND", "MAXISLND", "NEWCITY", "VOLCANO")
+
+
+def package_assets(game, run):
+    run.mkdir(parents=True, exist_ok=True)
+    for name in ("SC2000.CFG", "SC2000.DAT", "CHINESE.15", "MAXIS.CIM", "POSTCARD.CIM"):
+        shutil.copyfile(game / name, run / name)
+    for city in CITIES:
+        shutil.copyfile(game / f"{city}.SC2", run / f"{city}.SC2")
+    shutil.copytree(game / "SCENARIO", run / "SCENARIO")

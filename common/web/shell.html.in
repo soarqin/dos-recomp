@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>@target@</title>
+<style>
+body { margin:0; background:#101419; color:white; text-align:center; font:16px system-ui }
+canvas { display:block; width:min(100vw,133.33vh); aspect-ratio:4/3; margin:auto;
+         touch-action:none; outline:none; image-rendering:pixelated }
+#status { position:fixed; top:40%; width:100%; pointer-events:none }
+</style>
+<canvas id="canvas" tabindex="0" oncontextmenu="return false"></canvas>
+<div id="status">Loading…</div>
+<script>
+const canvas = document.querySelector('canvas');
+const notice = document.querySelector('#status');
+const saves = '/saves-@DOS_GAME@';
+function copyFile(fs, from, to) {
+    fs.mkdirTree(to.slice(0, to.lastIndexOf('/')));
+    fs.writeFile(to, fs.readFile(from));
+}
+function restore(fs, dir) {
+    for (const name of fs.readdir(dir)) {
+        if (name === '.' || name === '..') continue;
+        const source = dir + '/' + name;
+        if (fs.isDir(fs.stat(source).mode)) restore(fs, source);
+        else copyFile(fs, source, '/game' + source.slice(saves.length));
+    }
+}
+var Module = {
+    canvas,
+    preRun: [function () {
+        const {FS, IDBFS, addRunDependency, removeRunDependency} = Module;
+        FS.mkdir(saves);
+        FS.mount(IDBFS, {autoPersist: true}, saves);
+        addRunDependency('restore');
+        FS.syncfs(true, function (err) {
+            if (err) alert('Browser storage is unavailable. Saves may be lost on reload.');
+            removeRunDependency('restore');
+        });
+    }],
+    onRuntimeInitialized() {
+        const {FS} = Module;
+        for (const name of FS.readFile('/game/dosports.lst', {encoding:'utf8'}).split('\n')) {
+            if (name.endsWith('/')) FS.mkdirTree('/game/' + name);
+        }
+        // Wait for both the data preload and IndexedDB. Store only changed files,
+        // never a second copy of the disc images.
+        restore(FS, saves);
+        const dirty = new Set();
+        const flush = (path) => {
+            if (dirty.delete(path)) copyFile(FS, path, saves + path.slice(5));
+        };
+        FS.trackingDelegate.onWriteToFile = path => {
+            if (path.startsWith('/game/')) dirty.add(path);
+        };
+        FS.trackingDelegate.onCloseFile = flush;
+        FS.trackingDelegate.onDeletePath = path => {
+            if (!path.startsWith('/game/')) return;
+            dirty.delete(path);
+            const dest = saves + path.slice(5);
+            if (FS.analyzePath(dest).exists) FS.unlink(dest);
+        };
+        setInterval(() => dirty.forEach(flush), 1000);
+        notice.hidden = true;
+        canvas.focus();
+    },
+    onAbort(reason) {
+        notice.hidden = false;
+        notice.textContent = String(reason);
+    }
+};
+</script>
+{{{ SCRIPT }}}
+</html>

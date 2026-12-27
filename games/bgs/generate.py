@@ -6,6 +6,7 @@ import blocks16
 import step16
 from analyze import load_dos
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -122,3 +123,13 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze, movable=(12,))
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.ALF *.BGI *.BZ1 *.CHP *.CPZ *.DAT *.DRV *.DSK *.EZ1 *.FLI *.FSZ *.GLZ *.GZ1 "
+        "*.HAN *.HED *.INI *.MAZ *.MDP *.PAC *.PAL *.PAT *.PC8 *.PIC *.PLZ *.RZ1 *.SCC "
+        "*.SPZ *.STS *.TBA *.TBL *.TBZ *.COM *.EXE",
+        exclude="USER0?.TBL",
+    )

@@ -1,4 +1,5 @@
 #include "port.h"
+#include "dos_paths.h"
 #include "step.h"
 #include <stdarg.h>
 
@@ -65,15 +66,6 @@ void close_files(void) {
         }
 }
 
-static bool local_path(char *path, size_t size, const char *name) {
-    int n = SDL_snprintf(path, size, "%s%s", SDL_GetBasePath(), name);
-    if (n < 0 || (size_t)n >= size)
-        return false;
-    for (char *q = path + strlen(SDL_GetBasePath()); *q; ++q)
-        *q = *q == '\\' ? '/' : SDL_toupper(*q);
-    return true;
-}
-
 static bool writable(const char *name) {
     return strlen(name) == 17 && !SDL_strncasecmp(name, "DATA\\SANDATA", 12) &&
            name[12] >= '0' && name[12] <= '9' && !SDL_strcasecmp(name + 13, ".SAV");
@@ -135,7 +127,7 @@ int service(int n, dos32_regs *r) {
         return error(r, 5);
     case 0x41: {
         char path[1024];
-        if (!writable(name) || !local_path(path, sizeof path, name) || !SDL_RemovePath(path))
+        if (!writable(name) || !dos_local_path(path, sizeof path, name) || !SDL_RemovePath(path))
             return error(r, 5);
         break;
     }
@@ -200,13 +192,5 @@ void fail(const char *format, ...) {
 }
 
 SDL_IOStream *game_file(const char *name, const char *mode) {
-    char path[1024];
-    if (!strcmp(mode, "wb")) {
-        // Host replay artifacts have case-sensitive names.
-        int n = SDL_snprintf(path, sizeof path, "%s%s", SDL_GetBasePath(), name);
-        if (n < 0 || (size_t)n >= sizeof path)
-            return NULL;
-    } else if (!local_path(path, sizeof path, name))
-        return NULL;
-    return SDL_IOFromFile(path, mode);
+    return dos_open_file(name, mode);
 }

@@ -12,7 +12,8 @@ def dos_file(game, name):
     path = game / name
     if path.exists():
         return path
-    return next((p for p in game.iterdir() if p.name.upper() == name), path)
+    wanted = name.upper()
+    return next((p for p in game.iterdir() if p.name.upper() == wanted), path)
 
 
 def checked_file(game, name, hashes):

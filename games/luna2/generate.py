@@ -5,6 +5,7 @@ from blocks16 import bx_switch_targets, discover, near_tables, stack_interrupt
 from decode16 import Operand, OpType
 from step16 import host_far_call, msem87_probe, staged_emu87, static_bx_jump
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -96,3 +97,13 @@ def analyze(data, roots, segments):
 def generate(game, out):
     image, data, roots, segments = prepare(game)
     generate_images(out, [image], lambda *_: analyze(data, roots, segments))
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.AD *.ADV *.CFG *.COM *.ENC *.EXE *.FMT *.GRP *.PAT *.SCR TEMPFILE",
+        folders="A B C D E F G H I J K M N O P",
+    )
+    for i in range(10):
+        (out / f"USER{i}").mkdir(exist_ok=True)

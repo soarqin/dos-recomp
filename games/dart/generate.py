@@ -1,5 +1,6 @@
 """Static translation of the DOS/4GW program launched by DART.BAT."""
 
+import shutil
 from struct import unpack_from
 
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_stack_checks
@@ -88,3 +89,13 @@ def generate(game, out):
     publisher(game, out)
     generate_flat(out, "dart", *analyze(game), HANDLERS,
                   Step32(idtr=IDTR, flat_far=True), executable="DART0.EXE")
+
+
+def package_assets(game, run):
+    run.mkdir(parents=True, exist_ok=True)
+    for path in game.iterdir():
+        name = path.name.upper()
+        if name.startswith(("LEVEL_", "SAVE_")) or path.suffix.upper() in {
+            ".15", ".SCN", ".FNT", ".DIC", ".PAK", ".BUH", ".JMC", ".HED", ".DAT", ".INI"
+        } or name == "TEMP":
+            shutil.copyfile(path, run / name)

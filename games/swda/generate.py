@@ -3,6 +3,7 @@
 from analyze import load_dos
 from blocks16 import discover, near_table
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -74,3 +75,9 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.LSK *.RSK *.DSK *.EXE *.TXT", folders="BA RX VC")
+    (out / "SAVE").mkdir(exist_ok=True)
+    (out / "SETUP.SAV").write_bytes(b"522000000\r\n")

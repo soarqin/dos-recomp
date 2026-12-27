@@ -12,6 +12,7 @@ from blocks16 import (
 from lift16 import patch_immediates
 from step16 import opcode_patch, opcode_variants
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -200,3 +201,7 @@ def generate(game, out):
         return analyze(module, base, data, inputs[module])
 
     generate_images(out, images(inputs), translate)
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.R3 ZIKU.16P")

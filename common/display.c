@@ -61,6 +61,10 @@ SDL_Window *dos_open_window(const char *title, int w, int h, int scale) {
 #endif
     if (!window && !SDL_CreateWindowAndRenderer(title, size.x, size.y, flags, &window, &renderer))
         return NULL;
+#ifdef DOS_IOS_SCENE
+    extern void dos_ios_window(SDL_Window *);
+    dos_ios_window(window);
+#endif
     width = w;
     height = h;
     // Repeated INT 33h recentring must not implicitly capture the pointer.

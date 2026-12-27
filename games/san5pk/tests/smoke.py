@@ -2,19 +2,15 @@
 
 import hashlib
 import re
-import shutil
 
-from common.dos import dos_file
 from common.replay import directory, replay
 
-from ..generate import package_assets
+from ..generate import package_assets, seed_files
 
 
 def stage(game, run):
     package_assets(game, run)
-    for name in ("NBDATA.S5", "NIDATA.S5", "SAVEDATA.S5", "SAVEDATA.S5P", "SWAPFILE.S5",
-                 "ENDDATA.S5"):
-        shutil.copyfile(dos_file(game, name), run / name)
+    seed_files(game, run)
 
 
 def play(exe, run, clicks, frames, keys=(500,)):

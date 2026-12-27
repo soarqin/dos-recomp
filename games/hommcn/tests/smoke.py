@@ -1,24 +1,16 @@
 """Boot in a clean installation with only the ISO providing disc assets."""
 
 import re
-import shutil
 from hashlib import sha256
 
-from common.iso9660 import iso_file
 from common.replay import directory, replay
+
+from ..generate import package_assets
 
 
 def prepare(game, work):
     run = directory(work)
-    for name in ("DATA", "MAPS"):
-        shutil.copytree(game / name, run / name)
-    (run / "GAMES").mkdir()
-    (run / "CD").mkdir()
-    shutil.copyfile(game / "CD/HEROES.iso", run / "CD/HEROES.iso")
-    # Restore defaults even if the player has changed local options and scores.
-    image = (run / "CD/HEROES.iso").read_bytes()
-    for name in ("HEROES.CFG", "DATA/CAMPAIGN.HS", "DATA/STANDARD.HS"):
-        (run / name).write_bytes(iso_file(image, f"HEROES/{name}"))
+    package_assets(game, run)
     return run
 
 

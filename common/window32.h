@@ -1,5 +1,11 @@
 #pragma once
 #include "display.h"
+#include "dos_paths.h"
+#if defined(SDL_PLATFORM_IOS) || defined(SDL_PLATFORM_ANDROID)
+#include <SDL3/SDL_main.h>
+#elif defined(__EMSCRIPTEN__)
+#include <emscripten.h>
+#endif
 #include "scancode.h"
 #include <limits.h>
 
@@ -96,6 +102,10 @@ static void frame(void) {
         return;
     }
     present(false);
+#ifdef __EMSCRIPTEN__
+    // The lifted guest loop is synchronous. Let the browser present and feed SDL.
+    emscripten_sleep(0);
+#endif
     SDL_Event e;
     while (SDL_PollEvent(&e)) {
         if (e.type == SDL_EVENT_WINDOW_MOUSE_LEAVE || e.type == SDL_EVENT_WINDOW_RESIZED)

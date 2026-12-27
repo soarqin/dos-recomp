@@ -5,6 +5,7 @@ from blocks16 import discover, near_table, writable_far, writable_rel16
 from lift16 import Lifter
 from step16 import opcode_patch, opcode_variants
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -201,3 +202,7 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze, movable=(1, 2))
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.HNM *.HSQ *.SAL *.16P *.BIN")

@@ -4,6 +4,7 @@ import blocks16
 import step16
 from analyze import load_dos
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -104,3 +105,13 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.BGI *.COM *.DAT *.DRV *.ENV *.EXE *.INI *.PIC",
+        folders="ANM BTL DATA END FACE MAP MDP OPEN PAT PLZ SRC TBL",
+        exclude="SAVEUSER.TMP USER??.DAT",
+    )
+    (out / "GAME.ENV").write_bytes(bytes.fromhex("04000100010000000000000001000000ffff010000000000"))

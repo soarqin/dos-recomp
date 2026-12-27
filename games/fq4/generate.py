@@ -4,6 +4,7 @@ from analyze import load_dos
 from blocks16 import discover, near_tables, stack_interrupt, writable_far
 from step16 import host_far_call
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -85,3 +86,12 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "ALMAP BGMBANK* CHRBANK FQ4MES FQFBANK MAPBANK *.BIN *.B_ *.CHR *.COM *.DAT *.E_ "
+        "*.G_ *.PIC *.R_ *.SYS FQ4GD.?",
+    )
+    (out / "FQ4.SYS").write_bytes(b"SOUND=1,220h\r\n\x1a")

@@ -3,6 +3,7 @@
 import blocks16
 from analyze import load_dos
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -44,3 +45,13 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.GEM *.SPZ *.CHP *.MCP *.MPZ *.OJZ *.MAP *.MSG *.PCM *.MOR *.MD *.MF2 *.MFM "
+        "*.MGS *.ML2 *.ML3",
+    )
+    (out / "MCONF.DAT").write_bytes(bytes.fromhex("020001000000000001000100"))
+    (out / "SAVEFS.IDX").write_bytes(bytes(210))

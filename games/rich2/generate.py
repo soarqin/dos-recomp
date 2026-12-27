@@ -1,5 +1,6 @@
 """Extract and translate the two QuickBASIC programs in RICH2."""
 
+import shutil
 import struct
 
 import unexepack
@@ -7,7 +8,7 @@ from analyze import Analyzer, load_dos, load_mz, relocated_far_calls, relocated_
 from blocks16 import discover, near_tables, quickbasic_calls
 from unicorn import UC_ARCH_X86, UC_MODE_16, Uc, x86_const as x
 
-from common.dos import checked_file, word
+from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Rich2Native"
@@ -120,3 +121,18 @@ def generate(game, out):
     parts = [unpack(game, i) for i in range(2)]
     images = [(i, BASE, *image) for i, (image, _) in enumerate(parts)]
     generate_images(out, images, lambda i, base, data: analyze(i, base, data, parts[i][1]))
+
+
+def package_assets(game, run):
+    run.mkdir(parents=True, exist_ok=True)
+    for path in game.iterdir():
+        name = path.name.upper()
+        if name in ("RUN.EXE", "256.PAT", "KATO.P", "SS.MUS") or name.endswith(
+            (".PAK", ".PIX", ".PXX", ".RIX", ".VOC", ".YJA")
+        ):
+            shutil.copyfile(path, run / name)
+    # SAVE_7..9 are the three original map templates. Never depend on
+    # personal slots, even if the supplied installation contains saves.
+    for i in range(1, 10):
+        source = dos_file(game, f"SAVE_{max(7, i)}.DSK")
+        shutil.copyfile(source, run / f"SAVE_{i}.DSK")

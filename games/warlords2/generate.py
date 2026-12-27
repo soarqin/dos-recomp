@@ -9,6 +9,7 @@ import vroomm
 from analyze import load_dos, load_mz
 from unicorn import UC_ARCH_X86, UC_MODE_16, Uc, x86_const as x
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -172,3 +173,13 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.AD *.ADV *.DAT *.FIN *.FNT *.HST *.INI *.ME *.PAL *.PCK *.SGN",
+        folders="CARDS DATA DRAGON ERYTHEA HADESHA HELP ISLADIA PICS RANDOM SORCERY SOUND START "
+        "TERRAIN0 TUTORIA UDB",
+    )
+    (out / "SAVE").mkdir(exist_ok=True)

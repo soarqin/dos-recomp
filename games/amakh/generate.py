@@ -5,6 +5,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_MODE_16, x86_const as x
 from analyze import load_dos, load_mz
 from blocks16 import bx_switch_targets, discover, near_table, stack_interrupt
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -138,3 +139,7 @@ def generate(game, out):
     (out / "tcb.h").write_text("static const uint8_t tcb[] = {" +
                                 ", ".join(map(str, template)) + "};\n", encoding="ascii")
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.DAT *.CGA *.CMD *.BND *.FNT", exclude="GAME[1-6].DAT")

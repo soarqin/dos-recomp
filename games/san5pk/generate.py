@@ -183,3 +183,9 @@ def package_assets(game, out):
     out.mkdir(exist_ok=True)
     for name in assets.split():
         shutil.copyfile(dos_file(game, name), out / name)
+
+
+def seed_files(game, out):
+    for name in ("NBDATA.S5", "NIDATA.S5", "SAVEDATA.S5", "SAVEDATA.S5P", "SWAPFILE.S5",
+                 "ENDDATA.S5"):
+        shutil.copyfile(dos_file(game, name), out / name)

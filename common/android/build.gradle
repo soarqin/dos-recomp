@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application' version '8.9.1'
+}
+
+def game = providers.gradleProperty('game').getOrElse('')
+if (!(game ==~ /[a-z][a-z0-9_]*/)) {
+    throw new GradleException("Select a staged game with -Pgame=<id>")
+}
+def work = file('../../.work')
+def generated = new File(work, "${game}/generated")
+def targetFile = new File(generated, 'target.txt')
+if (!targetFile.isFile() || !new File(generated, 'assets/dosports.lst').isFile()) {
+    throw new GradleException("Run build.py ${game} --game <directory> --generate-only --package-assets")
+}
+def gameTarget = targetFile.text.trim()
+layout.buildDirectory = new File(work, "${game}/android/build")
+
+android {
+    namespace 'org.dosports.player'
+    compileSdk 35
+    ndkVersion '28.2.13676358'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    androidResources {
+        noCompress += ['iso', 'ISO', 'bin', 'BIN', 'ogg', 'OGG']
+    }
+    defaultConfig {
+        applicationId "org.dosports.${game}"
+        manifestPlaceholders = [gameName: gameTarget]
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+        externalNativeBuild.cmake {
+            arguments "-DDOS_GAME=${game}", '-DANDROID_STL=c++_static'
+            cFlags '-O2'
+            cppFlags '-O2'
+            targets gameTarget, 'SDL3-shared', 'nuked_opl3'
+        }
+    }
+    externalNativeBuild.cmake {
+        version '3.31.6'
+        path file('../../CMakeLists.txt')
+        buildStagingDirectory new File(work, "${game}/android/native")
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDir new File(work, 'deps/SDL-3.2.30/android-project/app/src/main/java')
+        assets.srcDir new File(generated, 'assets')
+    }
+}

@@ -10,6 +10,7 @@ from unicorn.x86_const import (
     UC_X86_REG_IP, UC_X86_REG_SP, UC_X86_REG_SS,
 )
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -129,3 +130,14 @@ def generate(game, out):
         for cs, ip in ENTRY:
             f.write(f"{{{cs},{ip}}},\n")
         f.write("};\n")
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "GIN3PS.EXE ENDING.EXE *.A98 *.AMG *.BIT *.BLK *.BMG *.CMP *.DAT *.DT8 *.DT9 "
+        "*.DTA *.DTX *.IDX *.IMG *.MDS *.RGB *.RGN *.SPR *.VO5 *.VOC *.350",
+    )
+    (out / "MUSIC.INI").write_bytes(bytes.fromhex("000001ffffff"))
+    index = out / "SAVEDATA.IDX"
+    index.write_bytes(bytes(384) + index.read_bytes()[384:])

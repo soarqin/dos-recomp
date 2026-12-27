@@ -9,6 +9,7 @@ from analyze import (
 from blocks16 import bx_switch_targets, discover, near_tables
 from step16 import msem87_probe, staged_emu87, static_bx_jump
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 from .extract import BASE, extract
@@ -143,3 +144,13 @@ def generate(game, out):
     prepared = programs(game)
     generate_images(out, (p[0] for p in prepared),
                     lambda m, b, _: analyze(m, b, *prepared[m][1:]))
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "ASC16 ASCF16 HZF HZK16 *.ALW *.ANM *.AVI *.BIN *.CFG *.DAT *.FLI *.FLM *.GO "
+        "*.IDX *.IMG *.INF *.KIF *.PAL",
+        folders="CD FIGHT NPC VOC",
+        exclude="SAVE?.DAT",
+    )

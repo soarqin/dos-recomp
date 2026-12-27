@@ -29,10 +29,10 @@ $game = Read-Host "Original game directory"
 | `--game PATH` | Required path to a user-supplied game installation. Quote paths containing spaces. |
 | `--target TRIPLE` | Cross-compile for a [desktop target](#desktop-targets). Defaults to the host. |
 | `--generate-only` | Stop after generation. Omit `--target`, tests and installation. |
-| `--package-assets` | Stage resources for web and mobile if the port implements `package_assets`. Combine with `--generate-only` to skip desktop compilation. |
+| `--package-assets` | Stage the selected game's resources for web and mobile. Combine with `--generate-only` to skip desktop compilation. |
 | `--debug` | Use a separate Debug build tree. Release is the default. |
 | `--test` | Run the port's short replay test. |
-| `--verify` | Check display settings, audio ports and built-in MIDI instruments, then run the full game suite. Choose this or `--test`. |
+| `--verify` | Check DOS file paths, display settings, audio ports and built-in MIDI instruments, then run the full game suite. Choose this or `--test`. |
 | `--coverage` | Collect [guest block coverage](#guest-block-coverage). Requires `--verify` and excludes `--install`. |
 | `--install` | Copy the executable and runtime libraries into the game directory after any requested tests pass, replacing same-named files. Add the default `dosports.ini` if missing. |
 
@@ -56,7 +56,7 @@ The launchers run on Windows x64, glibc Linux and macOS. Linux and macOS support
 
 The build prints the executable path. Each target has a separate `.work/<id>/<host>/<target>/<configuration>/bin/` directory. Move the executable and [runtime libraries](#audio-and-midi) together. When transferring from Windows to Unix, restore the executable bit with `chmod +x Angel2` if needed.
 
-Use `--test` and `--verify` on native builds only. Cross-builds never run a target binary on the host. For any port using [add_dos32_port](../common/port.cmake), choose `x86_64-windows-gnu` when targeting Windows. The DOS/4GW runtime requires x86 debug registers and rejects `aarch64-windows-gnu`. For web, Android and iOS, [stage assets and use the platform SDK](../games/angel2/docs/platforms.md#prepare-packaged-resources).
+Use `--test` and `--verify` on native builds only. Cross-builds never run a target binary on the host. For any port using [add_dos32_port](../common/port.cmake), choose `x86_64-windows-gnu` when targeting Windows. The DOS/4GW runtime requires x86 debug registers and rejects `aarch64-windows-gnu`. For web, Android and iOS, [stage assets and use the platform SDK](packaged-platforms.md#prepare-the-resources).
 
 ## Desktop settings
 

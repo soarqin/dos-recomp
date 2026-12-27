@@ -8,6 +8,7 @@ from blocks16 import bx_switch_targets, discover, near_tables, writable_far
 from step16 import host_far_call
 from unicorn import UC_ARCH_X86, UC_MODE_16, Uc, x86_const as x
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -95,3 +96,11 @@ def generate(game, out):
         return analyze(module, base, loaded_image(shell[2], data) if module else data)
 
     generate_images(out, (shell, main), translate)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.16 *.A6 *.BIN *.C5 *.COM *.DAT *.EXE *.GP *.GP3 *.GP4 *.M *.MAP *.MES *.S4 "
+        "FLAG?",
+    )

@@ -38,6 +38,10 @@ compile_commands.json
 *.wasm
 
 # Android Studio and local signing files
+/common/android/.gradle/
+/common/android/.cxx/
+/common/android/build/
+/common/android/local.properties
 /games/*/android/.gradle/
 /games/*/android/.cxx/
 /games/*/android/build/

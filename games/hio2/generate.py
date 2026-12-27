@@ -3,6 +3,7 @@
 from analyze import load_dos
 from blocks16 import discover, near_tables, writable_far, writable_rel16
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -83,3 +84,11 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.ARR *.ATR *.CHA *.CVD *.DAT *.EXE *.FMU *.HIO *.HMF *.INI *.MBJ *.NUM *.SDF "
+        "*.SEN *.VOC *.WL2 *.WLF",
+    )

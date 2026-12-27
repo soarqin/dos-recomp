@@ -1,4 +1,5 @@
 #include "port.h"
+#include "dos_paths.h"
 #include "step.h"
 #include <stdarg.h>
 
@@ -68,11 +69,6 @@ void close_files(void) {
         }
 }
 
-static bool local_path(char *path, size_t size, const char *name) {
-    int n = SDL_snprintf(path, size, "%s%s", SDL_GetBasePath(), name);
-    return n >= 0 && (size_t)n < size;
-}
-
 static bool writable(const char *name) {
     return !SDL_strcasecmp(name, "SAVEHEAD.DAT") || !SDL_strcasecmp(name, "SETUP.CFG") ||
            (strlen(name) == 10 && !SDL_strncasecmp(name, "SHK3-", 5) &&
@@ -109,7 +105,7 @@ int service(int n, dos32_regs *r) {
         return error(r, 5);
     case 0x41: {
         char path[1024];
-        if (!writable(name) || !local_path(path, sizeof path, name) || !SDL_RemovePath(path))
+        if (!writable(name) || !dos_local_path(path, sizeof path, name) || !SDL_RemovePath(path))
             return error(r, 5);
         break;
     }
@@ -186,8 +182,5 @@ void fail(const char *format, ...) {
 }
 
 SDL_IOStream *game_file(const char *name, const char *mode) {
-    char path[1024];
-    if (!local_path(path, sizeof path, name))
-        return NULL;
-    return SDL_IOFromFile(path, mode);
+    return dos_open_file(name, mode);
 }

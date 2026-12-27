@@ -14,6 +14,7 @@ from unicorn.x86_const import (
     UC_X86_REG_SS,
 )
 
+from common.assets import copy_assets
 from common.dos import checked_file, dos_file
 from . import micro
 from common.translate import generate_images
@@ -143,3 +144,14 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.CHR *.DAT *.G *.ASV BGMBANK* MAPBANK* MICRO.MTV MICRO.LOG MAPH DKIBANK CHRBANK "
+        "HITOBUF.COM",
+    )
+    for i in range(4):
+        (out / f"DKGD.{i}").write_bytes(b"    " + bytes(12250))
+    (out / "DARKS.SYS").write_bytes(b"SOUND=2,220h")

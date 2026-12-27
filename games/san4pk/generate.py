@@ -170,3 +170,9 @@ def package_assets(game, out):
     out.mkdir(exist_ok=True)
     for name in assets.split():
         shutil.copyfile(dos_file(game, name), out / name)
+
+
+def seed_files(game, out):
+    shutil.copyfile(dos_file(game, "NBDATA.S4"), out / "NBDATA.S4")
+    (out / "SWAPFILE.S4").write_bytes(bytes(200000))
+    (out / "SAVEDAT.S4").write_bytes(bytes(456750))

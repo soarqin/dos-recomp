@@ -8,6 +8,7 @@ import step16
 import vroomm
 from analyze import load_dos
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -137,3 +138,11 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "*.PCX *.15 *.BIN *.GS *.GRP *.INF *.MES *.MID *.MRG *.PAT *.PCM *.PXS *.PXZ "
+        "*.RGB *.TBL *.TXT *.DAT *.00[0-4]",
+    )

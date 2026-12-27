@@ -1,4 +1,5 @@
 #include "port.h"
+#include "dos_paths.h"
 #include "step.h"
 #include <stdarg.h>
 
@@ -182,9 +183,5 @@ void fail(const char *format, ...) {
 }
 
 SDL_IOStream *game_file(const char *name, const char *mode) {
-    char path[1024];
-    int n = SDL_snprintf(path, sizeof path, "%s%s", SDL_GetBasePath(), name);
-    if (n < 0 || (size_t)n >= sizeof path)
-        return NULL;
-    return SDL_IOFromFile(path, mode);
+    return dos_open_file(name, mode);
 }

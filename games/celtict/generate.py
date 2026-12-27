@@ -9,6 +9,7 @@ from analyze import (
 from blocks16 import bx_switch_targets, discover, near_table, stack_interrupt
 from step16 import static_bx_jump
 
+from common.assets import copy_assets
 from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
@@ -173,3 +174,13 @@ def generate(game, out):
         return analyze(m, base, *prepared[m][1:])
 
     generate_images(out, (p[0] for p in prepared), translate)
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "", folders="XM", exclude="*.EXE *.COM")
+    keep = out / "XM/KEEP.DAT"
+    data = bytearray(keep.read_bytes())
+    if len(data) != 176 or data[:4] != b"KEEP":
+        raise ValueError("Unexpected KEEP.DAT")
+    data[6:24] = bytes(18)
+    keep.write_bytes(data)

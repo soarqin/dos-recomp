@@ -4,6 +4,7 @@ from analyze import load_dos, mz_far_pointers
 from blocks16 import bx_switch_hook, discover, near_table, stack_interrupt
 from step16 import opcode_patch
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -100,3 +101,7 @@ def generate(game, out):
         return analyze(module, base, data, inputs[module])
 
     generate_images(out, images(inputs), translate)
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.LZW *.MML *.PAT *.MES *.DAT *.PUT *.TBL", exclude="KOUKAI2.DAT")

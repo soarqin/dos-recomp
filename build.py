@@ -233,7 +233,7 @@ def compile_game(args, port, work):
     targets = [port.TARGET]
     if args.verify:
         targets.extend(port.VERIFY_TARGETS)
-        targets.extend(("dos_audio_test", "dos_display_test"))
+        targets.extend(("dos_audio_test", "dos_display_test", "dos_files_test"))
         if args.coverage:
             targets.extend(getattr(port, "COVERAGE_TARGETS", ()))
         if path_tests(args):
@@ -255,15 +255,18 @@ def main():
     work = WORK / args.port
     generate(port, args.game, work, cd_audio)
     if args.package_assets:
-        if not hasattr(port, "package_assets"):
-            raise SystemExit(f"Asset packaging is unavailable for {args.port}")
-        port.package_assets(args.game, work / "generated" / "assets")
+        if args.port == "angel2":
+            port.package_assets(args.game, work / "generated" / "assets")
+        else:
+            from common.assets import package as stage
+
+            stage(port, args.game, work / "generated")
     if args.generate_only:
         return
     exe = compile_game(args, port, work)
     print(exe, flush=True)
     if args.verify:
-        for check in ("dos_audio_test", "dos_display_test"):
+        for check in ("dos_audio_test", "dos_display_test", "dos_files_test"):
             subprocess.run([exe.with_name(check + exe.suffix)], cwd=work, check=True, timeout=15)
     if args.test or args.verify:
         suite = "verify" if args.verify else "smoke"

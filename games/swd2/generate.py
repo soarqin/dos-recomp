@@ -3,7 +3,8 @@
 from analyze import load_dos
 from blocks16 import discover, near_tables
 
-from common.dos import checked_file
+from common.assets import copy_assets
+from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "Swd2Native"
@@ -57,3 +58,14 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "MAPA.EXE MAP0.EXE ITEM.EXE ITEM2.EXE ORC.EXE DATE2.EXE CHNA[0-6].EXE *.RSK *.RIX "
+        "*.DSK",
+        folders="AD BA CD DE RX SA SP ST SW T1 T2 T3 T4 T5 T6 T7 T8 T9 VC",
+        exclude="NAME*.DSK",
+    )
+    (out / "NAMEQ.DSK").write_bytes(dos_file(game, "NAME1.DSK").read_bytes())

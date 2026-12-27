@@ -4,6 +4,7 @@ from step16 import opcode_patch
 from analyze import load_dos
 from blocks16 import discover, near_table, writable_far
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -93,3 +94,7 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.DAT *.MAP *.SCH *.MDL *.MCH *.BRG *.O")

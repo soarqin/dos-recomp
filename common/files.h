@@ -1,3 +1,4 @@
+#include "dos_paths.h"
 #ifdef _WIN32
 #include <direct.h>
 #else
@@ -6,7 +7,11 @@
 
 // Desktop saves live beside the executable. Mobile bundles are read-only.
 static void open_directory(void) {
-#if defined(SDL_PLATFORM_ANDROID) || defined(__EMSCRIPTEN__)
+#if defined(DOS_PACKAGED)
+    const char *base = dos_game_root();
+    if (!base || chdir(base))
+        fail("Cannot open game directory");
+#elif defined(SDL_PLATFORM_ANDROID) || defined(__EMSCRIPTEN__)
     // SDL resolves relative names against Android internal storage and APK assets.
 #elif defined(_WIN32)
     const char *base = SDL_GetBasePath();
@@ -30,7 +35,11 @@ static SDL_EnumerationResult SDLCALL match_name(void *data, const char *dir, con
 }
 
 static void resolve_name(char *name) {
-#if defined(SDL_PLATFORM_ANDROID) || defined(SDL_PLATFORM_IOS) || defined(__EMSCRIPTEN__)
+#if defined(DOS_PACKAGED)
+    char full[1024];
+    if (dos_local_path(full, sizeof full, name))
+        SDL_strlcpy(name, full + strlen(dos_game_root()), 64);
+#elif defined(SDL_PLATFORM_ANDROID) || defined(SDL_PLATFORM_IOS) || defined(__EMSCRIPTEN__)
     SDL_strupr(name);
 #elif !defined(_WIN32)
     // DOS lookup ignores case, including when replacing an existing save.
@@ -51,6 +60,9 @@ static void resolve_name(char *name) {
 }
 
 static SDL_IOStream *game_file(const char *path, const char *mode) {
+#ifdef DOS_PACKAGED
+    return dos_open_file(path, mode);
+#else
     char name[64];
     SDL_strlcpy(name, path, sizeof name);
 #if defined(SDL_PLATFORM_IOS) || defined(__EMSCRIPTEN__)
@@ -71,4 +83,5 @@ static SDL_IOStream *game_file(const char *path, const char *mode) {
 #endif
     resolve_name(name);
     return SDL_IOFromFile(name, mode);
+#endif
 }

@@ -2,19 +2,10 @@
 
 import hashlib
 import re
-import shutil
 
 from common import replay
 
-CITIES = ("HAPPYLND", "LAKELAND", "MAXISLND", "NEWCITY", "VOLCANO")
-
-
-def prepare(game, run):
-    for name in ("SC2000.CFG", "SC2000.DAT", "CHINESE.15", "MAXIS.CIM", "POSTCARD.CIM"):
-        shutil.copyfile(game / name, run / name)
-    for city in CITIES:
-        shutil.copyfile(game / f"{city}.SC2", run / f"{city}.SC2")
-    shutil.copytree(game / "SCENARIO", run / "SCENARIO")
+from ..generate import CITIES, package_assets as prepare
 
 
 def key(t, scan):

@@ -7,6 +7,7 @@ from analyze import Analyzer, load_dos, load_mz, relocated_far_immediates, reloc
 from blocks16 import bx_switch_hook, discover, near_table, stack_interrupt
 from step16 import opcode_patch
 
+from common.assets import copy_assets
 from common.dos import checked_file
 from common.translate import generate_images
 
@@ -108,3 +109,7 @@ def generate(game, out):
     inputs = list(prepare(game))
     generate_images(out, (image for image, _ in inputs),
                     lambda m, base, data: analyze(m, base, data, inputs[m][1]))
+
+
+def package_assets(game, out):
+    copy_assets(game, out, "*.DAT *.16P *.NPK *.CIM SANGOKU3.SAV")

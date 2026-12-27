@@ -2,12 +2,10 @@
 
 import hashlib
 import re
-import shutil
 
-from common.dos import dos_file
 from common.replay import directory, replay
 
-from ..generate import package_assets
+from ..generate import package_assets, seed_files
 
 NEW = [
     (13000, 410, 170),  # New game
@@ -20,9 +18,7 @@ NEW = [
 
 def stage(game, run):
     package_assets(game, run)
-    shutil.copyfile(dos_file(game, "NBDATA.S4"), run / "NBDATA.S4")
-    (run / "SWAPFILE.S4").write_bytes(bytes(200000))
-    (run / "SAVEDAT.S4").write_bytes(bytes(456750))
+    seed_files(game, run)
 
 
 def prepare(game, work):

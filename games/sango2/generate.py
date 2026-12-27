@@ -15,6 +15,7 @@ from unicorn.x86_const import (
     UC_X86_REG_SS,
 )
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -166,3 +167,13 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze)
+
+
+def package_assets(game, out):
+    copy_assets(
+        game, out,
+        "AUTHOR CAVE CITY FIGHT GENERAL HAND HEAD HOUSE M1 MAP3 MOVE_ZEN PALACE PLATE "
+        "REDWORD ROTATE STOCKADE TENT THANKS2 TITLE TW? ZEN ZEN2 *.15 *.ANI *.BIN *.CMP "
+        "*.COL *.DAT *.INX *.USE *.VGA *.VOC *.WRD",
+    )
+    (out / "SAVEFILE").write_bytes(bytes.fromhex("000001000100") * 6 + bytes(9000))
