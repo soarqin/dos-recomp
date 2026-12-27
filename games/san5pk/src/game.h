@@ -1,0 +1,13 @@
+#define GAME_TITLE "三國志 V 威力加強版"
+#define GAME_ID "SAN5PK"
+#define GAME_ARCHIVE "MAINMAP.S5"
+#define IMAGE_COUNT 9
+#define SCREEN_WIDTH 800
+#define SCREEN_HEIGHT 600
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1600
+#define BIOS_KEYBOARD 1
+#define DOS_REUSE_MEMORY 1
+#define DOS_READONLY_ASSETS 1
+#define DOS_EMS_DEVICE 1
+#define DOS_VBE_102 1
