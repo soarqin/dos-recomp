@@ -5,7 +5,7 @@ The [game table](README.md#description) links to each port's own changelog.
 
 ## [Unreleased]
 
-- Added shared WebAssembly, Android and iOS builds, game-specific resource staging and private writable game directories. Angel II uses the same projects and retains its existing save locations.
+- Added shared WebAssembly, Android and iOS builds, game-specific resource staging and private writable game directories.
 - Fixed DOS/4GW file lookup on case-sensitive systems, including mixed directory separators, and supplied the missing non-Windows mixer primitives for Dynasty.
 - Updated pcrecomp for shared 16-bit switch discovery and migrated DOS/4GW dispatchers to its default interrupt vector lookup.
 - Added an optional row address hook for planar VGA output. GIN3SP uses it to display the scrolling credits across a split screen.

@@ -71,5 +71,3 @@ def package(port, game, generated):
                 old.rename(dest)
             raise
     (generated / "target.txt").write_text(port.TARGET + "\n", encoding="ascii")
-    title = getattr(port, "PACKAGE_TITLE", port.TARGET)
-    (generated / "title.txt").write_text(title + "\n", encoding="utf-8")

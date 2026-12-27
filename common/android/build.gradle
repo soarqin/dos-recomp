@@ -13,7 +13,6 @@ if (!targetFile.isFile() || !new File(generated, 'assets/dosports.lst').isFile()
     throw new GradleException("Run build.py ${game} --game <directory> --generate-only --package-assets")
 }
 def gameTarget = targetFile.text.trim()
-def titleFile = new File(generated, 'title.txt')
 layout.buildDirectory = new File(work, "${game}/android/build")
 
 android {
@@ -30,7 +29,7 @@ android {
     }
     defaultConfig {
         applicationId "org.dosports.${game}"
-        manifestPlaceholders = [gameName: titleFile.isFile() ? titleFile.getText('UTF-8').trim() : gameTarget]
+        manifestPlaceholders = [gameName: gameTarget]
         minSdk 24
         targetSdk 35
         versionCode 1

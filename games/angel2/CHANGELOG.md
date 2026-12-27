@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Switched WebAssembly, Android and iOS to the [shared build projects](../../docs/packaged-platforms.md). Existing browser and mobile saves keep their original locations.
+- Switched WebAssembly, Android and iOS to the [shared build projects](../../docs/packaged-platforms.md). Web and iOS now use the standard save locations for `angel2`. The build does not migrate earlier saves.
 
 ## [20261220]
 

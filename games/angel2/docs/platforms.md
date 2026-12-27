@@ -16,7 +16,7 @@ The x86-64 output is `.work/angel2/linux-x86_64/x86_64-linux-gnu/release/bin/Ang
 
 ## Prepare packaged resources
 
-Angel II uses the [shared web and mobile projects](../../../docs/packaged-platforms.md). Stage the resources again when upgrading from the dedicated projects. Replace `/path/to/ANGEL2` with your game directory. On Windows, use `.\build.cmd` in place of `./build.sh`.
+Angel II uses the [shared web and mobile projects](../../../docs/packaged-platforms.md). Replace `/path/to/ANGEL2` with your game directory. On Windows, use `.\build.cmd` in place of `./build.sh`.
 
 ```sh
 ./build.sh angel2 --game /path/to/ANGEL2 --generate-only --package-assets
@@ -34,7 +34,7 @@ cmake --build .work/angel2/web --parallel 8 --target Angel2
 python -m http.server 8000 --bind 127.0.0.1 --directory .work/angel2/web/bin
 ```
 
-Open [Angel2.html](http://127.0.0.1:8000/Angel2.html). Keep the HTML, JS, WASM and data files together. Click or tap to enable browser audio. The shared page restores files from the original `/saves` IndexedDB store into `/game` before startup. Use the same browser profile, protocol, hostname and port to resume. Clearing site data removes saves. See the [browser replay test](testing.md#browser-replay).
+Open [Angel2.html](http://127.0.0.1:8000/Angel2.html). Keep the HTML, JS, WASM and data files together. Click or tap to enable browser audio. The shared page restores files from the `/saves-angel2` IndexedDB store into `/game` before startup. Use the same browser profile, protocol, hostname and port to resume. Clearing site data removes saves. See the [browser replay test](testing.md#browser-replay).
 
 ## Android
 
@@ -44,7 +44,7 @@ Open `common/android` in Android Studio with `ORG_GRADLE_PROJECT_game=angel2` se
 gradle -p common/android -Pgame=angel2 assembleDebug
 ```
 
-The APK at `.work/angel2/android/build/outputs/apk/debug/DOSPorts-debug.apk` includes `arm64-v8a` and `x86_64`. The application ID remains `org.dosports.angel2`. Update the app with the same signing key to retain saves in its internal files directory. Uninstalling the app or clearing its data removes them.
+The APK at `.work/angel2/android/build/outputs/apk/debug/DOSPorts-debug.apk` includes `arm64-v8a` and `x86_64`. Android displays the target name `Angel2`. Saves live in the internal files directory of `org.dosports.angel2`. Uninstalling the app or clearing its data removes them.
 
 ## macOS
 
@@ -68,6 +68,6 @@ cmake --build .work/angel2/ios --config Release --target Angel2 -- \
   -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 ```
 
-The simulator app is `.work/angel2/ios/bin/Release/Angel2.app`. Reconfigure existing Xcode projects to use the shared [Info.plist template](../../../common/ios/Info.plist.in) and [scene delegate](../../../common/ios/SceneDelegate.m). The bundle ID remains `org.dosports.angel2`.
+The simulator app is `.work/angel2/ios/bin/Release/Angel2.app`. The shared [Info.plist template](../../../common/ios/Info.plist.in) and [scene delegate](../../../common/ios/SceneDelegate.m) apply to the `org.dosports.angel2` bundle.
 
-The first launch copies missing resources into `Library/Application Support/DOSPorts/Angel2` inside the app container, preserving existing saves. For hardware, use a separate `iphoneos` build and sign with your own team.
+The first launch copies missing resources into `Library/Application Support/DOSPorts/angel2` inside the app container. For hardware, use a separate `iphoneos` build and sign with your own team.

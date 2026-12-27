@@ -13,7 +13,6 @@ from common.translate import generate_images
 from .extract import images
 
 TARGET = "Angel2"
-PACKAGE_TITLE = "天使帝國 II"
 VERIFY_TARGETS = ("angel2_rules", "angel2_mouse")
 
 

@@ -261,11 +261,11 @@ Open [the local test page](http://127.0.0.1:8001/) and look for `PASS`. The page
 
 ### Shared web and mobile builds
 
-Use the [shared projects](platforms.md#prepare-packaged-resources) with a fresh test profile or simulator. The packaged game contains 16 SWF files, `SET.TXT` and `dosports.lst`. Keep the target and title files outside the asset directory. No `.TST` file should be in the package.
+Use the [shared projects](platforms.md#prepare-packaged-resources) with a fresh test profile or simulator. The packaged game contains 16 SWF files, `SET.TXT` and `dosports.lst`. Keep `target.txt` outside the asset directory. No `.TST` file should be in the package.
 
 For a clean replay, put the output of `smoke.replay_text()` in `replay.txt` and set `SET.TXT` to the six bytes `59 31 33 0D 0A 1A` in the app's private game directory. On Android, launch the [debug activity](../../../docs/packaged-platforms.md#android) with the boolean extra `replay`. On iOS, pass `--replay` to the simulator app. Compare the seven frames with [the desktop hashes](../tests/smoke.py) and the fifth slot with [the browser hash](../tests/web.py).
 
-For an upgrade check, keep the fifth slot in the [original save location](platforms.md). Reload the page on the same origin or update the app in place. Choose Continue and open slot five. Confirm the battle resumes and the save hash stays unchanged.
+To check persistence, save in slot five and reload the page on the same origin or relaunch the app. Choose Continue and open slot five. Confirm the battle resumes and the save hash stays unchanged.
 
 ### Original SDL3 port
 

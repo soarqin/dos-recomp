@@ -45,7 +45,7 @@ class BuildTests(unittest.TestCase):
         def stage(game, out):
             (out / "DATA.BIN").write_bytes(b"test")
 
-        port = SimpleNamespace(TARGET="Angel2", PACKAGE_TITLE="測試 II", package_assets=stage)
+        port = SimpleNamespace(TARGET="Angel2", package_assets=stage)
         argv = ["build.py", "angel2", "--game", str(work), "--generate-only", "--package-assets"]
         with (
             patch.object(sys, "argv", argv),
@@ -59,8 +59,7 @@ class BuildTests(unittest.TestCase):
         compile_game.assert_not_called()
         self.assertEqual((generated / "assets/dosports.lst").read_bytes(), b"DATA.BIN\n")
         self.assertEqual((generated / "target.txt").read_text().strip(), port.TARGET)
-        title = (generated / "title.txt").read_text(encoding="utf-8")
-        self.assertEqual(title.strip(), port.PACKAGE_TITLE)
+        self.assertEqual({p.name for p in generated.iterdir()}, {"assets", "target.txt"})
 
     def test_verification_targets_are_opt_in(self):
         port = SimpleNamespace(TARGET="Angel2", VERIFY_TARGETS=("angel2_rules",))
