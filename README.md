@@ -62,6 +62,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Dart (运镖天下)](games/dart/README.md) | `dart` | [Changelog](games/dart/CHANGELOG.md) | [56.81%](games/dart/docs/port.md#coverage) | 100% | Complete |
 | [Celtic Tales (魔眼邪神)](games/celtict/README.md) | `celtict` | [Changelog](games/celtict/CHANGELOG.md) | [49.63%](games/celtict/docs/port.md#coverage) | 100% | Complete |
 | [SimCity 2000 (模拟城市 2000 中文版)](games/simcity2000/README.md) | `simcity2000` | [Changelog](games/simcity2000/CHANGELOG.md) | [42.42%](games/simcity2000/docs/port.md#coverage) | 100% | Complete |
+| [Warlords II (战神 II 中文版)](games/warlords2/README.md) | `warlords2` | [Changelog](games/warlords2/CHANGELOG.md) | [59.01%](games/warlords2/docs/port.md#coverage) | 100% | Complete |
 
 [Windows x64 coverage](docs/build.md#guest-block-coverage) counts each eligible DOS block once. Gameplay measures normal starts and menu-loaded saves in `--verify --coverage`. The all-tests figure also includes special entries and DOS path comparisons. The [startup survey](docs/build.md#startup-and-save-survey) explains how restored programs affect the percentages. The [long replay survey](docs/build.md#long-replay-survey) compares gameplay before and after extending the tests. **Complete** means the remaining gaps are hard to reach with prepared saves and normal input.
 
