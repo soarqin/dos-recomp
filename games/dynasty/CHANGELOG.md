@@ -1,5 +1,12 @@
 # Changelog
 
+## [20261227]
+
+### Changed
+
+- Game files and replays now use the shared game directory. File lookup handles DOS filename casing and mixed path separators.
+- Restored mixer support outside Windows and kept replay audio timing tied to the 70 Hz frame clock.
+
 ## [20261220]
 
 ### Added

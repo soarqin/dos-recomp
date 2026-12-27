@@ -2,6 +2,12 @@
 
 All notable changes to this port are documented here.
 
+## [20261227]
+
+### Added
+
+- Added resource staging for WebAssembly, Android and iOS builds with `--package-assets`.
+
 ## [20261220]
 
 ### Added

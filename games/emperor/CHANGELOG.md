@@ -1,5 +1,11 @@
 # Changelog
 
+## [20261227]
+
+### Changed
+
+- Game files and replays now use the shared game directory. File lookup handles DOS filename casing and mixed path separators.
+
 ## [20261220]
 
 ### Changed

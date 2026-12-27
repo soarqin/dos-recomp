@@ -2,6 +2,12 @@
 
 Changes to [Uncharted Waters II](README.md) follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [20261227]
+
+### Added
+
+- Added resource staging for WebAssembly, Android and iOS builds with `--package-assets`.
+
 ## [20261220]
 
 ### Added

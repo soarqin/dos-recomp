@@ -2,6 +2,13 @@
 
 Changes to the [Super 2 SP desktop port](README.md) follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [20261227]
+
+### Changed
+
+- Game files and replays now use the shared game directory. File lookup handles DOS filename casing and mixed path separators.
+- Switched to the shared DOS/4GW build targets.
+
 ## [20261220]
 
 ### Fixed

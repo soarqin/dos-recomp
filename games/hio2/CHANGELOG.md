@@ -1,5 +1,11 @@
 # Hiōden II changelog
 
+## [20261227]
+
+### Added
+
+- Added resource staging for WebAssembly, Android and iOS builds with `--package-assets`.
+
 ## [20261219]
 
 - Restore battle sounds with Y13 selected. The resident HIOSYS driver now receives the Sound Blaster detection and playback interrupts.

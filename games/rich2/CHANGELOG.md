@@ -1,5 +1,11 @@
 # Changelog
 
+## [20261227]
+
+### Changed
+
+- Packaged builds and smoke tests now initialize save slots from the original map templates without copying personal saves.
+
 ## [20261220]
 
 ### Added

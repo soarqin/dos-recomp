@@ -3,9 +3,10 @@
 This log covers the build system, project architecture and shared code in `common/`.
 The [game table](README.md#description) links to each port's own changelog.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-27
 
-- Added shared WebAssembly, Android and iOS builds, game-specific resource staging and private writable game directories.
+- Expanded the desktop builder from 43 to 57 games, including Heroes of Might and Magic I and II, SimCity 2000 and Warlords II.
+- Added shared WebAssembly, Android and iOS builds, game-specific resource staging and private writable game directories. Angel II now uses new save locations on the web and iOS. Existing saves are not migrated automatically.
 - Fixed DOS/4GW file lookup on case-sensitive systems, including mixed directory separators, and supplied the missing non-Windows mixer primitives for Dynasty.
 - Updated pcrecomp for shared 16-bit switch discovery and migrated DOS/4GW dispatchers to its default interrupt vector lookup.
 - Added an optional row address hook for planar VGA output. GIN3SP uses it to display the scrolling credits across a split screen.

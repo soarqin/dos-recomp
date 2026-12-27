@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [20261227]
 
 - Add the Chinese DOS/4G release of Anvil of Dawn as `anvilcn`.
 - Mount the ANVIL_STD disc as drive D and keep options, saves and level state local.

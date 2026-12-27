@@ -1,5 +1,11 @@
 # Changelog
 
+## [20261227]
+
+### Changed
+
+- Packaged builds and smoke tests now share the same initial scenario data and empty save and swap files.
+
 ## [20261220]
 
 ### Added

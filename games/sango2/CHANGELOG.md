@@ -1,5 +1,11 @@
 # Changelog
 
+## [20261227]
+
+### Added
+
+- Added resource staging for WebAssembly, Android and iOS builds with `--package-assets`.
+
 ## [20261220]
 
 - Vary commands after prolonged battles from flags 221, 271 and 320.
