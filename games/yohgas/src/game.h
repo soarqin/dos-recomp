@@ -1,0 +1,16 @@
+#define GAME_TITLE "剑芒罗曼史"
+#define GAME_ID "YOHGAS"
+#define GAME_ARCHIVE "PRM/YOHGAS.PRM"
+#define IMAGE_COUNT 3
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1200
+#define DOS_TICKS_PER_MS 5
+#define DOS_VGA_70HZ
+#define DOS_READONLY_ASSETS
+#define DOS_PIC_MASK
+#define DOS_IRQ0_EOI
+#define DOS_REUSE_MEMORY
+#define DOS_VGA_READ
+#define BIOS_KEYBOARD
