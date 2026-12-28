@@ -13,6 +13,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Xuan-Yuan Sword II (轩辕剑 II)](games/swd2/README.md) | `swd2` | [Changelog](games/swd2/CHANGELOG.md) | [76.41%](games/swd2/docs/port.md#coverage) | 100% | Complete |
 | [Xuan-Yuan Sword Gaiden: Dance of the Maple Leaves (轩辕剑外传：枫之舞)](games/swda/README.md) | `swda` | [Changelog](games/swda/CHANGELOG.md) | [76.69%](games/swda/docs/testing.md#extended-coverage) | 100% | Complete |
 | [Uncharted Waters II: New Horizons (大航海时代 II)](games/koukai2/README.md) | `koukai2` | [Changelog](games/koukai2/CHANGELOG.md) | [57.35%](games/koukai2/docs/port.md#coverage) | 100% | Complete |
+| [Genghis Khan III (成吉思汗3 元朝秘史)](games/khan3/README.md) | `khan3` | [Changelog](games/khan3/CHANGELOG.md) | [54.25%](games/khan3/docs/port.md#coverage) | 100% | Complete |
 | [First Queen IV (魔域传说 IV)](games/fq4/README.md) | `fq4` | [Changelog](games/fq4/CHANGELOG.md) | [78.51%](games/fq4/docs/port.md#coverage) | 100% | Complete |
 | [Dark Seraphim (黑暗天使)](games/darkag/README.md) | `darkag` | [Changelog](games/darkag/CHANGELOG.md) | [78.92%](games/darkag/docs/port.md#extended-coverage) | 100% | Complete |
 | [Sangokushi Eiketsuden (三国志英杰传)](games/reko3/README.md) | `reko3` | [Changelog](games/reko3/CHANGELOG.md) | [73.35%](games/reko3/docs/port.md#extended-coverage) | 100% | Complete |

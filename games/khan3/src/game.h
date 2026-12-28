@@ -1,0 +1,10 @@
+#define GAME_TITLE "成吉思汗 III 元朝秘史"
+#define GAME_ID "KHAN3"
+#define GAME_ARCHIVE "MAPDATA.DAT"
+#define IMAGE_COUNT 5
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 480
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1200
+#define BIOS_KEYBOARD 1
+#define DOS_MOUSE_CURSOR 1
