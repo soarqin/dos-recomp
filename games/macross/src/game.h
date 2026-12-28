@@ -1,0 +1,15 @@
+#define GAME_TITLE "超時空要塞"
+#define GAME_ID "Macross"
+#define GAME_ARCHIVE "MAC_DATA.BIN"
+#define IMAGE_COUNT 3
+#define DOS_PRELUDE_IMAGE 1
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1800
+#define DOS_READONLY_ASSETS
+#define DOS_REUSE_MEMORY
+#define DOS_MOUSE_CURSOR
+#define DOS_BIOS_TIMER
+#define BIOS_KEYBOARD
+void xms(CPU *);
