@@ -68,6 +68,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Heroes of Might and Magic (魔法门之英雄无敌中文版)](games/hommcn/README.md) | `hommcn` | [Changelog](games/hommcn/CHANGELOG.md) | [47.39%](games/hommcn/docs/port.md#coverage) | 100% | Complete |
 | [剑芒罗曼史](games/yohgas/README.md) | `yohgas` | [Changelog](games/yohgas/CHANGELOG.md) | [71.00%](games/yohgas/docs/port.md#coverage) | 100% | Complete |
 | [Macross (超时空要塞)](games/macross/README.md) | `macross` | [Changelog](games/macross/CHANGELOG.md) | [69.76%](games/macross/docs/port.md#coverage) | 100% | Complete |
+| [大时代的故事](games/greatage/README.md) | `greatage` | [Changelog](games/greatage/CHANGELOG.md) | [52.02%](games/greatage/docs/port.md#coverage) | 100% | Complete |
 
 [Windows x64 coverage](docs/build.md#guest-block-coverage) counts each eligible DOS block once. Gameplay measures normal starts and menu-loaded saves in `--verify --coverage`. The all-tests figure also includes special entries and DOS path comparisons. The [startup survey](docs/build.md#startup-and-save-survey) explains how restored programs affect the percentages. The [long replay survey](docs/build.md#long-replay-survey) compares gameplay before and after extending the tests. **Complete** means the remaining gaps are hard to reach with prepared saves and normal input.
 

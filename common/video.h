@@ -2,7 +2,12 @@
 static uint8_t planes[4][65536], latch[4], gc[256], seq[256], crtc[256];
 static unsigned gi, si, ci, dac_index, dac_read;
 static uint8_t attr[16], dac[256][3];
+#if defined(DOS_DOUBLE_MODE13) && SCREEN_HEIGHT < 400
+// Doubled 320x200 frames can be taller than the planar game screen.
+static uint32_t pixels[400][SCREEN_WIDTH];
+#else
 static uint32_t pixels[SCREEN_HEIGHT][SCREEN_WIDTH];
+#endif
 static bool indexed;
 #ifdef DOS_SVGA_61
 // Mode 61h exposes 640x480 indexed pixels through a 64 KiB window at A000.
