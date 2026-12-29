@@ -81,6 +81,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Schwarzschild EX (铁锁的星群)](games/schex/README.md) | `schex` | [Changelog](games/schex/CHANGELOG.md) | [47.17%](games/schex/docs/port.md#coverage) | 100% | Complete |
 | [甲A风云](games/fc96/README.md) | `fc96` | [Changelog](games/fc96/CHANGELOG.md) | [64.08%](games/fc96/docs/port.md#coverage) | 100% | Complete |
 | [Jagged Alliance (铁血联盟中文版)](games/ja/README.md) | `ja` | [Changelog](games/ja/CHANGELOG.md) | [40.27%](games/ja/docs/port.md#coverage) | 100% | Complete |
+| [Theme Hospital (主题医院中文版)](games/hospital/README.md) | `hospital` | [Changelog](games/hospital/CHANGELOG.md) | [36.42%](games/hospital/docs/port.md#coverage) | 100% | Complete |
 
 [Windows x64 coverage](docs/build.md#guest-block-coverage) counts each eligible DOS block once. Gameplay measures normal starts and menu-loaded saves in `--verify --coverage`. The all-tests figure also includes special entries and DOS path comparisons. The [startup survey](docs/build.md#startup-and-save-survey) explains how restored programs affect the percentages. The [long replay survey](docs/build.md#long-replay-survey) compares gameplay before and after extending the tests. **Complete** means the remaining gaps are hard to reach with prepared saves and normal input.
 
