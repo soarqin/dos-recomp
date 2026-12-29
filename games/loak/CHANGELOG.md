@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Restored the recorded replay timer and added prepared intermission routes through both discs.
+
 ## [20261227]
 
 ### Changed

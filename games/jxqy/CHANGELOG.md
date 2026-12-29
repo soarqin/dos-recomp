@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Added prepared NPC encounters, story sequences, gambling and party battles to the save survey.
+
 ## [20261227]
 
 ### Added

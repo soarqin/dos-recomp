@@ -32,6 +32,14 @@ The host clears the original ignoreVBE setting at 00473C58h to select the runtim
 
 ## Coverage
 
+### Objective survey on Windows x64
+
+The [14 new scenarios](../tests/verify.py) exercise the selector at 0041BAD2 by changing the chapter byte at 57354. Thirteen use the original first map roster with the 100 event flags at 75541 set. Stage 11 instead sets the leader's HP to zero before the check at 0041C0C4. The later handlers enter dialogue, map transitions and duels. Separate zero-HP trials for chapters 10, 14, 16 and 17 exited early. Only their event-flag variants are counted. These combinations can be impossible during normal play. Each launch starts at the title and loads the slot through the menu. Automatically created chapter saves are cleared between these independent cases.
+
+On DOS Ports fcede7f with these tests and pcrecomp bfebf57, 63 normal replays reached **9,275 / 26,907 (34.47%)**, including another 612 blocks and all 8,663 earlier hits. All 26,907 blocks passed DOS comparison, with zero special entries, zero exclusions and 100% union. Both builds passed and all 192 retained frames matched. Save-based verification is **Complete**. Reaching these handlers does not establish a continuous campaign or every ending. Other platforms were untested.
+
+**pcrecomp review.** The scenario selector belongs to the game. A four-way replay check varied PIT byte order and conventional memory placement. Only the high-byte-first counter restored the original duel frames. XYS and LOAK now share the [recorded counter](../../../common/replay_pit.h) with APS for automated replays. Interactive play retains the runtime defaults. The 69,900-retrace route again writes HitBack.SAV with the original payload hash.
+
 ### Longer Windows x64 replays
 
 Alternating each direction with keypad 5 continues the duel for 69,900 retraces. It writes HitBack.SAV, which affects the next menu load. The test uses a fresh directory, checks four frames and verifies the 81,377 bytes consumed by the loader. The rest of the 85,000-byte file is padding. Alternating left and keypad 5 produced no new blocks.

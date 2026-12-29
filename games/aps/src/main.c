@@ -1,5 +1,6 @@
 #include "port.h"
 #include "step.h"
+#include "replay_pit.h"
 
 enum { FRAME_WIDTH = 640, FRAME_HEIGHT = 480 };
 // The input routines at 43DBBDh and 43DAE0h read the BIOS data area
@@ -69,13 +70,6 @@ static void replay(void) {
     }
 }
 
-// The recorded colony actions depend on the old timer's high-byte-first
-// samples. Keep that clock for replays only, including the cold load.
-static uint8_t replay_counter(double seconds, uint32_t divisor, int second) {
-    uint32_t count = divisor - (uint32_t)(seconds * 1193182.0) % divisor;
-    return (uint8_t)(second ? count : count >> 8);
-}
-
 static int parse_scale(const char *s) {
     char *end;
     long n = strtol(s, &end, 10);
@@ -139,7 +133,7 @@ int main(int argc, char **argv) {
                         .stack = STACK,
                         .log = getenv("APS_TRACE") != NULL,
                         .interrupt = window_service,
-                        .pit_read = replay_mode ? replay_counter : NULL,
+                        .pit_read = replay_mode ? replay_pit_counter : NULL,
                         // Match the recorded driver's DPMI allocation sequence.
                         .conv_segment = replay_mode ? 0x100 : 0};
     int rc = dos32_run(&cfg);

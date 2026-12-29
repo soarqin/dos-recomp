@@ -161,6 +161,30 @@ def routes():
     ], [8220, 8520, 8930, 9310, 9740, 10310, 11020, 11900, 14800]
 
 
+def later_hospitals(run):
+    """Load the actual promotion saves after restoring JIN's original profile."""
+    for level in (3, 6, 9, 12, 7):
+        data = bytearray((run / f"stage{level}.sav").read_bytes())
+        if len(data) != 420314 or data[:7] != bytes([3, 0, level]) + b"FULL":
+            raise AssertionError(f"Unexpected hospital {level}")
+        # Start on July 25 with enough cash to hire staff. Let the game
+        # advance the calendar through the first annual report.
+        data[399030:399032] = bytes((25, 6))
+        struct.pack_into("<i", data, 399968 + 0x35, 275000)
+        if level == 7:
+            for y in (24, 39, 69, 84, 99, 129):
+                yield f"chart{y}", data, FAST + chart(y, 1250) + [
+                    (1490, 280, 250, 0), (1630, 200, 202), (1810, 410, 237),
+                    (2010, 162, 149), (2230, 390, 320), (2520, 1),
+                ]
+        else:
+            yield f"late{level}", data, FAST + [
+                (1430, 320, 240, 0), (2440, 18, 380), (2800, 1), (3100, 341, 457),
+                (3360, 217, 120), (3570, 338, 325), (3720, 355, 212), (3900, 1),
+                (4320, 386, 458), (4600, 1), (5150, 230, 458),
+            ]
+
+
 def promotion(run, level):
     """Promote from a normal Continue load and save the new map in slot two."""
     case = f"level{level}"

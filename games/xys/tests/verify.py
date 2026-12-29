@@ -244,6 +244,21 @@ def extended(first, dest):
         yield name, data, duel, frames
 
 
+def scenarios(first):
+    # 41BAD2 selects one of 22 objective handlers. Keep the first map's
+    # roster, but enter later handlers with the event flags already set.
+    # These synthetic combinations do not represent campaign progress.
+    for stage in (5, 6, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21):
+        data = bytearray(first)
+        data[57354] = stage
+        if stage == 11:
+            # 41C0C4 checks the leader's HP before the event flags.
+            struct.pack_into("<H", data, 59236 + 2, 0)
+        else:
+            data[75541:75641] = bytes([1]) * 100
+        yield f"objective-{stage}", data, LOAD + clicks(1010, 92, 55, 122, 130), (1540, 3110, 6260)
+
+
 def check(exe, game, work):
     smoke.check(exe, game, work)
     dest = replay.directory(work, "campaign-")
@@ -253,7 +268,18 @@ def check(exe, game, work):
     report = dest / "observed.txt"
     observed = []
     first, tutorial = (checked_file(game, f, SAVES) for f in SAVES)
-    for name, data, actions, frames in chain(cases(first, tutorial), extended(first, dest)):
+    objectives = None
+    routes = chain(cases(first, tutorial), extended(first, dest), scenarios(first))
+    for name, data, actions, frames in routes:
+        if name.startswith("objective-"):
+            if objectives is None:
+                objectives = replay.directory(work, "objectives-")
+                package_assets(game, objectives)
+            dest = objectives
+            slot = dest / "FINDGOD.SAV"
+            # Only this private directory contains synthetic chapter files.
+            for checkpoint in dest.glob("*.[sS][aA][vV]"):
+                checkpoint.unlink()
         if name == "duel-cross":
             # This route writes HitBack.SAV, which takes precedence on
             # later loads. Start with the duel slot alone.

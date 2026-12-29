@@ -12,7 +12,8 @@ from common.dos import checked_file
 
 from ..generate import package_assets
 from .campaign import (
-    HP, PLAYER, RELOAD, abilities, battles, consumables, continuations, finish, services, towns,
+    HP, PLAYER, RELOAD, abilities, battles, consumables, continuations, finish, intermissions,
+    services, towns,
 )
 from .smoke import TITLE, frame
 
@@ -144,6 +145,7 @@ def check(exe, game, work):
 
     src = saves["UJ52.SAV"]
     first = [*battles(src), *towns(src), *services(src), *abilities(src), *consumables(src)]
+    first.extend(intermissions(src))
     with ThreadPoolExecutor(min(os.cpu_count() or 1, 9)) as pool:
         list(pool.map(play, first))
         follow = [RELOAD, *continuations(read)]

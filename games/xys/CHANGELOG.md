@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Restored the recorded duel timer and added late objective handlers to the save survey.
+
 ## [20261227]
 
 ### Changed

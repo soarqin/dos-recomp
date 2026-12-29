@@ -1,5 +1,6 @@
 #include "port.h"
 #include "step.h"
+#include "replay_pit.h"
 
 enum { FRAME_WIDTH = 1024, FRAME_HEIGHT = 768 };
 #include "window32.h"
@@ -88,7 +89,8 @@ int main(int argc, char **argv) {
                         .entry = ENTRY,
                         .stack = STACK,
                         .log = getenv("LOAK_TRACE") != NULL,
-                        .interrupt = window_service};
+                        .interrupt = window_service,
+                        .pit_read = replay_mode ? replay_pit_counter : NULL};
     int rc = dos32_run(&cfg);
     close_files();
     end_audio(trace);

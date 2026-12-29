@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Added winter shortages, split ownership, siege and map event replays through the normal load menu.
+
 ## [20261227]
 
 ### Changed

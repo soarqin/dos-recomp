@@ -255,6 +255,37 @@ for companies in (20, 70, 100):
     )
 
 
+# Vary only the isolated city and calendar records. Start in November
+# with no garrison at home and 56,000 defenders at neighbouring Beiping.
+for stride in (2, 4, 5, 6):
+    year = 189 + stride
+    fields = {1707 + 86 * j: 0 for j in range(stride, 46, stride)}
+    fields.update({23: year, 211: year, 25: 11, 213: 11, 1793: 9, 1815: 56000, 1729: 0})
+    CASES[f"rush{stride}"] = (months(5), 1, fields, 9870)
+
+CASES["winter_shortage"] = (months(3), 1, {
+    23: 190, 211: 190, 25: 11, 213: 11, 229: 0, 231: 0, 233: 0, 235: 0,
+    237: 0, 239: 0, 1719: 0, 1721: 0, 1729: 0, 1731: 0,
+}, 5860)
+CASES["split_cities"] = (months(3), 1, {
+    **{1707 + 86 * j: (j + 9) % 10 for j in range(1, 46)},
+    23: 201, 211: 201, 25: 11, 213: 11,
+}, 5860)
+CASES["siege_shortage"] = (
+    DEPLOY + [(192, 298), (270, 293), (267, 286), (288, 227), (294, 219), (260, 274),
+              (211, 240), (293, 219), ENTER, (578, 294)] + [ENTER] * 24, 2,
+    {**SUPPLIES, 1805: 1, 1807: 0, 1815: 850, 1817: 0}, 7190,
+)
+
+# BIGMAP.EVT has six-byte records after its header. Place the formation
+# one row north, then walk onto each site with the same supplies.
+for index, x, y in ((13, 228, 65), (80, 117, 144), (83, 328, 224), (88, 282, 297)):
+    CASES[f"visit{index}"] = (
+        MARCH + [(238, 120), (238, 75), (245, 58), ENTER, ENTER, (564, 395), (563, 346), ENTER],
+        2, {**party(x, y - 1), 229: 8000, 233: 18000, 237: 15000}, 3810,
+    )
+
+
 def check(exe, game, work, reload, city, world):
     def group(names):
         directory = runs.directory(work, "orders-")
@@ -325,6 +356,17 @@ def check(exe, game, work, reload, city, world):
 
 
 HASHES = {
+    "rush2": "b81cda8525c7b377b22548611a6f5d7212e8d3e763af16599df37d869e3de1e6",
+    "rush4": "a1a957693b256c42334db10cc7c4fca66576cc8d0510a971269e48dda7732126",
+    "rush5": "66f71879b096d47d30c2458dd8b257b26fc2b00340b26296278bbf2a11d33907",
+    "rush6": "69a113cf59ce921c729b016954da333cb027ce01d97f171b4e161ae264e83d11",
+    "winter_shortage": "99ba71c6ca2073df098efd52bda5d6b5c3f43f05e7bf017ea7c947479a3a9b94",
+    "split_cities": "903b35b63e9b2956c51222bab25bf96983274d978610003fd6a57e543112a06b",
+    "siege_shortage": "e923964bf289fe563afee53a0d7a0c4202b37f23b1b0753ecf602b120d4a1dcf",
+    "visit13": "3249eab454db05ad816e720a9297f12e5d01aef7cfbf59601f625422f8db3005",
+    "visit80": "7f01180e1253af420b3fddefa60c802e1b72edef2e54810f4a32894dceeb5af7",
+    "visit83": "e961269d5d0b83c5f127fadfb0ada1aa349b0cf8c78e7897f9bbc3c5164f8621",
+    "visit88": "e43b23f5aa3cb28186611d5a54ce2e6e0e5b38d161a389351219ad51c50fe52b",
     "defense_20_battle": "775f7df2bb0cfbfbc1055e0f992108ccaeaebcca53b9c9c5581fab4c821d36c5",
     "defense_20": "5f2d75b061bd5be450c9b5e1b4e60db308f656f5cae75711f0fedd5cdebcd9d0",
     "defense_70_battle": "8e7ae9fa8bdcf05cf4216b0773b653aa65864c23eee6bbb343c64dbb5dcef314",

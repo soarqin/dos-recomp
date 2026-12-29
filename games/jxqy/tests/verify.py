@@ -1,6 +1,7 @@
 """Menu loads, save round trip and gameplay on private copies."""
 
 from common.replay import replay
+from . import encounters
 from .campaign import campaign, opening, repeat
 from .smoke import LOAD, events, frame, smoke, stage
 
@@ -44,3 +45,4 @@ def check(exe, game, work):
         print(f"Original slot {index + 1}", frame(run, 39000))
     campaign(exe, game, run)
     opening(exe, run)
+    encounters.check(exe, game, work)

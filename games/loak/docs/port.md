@@ -26,6 +26,14 @@ In a separate test copy, pointing the second CUE at the first ISO caused a disc-
 
 ## Coverage
 
+### Intermission survey on Windows x64
+
+The [27 additional routes](../tests/campaign.py) move the initial party to an intermission, clear the opposing roster and set the next map and disc fields. The game then loads the destination through the first rotating slot. This exercises separate event sequences, enemy setups and deployment screens on both discs, including maps 7, 30, 101, 124 and 146. The synthetic party composition does not establish a continuous campaign. An exploratory load of map 51 exited at tick 1,613 with status 255. It is outside the retained routes and remains unverified. All blocks remain eligible.
+
+On DOS Ports fcede7f with the changes under test and pcrecomp bfebf57, 203 normal replays reached **26,291 / 67,337 (39.04%)**, up 361 from the same suite without those intermissions. The earlier 25,930 hits were retained. All 67,337 blocks passed DOS comparison, with zero exclusions, zero special entries and 100% union. The regular build passed the same cases. All 800 retained frames and 203 traces matched. Save-based verification is **Complete**. Other platforms were untested.
+
+**pcrecomp review.** The save layout and cross-disc rules remain local. As in XYS, the opening depended on PIT byte order. Switching between two conventional memory bases made no difference. Using the [shared replay counter](../../../common/replay_pit.h) restored the original opening frame hashes without changing interactive timing or the expected images.
+
 ### Longer Windows x64 replays
 
 The replay continues issuing the same orders after turn ten, checks four frames through 105,000 retraces and verifies the retained rotating save at (9, 34) with 178 HP. Continuing the same sequence on stages 3, 9, 101 and 109 produced no additional hits. The town stops responding to the battle commands.

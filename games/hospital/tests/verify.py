@@ -39,6 +39,11 @@ def check(exe, game, work):
             name, actions = campaign.promotion(run, level)
             smoke.play(exe, run, name, actions, frames[name])
 
+        for name, data, actions in campaign.later_hospitals(run):
+            shutil.copytree(dos_file(game, "SAVE"), run / "SAVE", dirs_exist_ok=True)
+            dos_file(run / "SAVE", "JIN.H99").write_bytes(data)
+            smoke.play(exe, run, name, actions, frames[name])
+
     # Only the promotions share state. Each independent group runs in its own
     # directory with a private copy of the player's configuration and saves.
     with ThreadPoolExecutor(max_workers=4) as pool:

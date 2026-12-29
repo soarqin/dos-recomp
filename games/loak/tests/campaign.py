@@ -326,6 +326,14 @@ def staging(data, stage):
     return data[:enemy] + data[end:end + BAG]
 
 
+def intermissions(src):
+    # Dispatch the first roster via the intermission record. The game loads
+    # the destination map and creates its own opposing team and event state.
+    for stage in (7, 13, 19, 21, 30, 50, 101, 104, 110, 112, 113, 119, 120, 124,
+                  125, 126, 128, 129, 130, 133, 134, 139, 140, 141, 143, 144, 146):
+        yield Case(f"map{stage}", FIRST + skip(1260, 4800), (1710, 3410, 4960), staging(src, stage))
+
+
 def finish(read):
     # These checkpoints already contain the roster created by the game.
     # Stage 109 takes two routes through the confirmation prompt.

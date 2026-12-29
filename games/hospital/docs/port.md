@@ -60,9 +60,15 @@ The final instrumented run has 40 replays in `.work/hospital/coverage-mocatg2l/`
 
 The Release build without counters passed the same 40 replays in fresh directories. The two runs matched byte for byte across 199 frames, 40 traces including audio counts, 11 intermediate campaign saves and all 26 files in the five final save directories. The comparison is in `release-comparison.tsv` inside the retained coverage directory. The regular build log is `.work/hospital/regular.log`.
 
-The additional procedure roots, table padding and device entry points are specific to this executable. The port uses the existing pcrecomp APIs without a pin change.
+The original survey used explicit offsets for switch padding. The later review below retains only the two exceptional gaps, the procedure roots and device entry points in the port.
 
-### Remaining gameplay gaps
+### Later hospital survey and pcrecomp review
+
+The Windows x64 suite now loads the promotion saves for hospitals 3, 6, 7, 9 and 12 through Continue. It restores the original profile, sets July 25 and 275,000 cash and checks staffing, the annual report and six chart selections. The new cases added 236 gameplay hits. The 50 normal replays reached **20,507 / 55,653 (36.85%)** with zero special hits, zero exclusions, 55,653 DOS comparisons and 100% union. Both builds passed and all 247 retained frames matched. Save-based verification is **Complete**. These are prepared starts. They leave other patient, equipment and staff combinations untested.
+
+The [toolchain review](../../../docs/build.md#dos32-reuse-review) found zero fill to a 16-byte boundary at all 19 listed table starts. The shared audit checks every target, accepts isolated Watcom NOPs on request and still rejects malformed gaps. Only 00400003 and 0042FBF9 need explicit exceptions. Expanding the tests before extraction kept the comparison independent of the new routes.
+
+### Remaining gameplay gaps in the original survey
 
 The counts partition the 35,382 missing block heads by linear address. The representative ranges identify the larger gaps within each band. Blocks outside the game code include DOS library implementations that the native device services replace at their entry points.
 

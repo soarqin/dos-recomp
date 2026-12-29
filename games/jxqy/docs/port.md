@@ -33,6 +33,18 @@ The third and fourth system menu items are Load and Save. Advance the WPS97 scre
 
 ## Coverage
 
+### Prepared NPC encounters on Windows x64
+
+The [additional encounters](../tests/encounters.py) start in TITLE and load a private first slot. For each selected 2,784-byte PLACE record, the party stands one tile south of the first NPC and faces north. The save includes all 30 NPC positions and a purse of 1,000. These placements can cross normal story boundaries. The scripts and random draws run unchanged.
+
+- The storyteller in area 106 plays ANIM115 and the three voice clips. The casino in area 83 opens the wager screen. Area 173 loads enemy 14 and ally 19. With raised combat stats, the 1 and 999 HP cases reach the victory track and the reward sequence.
+- The two area 194 routes read the Go board and stone assets and reach the script callback at 3027:2B08. The checkpoints cover the transition, conversation and subsequent menus. They do not establish a complete game of Go.
+- The remaining scripted branches require specific combinations of flags, actors and prior choices. For example, a successful first interaction gives no guarantee about subsequent visits or the other endings.
+
+On DOS Ports fcede7f with these tests and pcrecomp bfebf57, 93 normal replays reached **8,536 / 19,064 (44.78%)**, up 1,099 with every old hit retained. MAIN accounts for all the gains. There were 32 hardware exclusions, zero special entries, 19,064 DOS comparisons and 100% union. Both builds passed and 261 retained frames matched. Save-based verification is **Complete** for this installation. Other platforms were untested.
+
+**pcrecomp review.** The NPC record offsets and script choices belong to this game. The existing 16-bit overlay and path interfaces handled all added cases.
+
 ### Longer Windows x64 replays
 
 A new path alternates ten more walks with battle commands after the two initial encounters. The replay checks nine battle and victory music pairs and three frames through 572 seconds. A second route produced ten victories but no additional distinct hits beyond the retained route. More repeated encounters use the same battle logic.
@@ -107,7 +119,7 @@ The audio checks exercise CD track changes, Sound Blaster DMA and IRQ delivery.
 | TITLE at 151E:0018, 156D:0016, 15A6:01BF, 162D:0025, 16A9:0112, 18BD:0051, 199E:0C86 and 1B56:0025 | Both early input and an unattended run to the final title exercise animation, timing and CD playback. The fixed movie data and installed audio configuration constrain decoder branches, alternate sound sources and interrupt timing. |
 | MAIN video at 1931:3051, 1931:48BE and 1931:5022 | Both launches, palette fades and map changes use VGA. Alternate displays, mode queries, banking and failed probes depend on adapter configuration. |
 | MAIN at 2029:300B, 2029:9000, 2029:B048, 3027:7006 and 3027:9052 | Different party sizes, item use, skill costs, combat outcomes and multiple maps cover the opening party. Later equipment, enemies and encounter patterns need coherent quest, character and location state. Changing only the map does not advance the story. |
-| Script dispatch at 2029:E00C, 3027:2BAA, 18D1:0006 and LINK overlays from 6000:0000 | Tried the opening, master, assassin, gate guard, inn, market, tavern, casino and cave. The Go board requires the script to install the callback at 3027:2B08. The starting chapter and its event flags do not supply that state. The remaining numbered stubs depend on specific script commands. |
+| Script dispatch at 2029:E00C, 3027:2BAA, 18D1:0006 and LINK overlays from 6000:0000 | Tried the opening, master, assassin, gate guard, inn, market, tavern, casino and cave. The Go board requires the script to install the callback at 3027:2B08. The initial survey missed that state. The area 194 routes above now reach this callback. The remaining numbered stubs depend on specific script commands. |
 | Story sequences at 1612:000C, 66B1:0000 and 6746:0000 | Tried new game through the first playable scene and extended dialogue. The later cutscenes and endings need matching chapter data and earlier branching decisions. No ending was staged. |
 
 The suite uses the supplied Chinese release on Windows x64. Other platforms,

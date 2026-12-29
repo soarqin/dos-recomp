@@ -27,6 +27,14 @@ Keep the packaged resources and libraries next to `DtkPort.exe`. Use a writable 
 
 ## Coverage
 
+### Winter campaigns and expedition events on Windows x64
+
+The [new orders](../tests/orders.py) use the game's own city and expedition saves. Four November loads combine a vacant home garrison, 56,000 troops in Beiping and different ownership patterns. Additional tests vary shortages, rival owners and a siege with one unit of defender food. The expedition moves the five-person formation one row north of BIGMAP.EVT records 13, 80, 83 and 88 and walks onto the sites. These artificial deployments are independent of campaign progression.
+
+On DOS Ports fcede7f with these tests and pcrecomp bfebf57, 103 normal replays reached **21,039 / 73,906 (28.47%)**. All 94 additional hits were in SANGOW (18,354 / 38,571), including 00411D11 and 00422E6B. The opening and ending kept their original totals. No prior hits were lost. All 73,906 blocks passed DOS comparison, with zero special entries, zero exclusions and 100% union. Both builds passed and 118 retained frames matched. Save-based verification is **Complete**. Other platforms were untested.
+
+**pcrecomp review.** The trigger coordinates and serialized army fields stay in this game. The remaining AI and tactical branches still depend on transient orders and decisions that the save writer omits. Only the campaign can benefit from edits to the SANDATA slots.
+
 ### Longer Windows x64 replays
 
 The November deployment uses the game-written city save and assigns 2,000, 7,000 or 10,000 troops. Each route checks the battle at retrace 24,500 and the map after nine more sets of orders at 58,000. The tests leave the opening and ending inventories unchanged. Other events depend on the resulting ownership and army locations.
