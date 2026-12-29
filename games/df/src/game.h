@@ -1,0 +1,13 @@
+#define GAME_TITLE "新世紀興亡史"
+#define GAME_ID "DF"
+#define GAME_ARCHIVE "DF.LIB"
+#define IMAGE_COUNT 2
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1200
+#define DOS_TICKS_PER_MS 5
+#define DOS_VGA_70HZ
+#define DOS_READONLY_ASSETS
+#define DOS_IRQ0_EOI
+#define DOS_VGA_READ

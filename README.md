@@ -8,6 +8,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 
 | Game | Build ID | Changes | Gameplay coverage | All tests | Save-based verification |
 | --- | --- | --- | ---: | ---: | --- |
+| [新世纪兴亡史](games/df/README.md) | `df` | [Changelog](games/df/CHANGELOG.md) | [71.43%](games/df/docs/port.md#coverage) | 100% | Complete |
 | [Anvil of Dawn (黎明之砧中文版)](games/anvilcn/README.md) | `anvilcn` | [Changelog](games/anvilcn/CHANGELOG.md) | [66.02%](games/anvilcn/docs/port.md#coverage) | 100% | Complete |
 | [Empire of the Angel II (天使帝国 II)](games/angel2/README.md) | `angel2` | [Changelog](games/angel2/CHANGELOG.md) | [71.31%](games/angel2/docs/testing.md#extended-coverage) | 100% | Complete |
 | [Xuan-Yuan Sword II (轩辕剑 II)](games/swd2/README.md) | `swd2` | [Changelog](games/swd2/CHANGELOG.md) | [76.41%](games/swd2/docs/port.md#coverage) | 100% | Complete |
