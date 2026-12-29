@@ -30,6 +30,9 @@ def report(path, dead=(), compared=()):
         raise ValueError(f"Unknown comparisons: {compared.difference(blocks)}")
     if dead & reached:
         raise ValueError(f"Reached excluded blocks: {dead & reached}")
+    eligible = len(blocks) - len(dead)
+    if not eligible:
+        raise ValueError("No eligible blocks after exclusions")
 
     modules = defaultdict(set)
     gaps = []
@@ -76,7 +79,6 @@ def report(path, dead=(), compared=()):
             lines.append(" ".join(addresses[i:i + 8]))
     (path / "uncovered.md").write_text("\n".join(lines) + "\n", encoding="ascii")
     # The union can reach 100% on the first run, before any save survey.
-    eligible = len(blocks) - len(dead)
     print(f"\nGameplay {len(play):,}/{eligible:,} ({len(play)/eligible:.2%})"
           f" | All tests {len(reached)/eligible:.2%}")
     print(f"Gameplay gaps: {path / 'uncovered.md'}")

@@ -5,6 +5,10 @@ The [game table](README.md#description) links to each port's own changelog.
 
 ## Unreleased
 
+### Fixed
+
+- Require fresh trace and coverage files after a replay restart. Reject an empty coverage denominator before writing reports.
+
 ### Changed
 
 - Grouped the game table by company and series. Coverage reports now finish with both percentages and the remaining verification steps for new ports.

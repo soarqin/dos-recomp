@@ -60,3 +60,10 @@ class CoverageTests(unittest.TestCase):
             (self.path / "a.bin").write_bytes(data)
             with self.assertRaises(ValueError):
                 report(self.path)
+
+    def test_no_eligible_blocks(self):
+        for bitmap in self.path.glob("*.bin"):
+            bitmap.write_bytes(bytes(4))
+        with self.assertRaisesRegex(ValueError, "No eligible blocks"):
+            report(self.path, (self.path / "blocks.txt").read_text().splitlines())
+        self.assertFalse((self.path / "summary.csv").exists())

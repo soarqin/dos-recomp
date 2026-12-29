@@ -48,15 +48,19 @@ def replay(exe: Path, run: Path, events: str, *, timeout=90, special=False, expe
     binary = stage_binary(exe, run)
     (run / "replay.txt").write_text(events, encoding="ascii")
     # Several suites reuse a directory to test a save followed by a cold restart.
+    trace = run / "trace.txt"
+    trace.unlink(missing_ok=True)
     if coverage_dir is not None:
         (run / "blocks.bin").unlink(missing_ok=True)
     result = subprocess.run([binary, "--replay"], cwd=run.parent, timeout=timeout)
     if result.returncode != expected_exit:
         raise subprocess.CalledProcessError(result.returncode, result.args)
+    log = trace.read_text(errors="replace")
     if coverage_dir is not None:
         # An entry event starts a module directly, bypassing the normal launcher.
         special = special or any(line.split()[1:2] == ["e"] for line in events.splitlines())
         prefix = "special-" if special else "play-"
+        data = (run / "blocks.bin").read_bytes()
         with tempfile.NamedTemporaryFile(dir=coverage_dir, prefix=prefix, suffix=".bin", delete=False) as out:
-            out.write((run / "blocks.bin").read_bytes())
-    return (run / "trace.txt").read_text(errors="replace")
+            out.write(data)
+    return log
