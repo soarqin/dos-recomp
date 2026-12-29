@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "LoakPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("loak_probe",)
 HASHES = {
     "LOAK.EXE": "44dad2c2a945becf9966fb2366bb7809edc3bfb33fa2a3ec969e5d35496839d8",
     "LOAK_1.iso": "6e1506e08a3801a7bbed1cffd13fd0810b15f12b0985fc9970a9cc26ac0c6dd9",

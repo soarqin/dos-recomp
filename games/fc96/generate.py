@@ -10,7 +10,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Fc96Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "INITMEM.COM": "30ef81df2b452bd1d1a398f9ea922436f7bde0356e38f956b4635663a149ea14",
     "START.EXE": "fa787ab5232fb166be06f15fc9ecaaa27ebef55e8ee444add484ae623ed82fa7",

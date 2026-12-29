@@ -12,7 +12,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Rich2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "SS.EXE": "61c0b4985b006cf1f3d610a85162538fa806f24783a904619adc9c40bb178055",
     "RUN.EXE": "ac2bf9c5432a70d781164bd069108aac6eaf806a90fdea35f2c9538446a14f48",

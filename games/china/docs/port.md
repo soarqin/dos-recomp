@@ -109,7 +109,7 @@ launch. The replays use the title menu to load the result.
 
 ### Reference checks
 
-The [probe](../tests/probe.c) links the same generated object files as the
+The [probe](../../../common/tests/probe32.c) links the same generated object files as the
 game. [The comparator](../tests/paths.py) checks the ordered inventory,
 next EIP, integer registers, defined flags, memory changes and I/O events
 against Unicorn. Fixtures supply valid selectors, the mouse and timer

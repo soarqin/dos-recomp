@@ -12,8 +12,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "Shk3Port"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("shk3_probe",)
 HASHES = {
     "SHK3_.EXE": "76252b577a6d531c83b3a92d0493095a0e3dc43626f83a785b79d23fbb6f8230",
     "SHK3_1.iso": "8c0b41527c290c638e9c6c3faedc2fb8ccb49470bae09821905adca4452ea3a3",

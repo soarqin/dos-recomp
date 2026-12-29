@@ -11,8 +11,6 @@ from common.iso9660 import iso_file
 from common.translate32 import generate_flat
 
 TARGET = "HommCN"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("hommcn_probe",)
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)
 HASHES = {

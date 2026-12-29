@@ -20,7 +20,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Sango2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "MAIN.EXE": "2096134be070033f1eed55992e83a469e8484b1f145e12cad910d91c0284d830",
     "TITLE2.EXE": "aadac76f80a2ea0a40992c159164d2112408277a1aa22aec598188aa92303fc1",

@@ -10,7 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "StardomNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "STAROPEN.EXE": "6cd9b75eeaae47c3c467aae6047fcfec48229c284ba2260d102e9c7bb6185b5c",
     "STARDOM.EXE": "67aa62fc6320b9516b6c904e2b4aee7ded121d69ca1a744fddb91efdbde0b570",

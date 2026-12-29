@@ -10,7 +10,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Nana2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "SB220.COM": "c4da0fe6cd67715a4bb21c112a7359d87c9655587905c7f5cf164442fda1e2e7",
     "NANA2.EXE": "e96e392e2ab7deb620a5694470e7e92f49379e6b160f081d12a54f6afb3d583c",

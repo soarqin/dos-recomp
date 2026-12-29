@@ -9,7 +9,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "WdragonNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "YNVSHELL.COM": "629d5c71c96b2502cd9d256b2fabd74e7275b7014f0a0743cd0dd07a8204a6b8",
     "YNFONT.EXE": "35b8c12be3b73983bbca6a2b856897e494230d99182e7380fb57fddddb633761",

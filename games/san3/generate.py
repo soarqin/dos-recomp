@@ -12,7 +12,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "San3Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "KOEI.COM": "a01afd679d20f4c09f40e85a003875293635bda38be12f3fb35bd4e0ba3e016d",
     "FMDRV.COM": "01ccd2fc09544940e208c4f68795441d5920fa351e64fa0062691d12636ac45f",

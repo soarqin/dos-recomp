@@ -1,8 +1,8 @@
 """Check the emitted APPARE dispatchers against the relocated DOS instructions."""
 
-from common.tests.paths import AX, BP, BX, DI, DS, SI, SP, SS, put
-from common.tests.paths import mz_images as images
+from common.tests.paths import AX, BP, BX, DI, DS, SI, SP, SS, mz_images, put
 
+images = mz_images
 COUNTS = {0: 540, 1: 684, 2: 8265, 3: 6900, 4: 1772, 5: 1176, 6: 809, 7: 355}
 
 

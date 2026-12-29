@@ -18,7 +18,6 @@ DEAD_BLOCKS = {
 }
 
 TARGET = "TaikouNative"
-VERIFY_TARGETS = ("taikou_rules",)
 HASHES = {
     "KOEI.EXE": "0a962c62baf32e8beda9f00d0c949bf9b22b811d9028cbca22176d1fd740fc1e",
     "FMDRV.COM": "803becf535bcf025447f60418573628dc4cdf69094ceaea5c16d377b27c7ddf0",

@@ -1,7 +1,8 @@
 """Compare the compiled modules with their relocated DOS images."""
 
-from common.tests.paths import AX, BP, DS, SI, SP, SS, mz_images as images, put
+from common.tests.paths import AX, BP, DS, SI, SP, SS, mz_images, put
 
+images = mz_images
 COUNTS = {0: 63, 1: 633, 2: 2099, 3: 18909, 4: 1588}
 # Enter the last block of each error display with its caller's real
 # continuation. The continuation itself is a single-instruction spin.

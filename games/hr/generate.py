@@ -13,7 +13,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "HrNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "SIG.COM": "512f0feeb6835cf99d9211a7c74606e153219968a34689b77ec0fe18d8a52981",
     "OP.EXE": "8154bb80d018210d8d96493bcdb80c44d1c0adb81419966539ae83812e79d2e2",

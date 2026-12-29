@@ -11,8 +11,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "ApsPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("aps_probe",)
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)
 # INT 33h mouse callback and the two sound timer wrappers.

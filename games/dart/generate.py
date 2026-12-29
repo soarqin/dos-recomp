@@ -11,8 +11,6 @@ from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "DartPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("dart_probe",)
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)
 HASHES = {"T-TIME.EXE": "dd3d4865f62bbf237facd5768d3d20544e45ef592ec5cc817639a32a95a56dac",

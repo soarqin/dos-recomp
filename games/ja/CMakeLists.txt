@@ -1,2 +1,6 @@
 add_dos32_port(JaggedAlliance)
 target_sources(ja_images PRIVATE src/sprites.c)
+if(DOS_COVERAGE)
+    target_sources(ja_probe PRIVATE tests/probe.c)
+    target_compile_definitions(ja_probe PRIVATE PROBE_STEP=dispatch_block)
+endif()

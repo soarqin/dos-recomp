@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "XysPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("xys_probe",)
 HASHES = {
     "MAP.EXE": "2715beb87647a9eb1dde4ae419563e40da4da117236d8e8c620cd2956e19a6ee",
     "SHENWEN.iso": "4ddc4e2fea1108c232dba0aa23df0b7b077a0fc18c76c7b94dde956912a5d447",

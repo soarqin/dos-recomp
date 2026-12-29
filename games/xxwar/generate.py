@@ -14,7 +14,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "XXWarNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "PLAY.EXE": "5511ae31258c2ae54bc91205155b3529a697ac22f9e3baa691d073c292ee055f",
     "UNALIS.SUN": "4ac984b735a8798dcf2b3d71b2a437ba86a2f754d4cd77ba3df5aa1884dec5a8",

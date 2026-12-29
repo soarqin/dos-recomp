@@ -18,7 +18,6 @@ from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "San5pkNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "SAN586.COM": "56b171930c8f47ae321c149a2b561dd7d6ec3602f3e580b5d8a246360aff8778",
     "TIMERPC.COM": "7a26b1dc14bfb2bb01aaf5d09bf0e449e7a3d20293736c6617c82b6c949d6f43",

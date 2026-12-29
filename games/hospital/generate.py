@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "HospitalPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("hospital_probe",)
 HASHES = {"HOSPITAL.EXE": "c0527f03853a565bc8fa5b134dc6e1bfe0f118cdc5c781cae5268d21a95aa60c"}
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)

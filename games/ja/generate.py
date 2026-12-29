@@ -12,8 +12,6 @@ from common.translate32 import generate_flat
 from . import sprites
 
 TARGET = "JaggedAlliance"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("ja_probe",)
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)
 HASHES = {"JA.EXE": "e4338ef68fb085ded94bd33c236ec4a2a2c74029d34fbfd1c7272a4bdb36ffb6"}

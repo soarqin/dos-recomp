@@ -5,6 +5,7 @@ import importlib
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -170,6 +171,8 @@ def midi_bank():
 
 def generate(port, game, work, cd_audio=False):
     output = work / "generated"
+    if work.is_symlink() or work.is_junction() or output.is_symlink() or output.is_junction():
+        raise ValueError(f"Invalid generated directory: {output}")
     output.mkdir(parents=True, exist_ok=True)
     # Do not disturb an existing build if the input fails validation. Keep
     # unchanged files' timestamps so incremental Ninja builds stay inexpensive.
@@ -198,10 +201,16 @@ def generate(port, game, work, cd_audio=False):
             encoding="utf-8",
             newline="\n",
         )
-        for path in source.iterdir():
-            target = output / path.name
-            if not target.exists() or path.read_bytes() != target.read_bytes():
+        current = {path.name: path for path in source.iterdir()}
+        for name, path in current.items():
+            target = output / name
+            if target.is_symlink() or not target.exists() or path.read_bytes() != target.read_bytes():
                 path.replace(target)
+        # CMake globs DOS/4GW pages. A different revision may have fewer chunks.
+        if "image.c" in current:
+            for old in output.glob("code_*.c"):
+                if old.name not in current and re.fullmatch(r"code_[0-9a-f]+\.c", old.name):
+                    old.unlink()
     print(f"Generated {output}", flush=True)
 
 
@@ -232,12 +241,7 @@ def compile_game(args, port, work):
     )
     targets = [port.TARGET]
     if args.verify:
-        targets.extend(port.VERIFY_TARGETS)
-        targets.extend(("dos_audio_test", "dos_display_test", "dos_files_test"))
-        if args.coverage:
-            targets.extend(getattr(port, "COVERAGE_TARGETS", ()))
-        if path_tests(args):
-            targets.append("dos_paths")
+        targets.append("dos_verify")
     subprocess.run(
         [CMAKE, "--build", build_dir, "--parallel", "8", "--target", *targets],
         cwd=work,

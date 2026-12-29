@@ -19,8 +19,6 @@ Create `games/<id>/` with a README, a [changelog](https://keepachangelog.com/en/
 | Entry in `generate.py` | Contract |
 | --- | --- |
 | `TARGET` | CMake executable target without a filename suffix. |
-| `VERIFY_TARGETS` | Tuple of additional targets for `--verify`. Use `()` if none are needed. |
-| `COVERAGE_TARGETS` | Optional tuple of additional targets for `--verify --coverage`. |
 | `generate(game, out)` | Read the original installation and write deterministic files directly into the staging directory. The builder adds `midi_bank.h` and `notices.c`. |
 | `package_assets(game, out)` | Optional hook for `--package-assets`. Copy only required resources to the staging directory. |
 
@@ -36,7 +34,7 @@ Both generators write `blocks.txt` in hit-counter order. Keep each module and ad
 Put native code in `src/` and call the matching [CMake helper](../common/port.cmake) in the game's `CMakeLists.txt`. Use the same target name as `TARGET` and reference generated files through `GENERATED`.
 
 - For **real mode**, call `add_dos_port(Target 0 1 ...)` with the generated module numbers. Provide `src/game.h` for dimensions, titles and constants, and `src/port.h` for startup, image selection, DOS EXEC/exit, [host services](port-reference.md#host-services) and file policy. See [Angel II](../games/angel2/src/port.h).
-- For **DOS/4GW**, call `add_dos32_port(Target)`. Provide `src/main.c`, `src/machine.c`, `src/audio.c` and `src/step.h`. Use the shared [display and audio](port-reference.md#display-and-audio) settings. See [Super 2](../games/super2/CMakeLists.txt).
+- For **DOS/4GW**, call `add_dos32_port(Target)`. Provide `src/main.c`, `src/machine.c` and `src/audio.c`. The [shared step header](../common/step.h) supplies the generated code bindings. Only add a local `src/step.h` for game-specific overrides, as in [Jagged Alliance](../games/ja/src/step.h). Use the shared [display and audio](port-reference.md#display-and-audio) settings. See [Super 2](../games/super2/CMakeLists.txt).
 
 Resolve original resources relative to the executable. Restrict game writes to the expected save and configuration files. Include the generated notices and document how to view them.
 
@@ -63,12 +61,12 @@ For acceptance, replay a transition from a fresh copy through the normal game me
 
 Implement `check(exe, game, work)` in both `tests/smoke.py` and `tests/verify.py`. Raise on failure. The builder runs only the selected suite, so include essential smoke checks in verification. Create an isolated run directory with [common.replay.directory(work)](../common/replay.py). Copy the required assets there yourself. `replay(exe, run, events)` stages the executable and libraries and runs the inputs. Use a deterministic clock and change settings only in the copy.
 
-Guard custom test targets with `if(BUILD_TESTING)`. For real-mode games with `tests/rules.c`, list the automatically defined `<id>_rules` in `VERIFY_TARGETS`. Invoke any required game-specific test programs from the suite.
+The builder requests the CMake target `dos_verify` for full verification. Real-mode ports automatically register `tests/rules.c` and `tests/mouse.c` when present. Register custom targets with `add_dependencies(dos_verify <target>)` under `if(BUILD_TESTING)` or `if(DOS_COVERAGE)`. Invoke game-specific test programs from the suite.
 
 Compare compiled blocks with DOS from matching states. Check control flow, registers, defined flags, memory and I/O. Retry reference faults with valid fixtures and fail on mismatches. Reuse the compiled game objects and keep these results separate from gameplay.
 
 - For the shared real-mode checker, supply `tests/path_cases.py` with module counts and any required fixtures. The builder runs [dos_paths](../common/tests/paths.py) automatically during coverage. See [Angel II](../games/angel2/tests/path_cases.py).
-- For DOS/4GW, provide `tests/probe.c` and set `COVERAGE_TARGETS = ("<id>_probe",)` with the actual build ID. When `common.replay.coverage_dir` is set, call the probe from [verify.py](../games/dynasty/tests/verify.py) and return the [compared block keys](../games/dynasty/tests/paths.py) exactly as written in `blocks.txt`.
+- For DOS/4GW, CMake builds `<id>_probe` from the [shared probe](../common/tests/probe32.c) and the generated pages. Subclass [Probe](../common/tests/paths32.py) in `tests/paths.py`. Supply the module name, image base, selectors, flag rules and per-block fixtures for the game. When `common.replay.coverage_dir` is set, call the probe from [verify.py](../games/dynasty/tests/verify.py) and return the [compared block keys](../games/dynasty/tests/paths.py) exactly as written in `blocks.txt`.
 
 ### Establish a playable build
 

@@ -1,7 +1,8 @@
 """KOUKAI2 callback tables, drawing parameters and exit continuations."""
 
-from common.tests.paths import BP, DI, DS, SI, SP, SS, mz_images as images, put
+from common.tests.paths import BP, DI, DS, SI, SP, SS, mz_images, put
 
+images = mz_images
 COUNTS = {0: 63, 1: 633, 2: 2792, 3: 20910, 4: 2289}
 # Each error handler closes the same set of files and then spins. Start
 # with the last file already closed, at the real POP BX / RETF epilogue.

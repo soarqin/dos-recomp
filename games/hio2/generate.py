@@ -8,7 +8,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "Hio2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "HIOSYS.EXE": "d41471d3d1c5f3b88e893b771734f2c29e57b7f018dc5585e818e4e1d525c32f",
     "HIO.EXE": "44c1fc1b77a0bceb3b76f3bd06c41461b394e79d7650754cb021a76807e37a76",

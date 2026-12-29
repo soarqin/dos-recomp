@@ -7,10 +7,13 @@ The [game table](README.md#description) links to each port's own changelog.
 
 ### Fixed
 
+- Remove obsolete DOS/4GW code pages after successful generation, including switches between the two M3K2 revisions.
 - Require fresh trace and coverage files after a replay restart. Reject an empty coverage denominator before writing reports.
 
 ### Changed
 
+- Share the DOS/4GW dispatcher declarations, native probe and Unicorn comparison loop. Games retain their own hardware overrides, fixtures and comparison rules.
+- Register verification programs with the CMake target `dos_verify` instead of repeating target lists in every generator.
 - Grouped the game table by company and series. Coverage reports now finish with both percentages and the remaining verification steps for new ports.
 - Updated pcrecomp to share width-aware carry flags and switch table alignment checks. Kept the recorded timer byte order for affected DOS32 replays.
 

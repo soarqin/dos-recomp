@@ -9,7 +9,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "Khan3Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "KOEI.COM": "a01afd679d20f4c09f40e85a003875293635bda38be12f3fb35bd4e0ba3e016d",
     "FMDRV.COM": "eec697595070ee6aae0fdd520e27e4e5849f5123584e1c3a99171f4b845418fe",

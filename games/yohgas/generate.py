@@ -8,7 +8,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "YohgasNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "SB220.COM": "c4da0fe6cd67715a4bb21c112a7359d87c9655587905c7f5cf164442fda1e2e7",
     "GUN'SHIP.EXE": "3faf0b65caba3e2d4eec1333d53eae2269093686e16020117cfd46ae7a238819",

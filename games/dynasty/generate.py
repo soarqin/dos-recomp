@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "DynastyPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("dynasty_probe",)
 HASHES = {"GAME.EXE": "c2556841ed1f64c1b7cfd957927ea43049144284d654e5dc5beddad399a3f571"}
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)

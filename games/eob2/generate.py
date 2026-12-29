@@ -12,7 +12,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Eob2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "START.EXE": "4c2adfff99fabfbef675d45134613237ef0dd78b0d4c66b5694dc7ef56a0fb45",
     "MGA.OVL": "824e2e348404d262f23eb498c3e0051dde6fa2ef1b3d6159bf9927a3c709e60a",

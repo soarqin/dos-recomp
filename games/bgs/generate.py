@@ -11,7 +11,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "BgsNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "BGS.COM": "f30f9f2f2d4d4c91090de99c0c3e4f45bd6ac52f97b47921a05af960d82560cb",
     "FLI.EXE": "a521d987e8343af39dd61568d3dc9719cfc97f67106edbb76592c1e582d390c6",

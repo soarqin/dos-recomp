@@ -9,7 +9,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "GseNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "SIM98.EXE": "28e7a8405185e3fc5376162ef8cfdb40ff5a0c614dd9e6cb649c14e9ebeed7df",
     "N18.EXE": "f91f90de122e933e0694ddb46b84e07ad3b1f1c059040be9bcdbfa7d73edf6b5",

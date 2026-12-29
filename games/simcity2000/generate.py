@@ -11,8 +11,6 @@ from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "SimCity2000Port"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("simcity2000_probe",)
 HASHES = {"SC2000.EXE": "95db565410e06e485adfdc5a559cf3326d7f3075402bcecbbe367229e13a344b"}
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)

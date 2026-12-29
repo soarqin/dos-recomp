@@ -10,7 +10,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "FStarNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "GENIUSBZ.EXE": "35df9140f76de8b9f8f1b7253bd992b61b344e337ef8f407571abcb7c2939fce",
     "FSTITLE.EXE": "7cc23e3f4c3666240d50de40b6ad2caad6c70cc367a2933a0f31877b95393373",

@@ -18,7 +18,6 @@ from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "Nobu6Native"
-VERIFY_TARGETS = ("nobu6_rules",)
 HASHES = {
     "TENSHOU.COM": "32522fe6105952407792ad35cdd696759f71d427b5425ca2906b0cf41c803404",
     "SBOPL2.COM": "302887bf1067ab985f742ae5f403a44dbc57234d4eb61d43d4cf128294f29daf",

@@ -9,7 +9,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "Fq4Native"
-VERIFY_TARGETS = ("fq4_rules",)
 HASHES = {
     "SPIC.EXE": "4988c7042ac8b7cd4b009fa8380f4b0365133f405d49a6a9facbe572069182e5",
     "FQ4OPN.EXE": "8d63025c60aeffd97dead9194d61abb20ef417ee322112b42b054a79d93f83b5",

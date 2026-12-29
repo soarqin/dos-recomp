@@ -13,7 +13,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Eob3Native"
-VERIFY_TARGETS = ()
 BASE = 0x200
 HASHES = {
     "DARK.GFF": "02bb6a6bc71853d129ce0dc3c8b7698327abbef23f770e8242d92d869c236abd",

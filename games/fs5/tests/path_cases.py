@@ -1,8 +1,8 @@
 """Compare every module with the original DOS instructions."""
 
-from common.tests.paths import BX, DI, DS, ES, SI, SP, SS, put
-from common.tests.paths import mz_images as images
+from common.tests.paths import BX, DI, DS, ES, SI, SP, SS, mz_images, put
 
+images = mz_images
 COUNTS = {0: 324, 1: 2303, 2: 10752, 3: 14481, 4: 16114, 5: 16296, 6: 16219}
 
 

@@ -11,7 +11,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "SchexNative"
-VERIFY_TARGETS = ()
 
 HASHES = {
     "XHD.COM": "7c9e81a2a11c9c02b7277d69a8149dbb40c7d5efbe357d5ff5c4d61354e99c76",

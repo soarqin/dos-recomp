@@ -9,7 +9,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Fs5Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "FSMAIN.EXE": "d87057445431e80cfda46e7dba9acbb13af40dd2afba774fe3fb7be94894a53c",
     "MENU.EXE": "d14e64510f26989eefb039dbf867ed60a24f32c487341fb842a2266a82ee6cc4",

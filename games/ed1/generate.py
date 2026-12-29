@@ -10,7 +10,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Ed1Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "TITLE.EXE": "c8b5d9f0578c4adcdde00bd73cf644aaac879972cefa80bcd2c228eca9a2f087",
     "NONE.COM": "2a330ac2677044a2fe1f8e752267565ef0ad406b260cf2ac82dd80b0c9648d8e",

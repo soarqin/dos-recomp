@@ -10,8 +10,6 @@ from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "EmperorPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("emperor_probe",)
 HASHES = {"SKING.EXE": "48103d169240f108878f0ff842e3c55c176792e2bfc82e0c8b69055bb81f478a"}
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)

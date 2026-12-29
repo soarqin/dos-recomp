@@ -1,8 +1,8 @@
 """Compare the Borland program and relocatable Creative driver with DOS."""
 
-from common.tests.paths import BP, BX, DI, DS, ES, SI, SP, SS, put
-from common.tests.paths import mz_images as images
+from common.tests.paths import BP, BX, DI, DS, ES, SI, SP, SS, mz_images, put
 
+images = mz_images
 COUNTS = {0: 18278, 1: 928}
 
 

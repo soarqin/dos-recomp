@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "Super2SPPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("super2sp_probe",)
 HASHES = {
     "SUPERSP.EXE": "6732ada35fbf413b466ec1844103b43ba36aa0bcd58dff18a0489bd7132ac197",
     "SUPERSP_1.iso": "d459770687ae740ed29dd25c20b2eb606ed9112d02cf9de3beabc0c98c0d22d1",

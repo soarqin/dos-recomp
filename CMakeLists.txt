@@ -114,6 +114,10 @@ if(TARGET nuked_opl3 AND NOT ANDROID)
     file(GENERATE OUTPUT "$<TARGET_FILE_DIR:nuked_opl3>/audio-libraries.txt"
         CONTENT "$<TARGET_FILE_NAME:nuked_opl3>\n${desktop_libraries}")
 endif()
+if(BUILD_TESTING)
+    # Port helpers register their checks alongside the targets they define.
+    add_custom_target(dos_verify)
+endif()
 add_subdirectory("games/${DOS_GAME}")
 target_link_libraries(${DOS_GAME}_core PUBLIC dos_display)
 
@@ -130,4 +134,5 @@ if(BUILD_TESTING)
     target_link_libraries(dos_display_test PRIVATE dos_display)
     add_executable(dos_files_test EXCLUDE_FROM_ALL common/tests/files.c)
     target_link_libraries(dos_files_test PRIVATE dos_display)
+    add_dependencies(dos_verify dos_audio_test dos_display_test dos_files_test)
 endif()

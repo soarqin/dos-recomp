@@ -14,7 +14,6 @@ from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "CelticTales"
-VERIFY_TARGETS = ()
 HASHES = {
     "SBDRV.COM": "ae33306ed7373b1771fe6dd1d1d87079aadbff76429417172fbf25dbce225821",
     "BGMDRV.COM": "3ce14c372ed0a63943d7b6c0c28ffa8aa0a872bce716fc432eb7e466d86f6f37",

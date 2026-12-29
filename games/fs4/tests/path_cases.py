@@ -1,9 +1,9 @@
 """Compare the five translated MZ images with real-mode DOS paths."""
 
 from common.dos import word
-from common.tests.paths import BP, BX, DI, DS, SP, SS, put
-from common.tests.paths import mz_images as images
+from common.tests.paths import BP, BX, DI, DS, SP, SS, mz_images, put
 
+images = mz_images
 COUNTS = {0: 360, 1: 3568, 2: 16665, 3: 16621, 4: 17447}
 
 

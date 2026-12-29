@@ -13,7 +13,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "Dra4Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "DRA4.COM": "beba2061eaaa0934712f911d2ebc1565009e3ba2691f9c3811424298de0004db",
     "DRA4.EXE": "882f50aa773a21a9faeb4d9496b60cb4fac106823783200011faf101bb32737a",

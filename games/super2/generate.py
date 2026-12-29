@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "Super2Port"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("super2_probe",)
 HASHES = {
     "SUPER2.EXE": "4359d51fa84d8ec14b960de39eeda6d7db284583bc1cc7b9aff9e27f6985cb7e",
     "Track01.iso": "9d1580f317b8e88865cb739ff4d3f3eb09a7535479f41a23c0accd0c0dd9dde2",

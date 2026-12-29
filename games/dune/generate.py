@@ -10,7 +10,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "DuneNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "LOGO.EXE": "275e1a3fa7694803979626b46d1c4b60a5b2ad1e988c5d017c994fd79c7f93d1",
     "DUNEPRG.EXE": "733f0b56c422efa4ef82a743a65dccf07e8fb919585e1a72a7660d6900a2f74c",

@@ -43,7 +43,7 @@ The round trip removes the second slot in the copy, saves a new game into it, ex
 
 ### Scope of the x86 checks
 
-The [probe](../tests/probe.c) links the generated game objects. [Reference tests](../tests/paths.py) run the relocated instructions in Unicorn with matching inputs, then compare next EIP, integer registers, defined flags, memory writes and I/O events. The probe uses Watcom's 53-bit precision control word from 45A474h. The Watcom FPATAN fallback has a block boundary at FNSAVE (41630Ch) to test the preceding store and the save with independent x87 states. The runtime does not reproduce all x87 tag and last-instruction metadata after a pop. Each comparison applies to the selected register and memory state. Full x87 environment equivalence is outside the scope of the probe.
+The [probe](../../../common/tests/probe32.c) links the generated game objects. [Reference tests](../tests/paths.py) run the relocated instructions in Unicorn with matching inputs, then compare next EIP, integer registers, defined flags, memory writes and I/O events. The probe uses Watcom's 53-bit precision control word from 45A474h. The Watcom FPATAN fallback has a block boundary at FNSAVE (41630Ch) to test the preceding store and the save with independent x87 states. The runtime does not reproduce all x87 tag and last-instruction metadata after a pop. Each comparison applies to the selected register and memory state. Full x87 environment equivalence is outside the scope of the probe.
 
 ## Coverage
 

@@ -10,7 +10,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "Luna2Native"
-VERIFY_TARGETS = ()
 HASHES = {"LUNA2.EXE": "a0d63f7a5a47c05058c42b8a58baf97bcfcff6ab62d62632f2bc0cdd741b4723"}
 BASE = 0x200
 CRT = 0x2151

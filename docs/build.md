@@ -183,7 +183,7 @@ A successful `--verify --coverage` run writes a new `.work/<id>/coverage-*/` dir
 | `uncovered.md` | Gameplay and All tests tables, exclusions and addresses missed by gameplay. |
 | `summary.csv` | Per-module and total counts for gameplay, special entries, DOS comparisons, union and eligible blocks. |
 | `paths.tsv`, `blocks.tsv` | Paths, visit counts and first visits from the [shared real-mode checker](../common/tests/paths.py). |
-| `probes.tsv` | Per-block fixtures, instruction counts and next EIP for ports using the [flat comparison format](../games/dynasty/tests/paths.py). |
+| `probes.tsv` | Per-block fixtures, instruction counts and next EIP for ports using the [flat comparison format](../common/tests/paths32.py). |
 
 [build.py](../build.py) uses the shared checker when `tests/path_cases.py` exists. It compares paths of 2–12 distinct blocks and fails if any eligible block is missing. Otherwise the builder uses the block keys returned by `tests/verify.py`. See [Connect the tests](adding-a-game.md#connect-the-tests).
 

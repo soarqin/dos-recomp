@@ -7,7 +7,10 @@ extern unsigned last_hit;
 extern int direction, fpu_cmp;
 extern const uint8_t program[];
 extern const uint32_t program_size;
-extern uint8_t hits[BLOCK_COUNT];
+#ifndef HIT_COUNT
+#define HIT_COUNT BLOCK_COUNT
+#endif
+extern uint8_t hits[HIT_COUNT];
 uint32_t missing_pc(uint32_t pc);
 int dos32_selector_limit(uint16_t selector, uint32_t *limit);
 uint32_t step(uint32_t pc);

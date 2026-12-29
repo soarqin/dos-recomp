@@ -8,7 +8,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "FS1Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "FMP3.COM": "907e5cc8ea249e9a9a1d5c04ec4df260360c8244e663f9ca61448a3a4cfc702d",
     "FSMAIN.EXE": "f1926abebf23803291697ed8952a19b01712d612d827904b13e5ac75b1987263",

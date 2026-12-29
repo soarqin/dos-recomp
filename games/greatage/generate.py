@@ -12,7 +12,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "GreatAgeNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "SDFA.EXE": "79eb0570ba13ad972f1f62952e0aedb0e8441df555561529ad106a8d0e904b13",
     "GRT.EXE": "dfbd230a968de4613a79f74041faa2f022c11e929f70e32c131e9bfa0435cd49",

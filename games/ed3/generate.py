@@ -9,7 +9,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Ed3Native"
-VERIFY_TARGETS = ("ed3_rules", "ed3_paths")
 HASHES = {
     "TITLE.EXE": "c8b5d9f0578c4adcdde00bd73cf644aaac879972cefa80bcd2c228eca9a2f087",
     "NONE.COM": "fd4f78100eaf55d4bb2e005ab88ea65d505901f848ab6215e3bd512b7ea07e73",

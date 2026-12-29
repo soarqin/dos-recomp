@@ -90,7 +90,7 @@ Each coverage run produces `summary.csv`, `uncovered.md`, `blocks.txt`, per-repl
 
 ### DOS comparison
 
-[The probe](../tests/probe.c) invokes the same compiled switch cases as the desktop executable. [The reference runner](../tests/paths.py) executes the matching relocated x86 instructions in Unicorn in protected mode. It checks the hit index, successor EIP, general registers, selected defined flags, memory writes and observable interrupt and port events. It restores state between probes. Retries use other initial states only for reference faults. A disagreement fails immediately. The rotate at `004DBA5C` must pass carry to RCL even for a complete rotation of AH. At `0050EAD7` FPREM must publish quotient bits to the following FNSTSW.
+[The probe](../../../common/tests/probe32.c) invokes the same compiled switch cases as the desktop executable. [The reference runner](../tests/paths.py) executes the matching relocated x86 instructions in Unicorn in protected mode. It checks the hit index, successor EIP, general registers, selected defined flags, memory writes and observable interrupt and port events. It restores state between probes. Retries use other initial states only for reference faults. A disagreement fails immediately. The rotate at `004DBA5C` must pass carry to RCL even for a complete rotation of AH. At `0050EAD7` FPREM must publish quotient bits to the following FNSTSW.
 
 As a separate check, the runner executes the quantity decision at `0047A66E` and the resurrection fee decision at `0047CE0B` on the original x86 code. For both sides of each threshold it checks whether the native replay took the success branch. These four cases add no new blocks to the union.
 

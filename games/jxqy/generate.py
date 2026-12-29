@@ -15,7 +15,6 @@ from common.translate import generate_images
 from .extract import BASE, extract
 
 TARGET = "JxqyNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "TITLE.EXE": "57d03143786c9efb28bbce38d78c82a2007402f74e3cea7873cb2747935d2649",
     "MAIN.EXE": "8e8bd812cc6abdad0b2a60e570daa3e1f616c37884b2319022a39619f19e4141",

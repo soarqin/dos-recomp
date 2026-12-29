@@ -11,7 +11,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Fs2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "FSMAIN.EXE": "251a69f14102f312dfd14ec45f9cf8c3eaf6d118c78571399baa8dd9d68fc779",
     "CTMIDI.DRV": "5c2141fac122770fd14318c6b9ed1e81d75cdc25071b6ebe81902c2b91715a0f",

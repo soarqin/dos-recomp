@@ -12,8 +12,6 @@ from common.iso9660 import iso_file
 from common.translate32 import generate_flat
 
 TARGET = "AnvilCNPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("anvilcn_probe",)
 HASHES = {
     "ANVIL.EXE": "f4beb74c3e673689485048114f7a58d3877596b1016054bdd8c9ea43a1511a86",
     "AOD.iso": "d9aaff25ef99ba78745ae528b2394724be9f63ad0385317ccf12f01606547767",

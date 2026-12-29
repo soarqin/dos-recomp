@@ -15,7 +15,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Gin3spNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "GIN3.COM": "770ed52607bf02584c125043830f22b19cc4b9a21f4909ad2f5f02d8fc8fd918",
     "OPEN.EXE": "dde640cd7e10ff1b756e9fc4f38564a389ecc69a343041c874817afbf375ab69",

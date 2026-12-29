@@ -9,7 +9,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "DfNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "DF.EXE": "c2629085bccab82b6249adafd7bcd16a175f440deddf80d296f0d0aac153483c",
     "DF.ORI": "f43e52ef568352413e5b0429181a084f5701a926b54731a50326d0e18cb2e90a",

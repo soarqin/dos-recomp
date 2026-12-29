@@ -10,7 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "MacrossNative"
-VERIFY_TARGETS = ()
 BASE = 0x300
 HASHES = {
     "MAIN.EXE": "61b8759a87744c1a684c6a74f08dd035c0b3c5bde173acfffaf241e1bc13a197",

@@ -8,7 +8,6 @@ from common.dos import checked_file, dos_file
 from common.translate import generate_images
 
 TARGET = "Swd2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "SWD2.EXE": "01e5193b804e1e011c6b1e98f988a5d145903386612bf4ba30febd952db75b9a",
     "MEO.EXE": "ac7ce3378a46cf234a5825c14617dd883f056d9f2870f8c74921dc5f06996f1b",

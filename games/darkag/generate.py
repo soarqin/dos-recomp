@@ -20,7 +20,6 @@ from . import micro
 from common.translate import generate_images
 
 TARGET = "DarkagNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "OPEN.ASV": "041356f924dcce16abbfaca5d8557110215d81c254074309986b92d23e6345e5",
     "END.ASV": "fa45a8aa168c12aebe0ff4c33d092f605ea9dff65b5bb845bb715e3e645db536",

@@ -13,7 +13,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "LovNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "TITLE.EXE": "5185846c1bd3e59d47e8cf7c39ea703e2375aac10f5b45a94fad496946677cd3",
     "RUN.EXE": "3bda704a438b7cd168a2c8dc35a6e2eb2947391a391635c9edb355a3bb5e822e",

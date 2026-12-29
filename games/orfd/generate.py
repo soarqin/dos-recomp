@@ -11,7 +11,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "OrfdNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "APPARE.EXE": "09a99f0f03ff46975562f56cb36307cfadb2aaad2adb57b1b579c5f755ec4bf2",
     "ORTITLE.DAT": "7d5ca5c7c2aecfe98023e9c547f97953132638b7239f234b339642ac23dd32f2",

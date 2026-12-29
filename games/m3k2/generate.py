@@ -12,8 +12,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "M3k2Port"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("m3k2_probe",)
 HASHES = {
     "MK2.EXE": "a0338f10e0d4c412f036160cbf61527e357764ba09857d71a4a386af447d54fb",
     "M3K2.EXE": "85978ce2259ed90e381e5f2d2b2f57ecdcbce6ec1f2c124a4ef48159e9d2e7f2",
@@ -88,9 +86,4 @@ def generate(game, out):
         out, "m3k2", *analyze(game), HANDLERS[name],
         Step32(idtr=IDTR, flat_far=True), executable=name,
     )
-    # The builder updates changed files in place. Clear the longer 1.02
-    # image's trailing C chunks when switching to 1.07 in the same tree.
-    if name == "M3K2.EXE":
-        for chunk in (0x117, 0x118, 0x119):
-            (out / f"code_{chunk:x}.c").write_text("/* No pages in 1.07. */\n", encoding="ascii")
     (out / "revision.h").write_text(f'#define GAME_EXE "{name}"\n', encoding="ascii")

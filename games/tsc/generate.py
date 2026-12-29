@@ -12,8 +12,6 @@ from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "TscPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("tsc_probe",)
 INTRO = 0x500000
 HASHES = {"T-TIME.EXE": "dd3d4865f62bbf237facd5768d3d20544e45ef592ec5cc817639a32a95a56dac",
           "T-TIME.GSV": "11c3f91e5db4e2f0755f5165f455352ee045f30408957bb3a7bba49d9e66353c",

@@ -3,7 +3,7 @@
 from copy import copy
 
 from common.tests.paths import (
-    AX, BP, BX, CX, DI, DS, DX, EFLAGS, ES, FLAGS, IP, REGS, SI, SP, SS, Runner as PathRunner,
+    AX, BP, CX, DI, DS, DX, EFLAGS, ES, FLAGS, IP, REGS, SI, SP, SS, Runner as PathRunner,
     defined_flags, put,
 )
 

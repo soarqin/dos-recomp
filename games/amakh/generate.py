@@ -10,7 +10,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "AmakhNative"
-VERIFY_TARGETS = ()
 HASHES = {
     "SFMDRV.COM": "a83797b8a186f747ee9b79c0987c4f498f3dfd7313b529fb5bee92d8a72e5d4a",
     "KH_INIT.EXE": "3aadd9107eeb60f1295c7f62f0113c7b8b106b86d04d4f38b1b09394ad44b870",

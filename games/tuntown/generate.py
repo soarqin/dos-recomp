@@ -11,8 +11,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "TunTownPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("tuntown_probe",)
 HASHES = {"TUNTOWN.EXE": "8c26896362681b1184f24948436d3ad78fb076de91ff3c6b4dfd5b5baa59d1ba"}
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)

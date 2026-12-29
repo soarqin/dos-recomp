@@ -5,10 +5,11 @@ uint32_t g_eax, g_ebx, g_ecx, g_edx, g_esi, g_edi, g_ebp, g_esp;
 uint16_t g_seg_cs, g_seg_ds, g_seg_es, g_seg_fs, g_seg_gs, g_seg_ss;
 uint32_t g_es_base, g_fs_base, g_gs_base, g_cs_base, g_ds_base;
 double g_st[8];
+uint64_t g_mm[8];
 uint16_t g_fpu_cw;
 int g_fp_top, direction, fpu_cmp;
 ptrdiff_t g_mem_base;
-uint8_t hits[BLOCK_COUNT];
+uint8_t hits[HIT_COUNT];
 unsigned last_hit;
 static unsigned events, enabled;
 static void event(uint32_t value) { events = events * 31 + value; }
@@ -21,21 +22,36 @@ uint8_t recomp_in8(uint32_t port) {
     event(0x20000 + port);
     return 0x55;
 }
+uint16_t recomp_in16(uint32_t port) { return recomp_in8(port); }
+uint32_t recomp_in32(uint32_t port) { return recomp_in8(port); }
 void recomp_out8(uint32_t port, uint8_t v) {
     event(0x30000 + port);
     event(v);
 }
+void recomp_out16(uint32_t port, uint16_t v) {
+    event(0x40000 + port);
+    event(v);
+}
+void recomp_out32(uint32_t port, uint32_t value) {
+    event(0x60000 + port);
+    event(value);
+}
 void recomp_ins(uint32_t port, uint32_t va, int size, uint32_t count, int dir) {
-    if (size != 1)
+    if (size != 1 && size != 2 && size != 4)
         abort();
-    for (; count; --count, va += dir)
-        MEM8(va) = recomp_in8(port);
+    for (; count; --count, va += dir * size) {
+        uint32_t value = recomp_in8(port);
+        memcpy((void *)ADDR(va), &value, size);
+    }
 }
 void recomp_outs(uint32_t port, uint32_t va, int size, uint32_t count, int dir) {
-    if (size != 1)
+    if (size != 1 && size != 2 && size != 4)
         abort();
-    for (; count; --count, va += dir)
-        recomp_out8(port, MEM8(va));
+    for (; count; --count, va += size * dir) {
+        if (size == 1) recomp_out8(port, MEM8(va));
+        else if (size == 2) recomp_out16(port, MEM16(va));
+        else recomp_out32(port, MEM32(va));
+    }
 }
 void recomp_set_seg(int reg, uint32_t v) {
     uint16_t *seg[] = {&g_seg_es, &g_seg_cs, &g_seg_ss, &g_seg_ds, &g_seg_fs, &g_seg_gs};
@@ -49,7 +65,18 @@ int dos32_selector_limit(uint16_t s, uint32_t *limit) {
     return s == 16 || s == 8;
 }
 
-unsigned probe(uint8_t *mem, uint32_t *s) {
+#ifdef RECOMP_DOS32_VGA
+// The comparison fixture uses RAM for the aperture and observes raw port I/O.
+uint8_t recomp_vga_read8(uint32_t a) { return MEM8(a); }
+void recomp_vga_write8(uint32_t a, uint8_t v) { MEM8(a) = v; }
+int recomp_vga_movs(uint32_t d, uint32_t s, uint32_t n, uint32_t size, int df) { return 0; }
+#endif
+
+#ifndef PROBE_STEP
+#define PROBE_STEP step
+#endif
+
+unsigned probe(uint8_t *mem, uint32_t *s, uint16_t control, int comparison) {
     g_mem_base = (ptrdiff_t)mem;
     uint32_t *regs[] = {&g_eax, &g_ebx, &g_ecx, &g_edx, &g_esi, &g_edi, &g_ebp, &g_esp};
     for (int i = 0; i < 8; ++i)
@@ -64,19 +91,16 @@ unsigned probe(uint8_t *mem, uint32_t *s) {
     direction = 1;
     enabled = s[9] & 512;
     events = g_fp_top = 0;
-    fpu_cmp = 1;
-    g_fpu_cw = 0x127f; // Watcom control word (53-bit precision)
+    fpu_cmp = comparison;
+    g_fpu_cw = control;
+    memset(g_mm, 0, sizeof g_mm);
     for (int i = 0; i < 8; ++i)
         g_st[i] = 1.0;
     last_hit = UINT32_MAX;
-    s[8] = step(s[8]);
+    s[8] = PROBE_STEP(s[8]);
     for (int i = 0; i < 8; ++i)
         s[i] = *regs[i];
     s[9] = (recomp_eflags(g_flag_k, g_flag_a, g_flag_b, g_flag_cf, direction) & ~512u) | enabled;
     s[10] = events;
     return last_hit;
-}
-void recomp_out16(uint32_t port, uint16_t v) {
-    event(0x40000 + port);
-    event(v);
 }

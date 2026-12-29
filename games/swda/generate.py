@@ -8,7 +8,6 @@ from common.dos import checked_file
 from common.translate import generate_images
 
 TARGET = "SwdaNative"
-VERIFY_TARGETS = ("swda_rules",)
 # The fixed arena always fits the launcher's 1000h paragraphs. INT 2Fh
 # reports no XMS manager, so 4399h stays clear and the cache-length table
 # at 2D0Ah remains zero. INT 61h falls through to the disk reader.

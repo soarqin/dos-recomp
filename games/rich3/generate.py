@@ -21,7 +21,6 @@ from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Rich3Native"
-VERIFY_TARGETS = ("rich3_rules",)
 HASHES = {
     "SS.EXE": "9e0b341ec820974f8da6fef2f57e57e05e4c5adf8c683f4b72ca133f97f138f6",
     "RICH3.DAT": "be14be5baba6123922952e5f1b649491cd544fc1a3a03b38a25bb881e41d189e"

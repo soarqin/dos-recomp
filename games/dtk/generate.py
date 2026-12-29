@@ -9,8 +9,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "DtkPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("dtk_probe",)
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)
 HASHES = {

@@ -14,7 +14,6 @@ from common.dos import checked_file, word
 from common.translate import generate_images
 
 TARGET = "Warlords2Native"
-VERIFY_TARGETS = ()
 HASHES = {
     "START.EXE": "bcd026fc5635eaeab75fc4174551c68a810e73aa988d7a85b4c69806dce7c047",
     "WARLORD2.EXE": "4a9414aca4705827c223390369334283436625cd9e9ce92f8e546b4011098fff",

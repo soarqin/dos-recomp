@@ -16,6 +16,36 @@ import build
 
 
 class BuildTests(unittest.TestCase):
+    def test_incremental_generation_prunes_only_obsolete_pages_after_success(self):
+        work = Path(self.enterContext(tempfile.TemporaryDirectory(dir=build.WORK)))
+        output = work / "generated"
+        output.mkdir()
+        for name in ("code_100.c", "code_11a.c", "code_notes.c", "target.txt"):
+            (output / name).write_bytes(b"original")
+        stamp = (output / "code_100.c").stat().st_mtime_ns
+
+        def generate(game, out):
+            (out / "image.c").write_bytes(b"image")
+            (out / "code_100.c").write_bytes(b"original")
+            (out / "code_101.c").write_bytes(b"new")
+            if not game:
+                raise ValueError("invalid input")
+
+        port = SimpleNamespace(generate=generate)
+        with self.assertRaisesRegex(ValueError, "invalid input"):
+            build.generate(port, None, work)
+        self.assertTrue((output / "code_11a.c").exists())
+        self.assertFalse((output / "code_101.c").exists())
+        with patch.object(build, "midi_bank", return_value=""), patch.object(
+            Path, "read_text", return_value="license"
+        ):
+            build.generate(port, work, work)
+        self.assertFalse((output / "code_11a.c").exists())
+        self.assertEqual((output / "code_101.c").read_bytes(), b"new")
+        self.assertEqual((output / "code_100.c").stat().st_mtime_ns, stamp)
+        for name in ("code_notes.c", "target.txt"):
+            self.assertEqual((output / name).read_bytes(), b"original")
+
     def test_lock_with_custom_default_index(self):
         uv = os.environ.get("UV") or shutil.which("uv")
         if not uv:
@@ -62,15 +92,14 @@ class BuildTests(unittest.TestCase):
         self.assertEqual({p.name for p in generated.iterdir()}, {"assets", "target.txt"})
 
     def test_verification_targets_are_opt_in(self):
-        port = SimpleNamespace(TARGET="Angel2", VERIFY_TARGETS=("angel2_rules",))
-        checks = ["angel2_rules", "dos_audio_test", "dos_display_test", "dos_files_test"]
+        port = SimpleNamespace(TARGET="Angel2")
         self.enterContext(patch.dict(os.environ))
         self.enterContext(patch.dict(sys.modules, ziglang=SimpleNamespace(__file__=__file__)))
         configure = self.enterContext(patch.object(build, "configure"))
         run = self.enterContext(patch.object(subprocess, "run"))
         for flags, testing, coverage, extra in (
-            (["--verify", "--coverage"], "ON", "ON", [*checks, "dos_paths"]),
-            (["--verify"], "ON", "OFF", checks),
+            (["--verify", "--coverage"], "ON", "ON", ["dos_verify"]),
+            (["--verify"], "ON", "OFF", ["dos_verify"]),
             (["--test"], "OFF", "OFF", []),
             ([], "OFF", "OFF", []),
         ):

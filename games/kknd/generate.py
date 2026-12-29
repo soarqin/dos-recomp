@@ -12,8 +12,6 @@ from common.iso9660 import iso_file
 from common.translate32 import generate_flat
 
 TARGET = "KkndPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("kknd_probe",)
 HASHES = {
     "KKND.EXE": "27e4d1196a379bd389a15e1807345da561b9a932ef8c4c0b2242b849bd30cb0b",
     "kknd.iso": "f41b07ef59dcef4485e0a1e799548cea1db44fbb14965a42aecc7b30bba2e731",

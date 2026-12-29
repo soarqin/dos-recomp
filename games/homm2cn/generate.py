@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "Homm2cnPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("homm2cn_probe",)
 HASHES = {
     "HEROES2.EXE": "d1d3fa391e165905a51f67e498dacff7f8367b8b455e4623651620f5a39d1a7d",
     "TRACK01.ISO": "c617c047def7d1a5f95542dd1fddfc655a410e71ebca32fc3bba128906997bb1",

@@ -10,8 +10,6 @@ from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
 TARGET = "ChinaPort"
-VERIFY_TARGETS = ()
-COVERAGE_TARGETS = ("china_probe",)
 BASE = 0x400000
 IDTR = (0x9F000, 0x7FF)
 HASHES = {"CHINA.EXE": "1ae950abef8e8403942faff7a36ad8da7d737177a58d0eb4e0e02803df91d5c7"}
