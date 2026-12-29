@@ -1,0 +1,15 @@
+#define GAME_TITLE "英雄傳說"
+#define GAME_ID "ED1"
+#define GAME_ARCHIVE "CD/ED1.CUE"
+#define IMAGE_COUNT 1006
+#define FIRST_IMAGE 0
+#define DOS_DOUBLE_MODE13 1
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 400
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 1600
+#define DOS_TICKS_PER_MS 4
+#define DOS_READONLY_ASSETS 1
+#define DOS_CDROM 1
+#define DOS_CD_AUDIO 1
+#define DOS_IRQ0_EOI
