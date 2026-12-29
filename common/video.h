@@ -10,11 +10,20 @@ static uint32_t pixels[SCREEN_HEIGHT][SCREEN_WIDTH];
 #endif
 static bool indexed;
 #ifdef DOS_SVGA_61
-// Mode 61h exposes 640x480 indexed pixels through a 64 KiB window at A000.
+// Banked indexed pixels through a 64 KiB window at A000.
+#ifndef DOS_SVGA_HEIGHT
+#define DOS_SVGA_HEIGHT 480
+#endif
+#ifndef DOS_SVGA_BANKS
+#define DOS_SVGA_BANKS 8
+#endif
+#ifndef DOS_SVGA_START
+#define DOS_SVGA_START 0
+#endif
 static bool mode61;
 static unsigned bank61;
-static uint8_t vram61[8][65536];
-static uint32_t pixels61[480][640];
+static uint8_t vram61[DOS_SVGA_BANKS][65536];
+static uint32_t pixels61[DOS_SVGA_HEIGHT][640];
 #endif
 #ifdef DOS_VBE_102
 static bool vbe_102;
@@ -308,9 +317,9 @@ static void render_screen(void) {
     }
 #ifdef DOS_SVGA_61
     if (mode61) {
-        for (int y = 0; y < 480; y++)
+        for (int y = 0; y < DOS_SVGA_HEIGHT; y++)
             for (int x = 0; x < 640; x++) {
-                unsigned pos = y * 640 + x;
+                unsigned pos = DOS_SVGA_START + y * 640 + x;
                 pixels61[y][x] = rgb[vram61[pos >> 16][pos & 65535]];
             }
         return;
@@ -374,7 +383,7 @@ static const void *render(int *width, int *height) {
 #ifdef DOS_SVGA_61
     if (mode61) {
         *width = 640;
-        *height = 480;
+        *height = DOS_SVGA_HEIGHT;
         return pixels61;
     }
 #endif
