@@ -3,18 +3,22 @@
 This log covers the build system, project architecture and shared code in `common/`.
 The [game table](README.md#description) links to each port's own changelog.
 
-## Unreleased
+## [0.2.1] - 2026-12-29
+
+### Added
+
+- Added 17 games to the desktop builder, bringing the total to 74. New titles include Theme Hospital, Jagged Alliance, K.K.N.D., Eye of the Beholder II and III, and the CD editions of The Legend of Heroes I and II.
 
 ### Fixed
 
-- Remove obsolete DOS/4GW code pages after successful generation, including switches between the two M3K2 revisions.
-- Require fresh trace and coverage files after a replay restart. Reject an empty coverage denominator before writing reports.
-- Stage FSTAR and Great Age resources for packaged builds. Resolve nested DOS paths case-insensitively and skip directory links during recursive resource copies.
+- Removed obsolete DOS/4GW code pages after successful generation, including when switching between the two M3K2 revisions.
+- Replay restarts now require fresh trace and coverage files. Coverage reports reject runs with no eligible blocks.
+- Packaged builds now include FSTAR and Great Age resources. Resource copies resolve nested DOS paths case-insensitively and skip directory links.
 
 ### Changed
 
-- Share the DOS/4GW dispatcher declarations, native probe and Unicorn comparison loop. Games retain their own hardware overrides, fixtures and comparison rules.
-- Register verification programs with the CMake target `dos_verify` instead of repeating target lists in every generator.
+- DOS/4GW ports now share dispatcher declarations, the native probe and the Unicorn comparison loop. Games retain their own hardware overrides, fixtures and comparison rules.
+- Registered verification programs with the CMake target `dos_verify` so generators no longer need to repeat the target lists.
 - Grouped the game table by company and series. Coverage reports now finish with both percentages and the remaining verification steps for new ports.
 - Updated pcrecomp to share width-aware carry flags and switch table alignment checks. Kept the recorded timer byte order for affected DOS32 replays.
 

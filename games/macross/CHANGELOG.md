@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [20261229]
 
 - Add the Macross 1.06 static target, including OP, MAIN and the configured Creative MIDI driver.
 - Support planar VGA page transfers through XMS, mouse input, Sound Blaster interrupts and ten DOS save slots.

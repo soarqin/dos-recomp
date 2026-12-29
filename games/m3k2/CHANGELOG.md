@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [20261229]
 
 - Use the shared generator cleanup when switching between 1.02 and 1.07. Empty placeholder pages are no longer needed.
 
