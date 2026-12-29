@@ -1,0 +1,17 @@
+#define GAME_TITLE "魔眼殺機 III"
+#define GAME_ID "EOB3"
+#define GAME_ARCHIVE "EYE.RES"
+#define IMAGE_COUNT 9
+#define SCREEN_WIDTH 320
+#define SCREEN_HEIGHT 200
+#define MOUSE_SCALE 2
+#define MOUSE_SCALE_Y 1
+#define BLOCKS_PER_MS 2400
+#define DOS_TICKS_PER_MS 10
+#define DOS_EMS_DEVICE
+#define DOS_BIOS_TIMER
+#define BIOS_KEYBOARD
+#define DOS_MOUSE_CURSOR
+#define DOS_READONLY_ASSETS
+#define DOS_REUSE_MEMORY
+#define DOS_LOCAL_PATH local_path
