@@ -2,13 +2,15 @@
 
 Follow the [repository guidelines](../AGENTS.md) and work through these steps in order. **A new port must reach Complete for save-based verification on the current host.** A successful build or 100% in **All tests** still requires the [gameplay survey](#extend-gameplay-coverage). Keep new logic in the port through [step 4](#4-verify-and-document). The only exception is a [blocking toolchain bug](../AGENTS.md#when-to-change-pcrecomp).
 
+A first static build from a DOS installation is a new port even if the request is phrased as “compile” or “mount this CD”. Track steps 4 and 5 separately from generating the executable. On resuming work, read the table, the game notes and the latest evidence for this game. Continue at the first unfinished check. A request to rebuild an already supported game only needs the [build instructions](build.md).
+
 ## 1. Identify the input
 
 Choose a short ID using lowercase ASCII letters, digits and underscores. Record which DOS launcher starts the game, which program it loads, and which files contain executable overlays or assets. For example, [Magic Dynasty](../games/dynasty/docs/port.md#original-installation) launches `GAME.EXE` from `PLAY.BAT`. The DOS extender and hardware setup utility are separate from the game.
 
 Read the installation in place via `--game`. Use [checked_file](../common/dos.py) to check SHA-256 hashes before applying revision-specific offsets. Keep extracted bytes, disassembly, build output and replay evidence under `.work/<id>/`. Never distribute game bytes or generated binaries.
 
-Create `games/<id>/` with a README, a [changelog](https://keepachangelog.com/en/1.1.0/) starting with Unreleased and a `docs/` directory for controls, revision details and coverage notes. Link the README, changelog and coverage notes in the [game table](../README.md). Start **Save-based verification** as **In progress**. Leave unmeasured figures blank.
+Create `games/<id>/` with a README, a [changelog](https://keepachangelog.com/en/1.1.0/) starting with Unreleased and a `docs/` directory for controls, revision details and coverage notes. Link the README, changelog and coverage notes in the [game table](../README.md). Place a sequel next to its series in release order. Otherwise use the original developer’s group, or the title order at the end for a standalone game. Start **Save-based verification** as **In progress**. Leave unmeasured figures blank.
 
 ## 2. Generate sources
 
@@ -84,15 +86,21 @@ Check startup, input and audio. Where saves exist, save, exit and reload through
 .\build.cmd "$id" --game "$game" --verify --coverage
 ```
 
+The first successful report establishes a baseline. Write its Gameplay and All tests figures in the table while keeping **In progress**. Continue with the gaps below even when a release executable already works, both builds agree or a prepared save reaches the credits.
+
 ### Extend gameplay coverage
 
 Repeat this loop while any practical gameplay case remains. Work from the **Gameplay gaps** in the latest [coverage report](build.md#guest-block-coverage), even when DOS comparisons cover every block.
 
 1. Group the gaps in `uncovered.md` by module and `CS:IP` or linear EIP. Trace callers to player actions, state changes or hardware conditions.
-2. Capture or construct valid saves just before those events. Preserve the record layout and checksums. Load through the game's menus, vary one condition at a time and test both sides of important thresholds. The [Dynasty replays](../games/dynasty/tests/campaign.py) test construction at 699, 700 and 701 silver. Try longer input sequences for transient states and games without saves.
-3. Use special setup only where normal play is impractical. Explain why and mark direct entries, script substitutions and injected states with `special=True`. For example, Dynasty uses `stage=N` to create mission saves. Only the subsequent fresh launches without that option and normal menu loads count as gameplay.
+2. Capture or construct menu-loadable saves just before those events. Preserve record layouts, references and checksums. Explain synthetic combinations, including states a normal campaign cannot produce. Verify that the game used the intended data. Load through the game's menus, vary one condition at a time and test both sides of important thresholds. The [Dynasty replays](../games/dynasty/tests/campaign.py) test construction at 699, 700 and 701 silver. Try longer input sequences for transient states and games without saves.
+3. For rare events, vary saved prerequisites or a serialized RNG seed and check both outcomes through normal input. A forced live roll, direct memory change or other runtime injection is a special entry. Preserve the production RNG and report the exact intervention. Explain why and mark direct entries, script substitutions and injected states with `special=True`. For example, Dynasty uses `stage=N` to create mission saves. Only the subsequent fresh launches without that option and normal menu loads count as gameplay.
 4. Check visible outcomes, audio activity or saved fields. Inspect frames before adopting hashes. Compare failures with DOS, document original quirks and fix port defects. Retain reproducible cases that add coverage or catch regressions.
 5. Rerun `--verify --coverage` after each batch. Update the game table and coverage notes from the new `summary.csv`. Review the remaining groups and try the next feasible case, even if the last batch added no hits.
+
+For script-heavy games, compare the script and map inventory with the events actually executed. Test interactions within maps, decisions after the first dialogue, and callbacks referenced by data. Check a sample of each remaining group before treating it as exhausted. If a replay exposes missing code, repair discovery, retain the failing case, regenerate and compare by module and address when the inventory changes.
+
+[ED1](../games/ed1/docs/port.md#coverage) had 100% DOS comparisons, 219 map entries and a prepared ending at 8,240/30,243 gameplay hits. Following event and NPC branches raised that to 19,075. In [ED2](../games/ed2/docs/port.md#coverage), 462 replays and full comparison of 42,629 known blocks still missed callbacks in twelve interactions. The corrected inventory contains 42,713 blocks. Comparing every discovered block cannot detect an undiscovered callback.
 
 ### Check the results
 
@@ -108,10 +116,24 @@ For example, [Magic Dynasty](../games/dynasty/docs/port.md#coverage) already had
 
 Before editing pcrecomp for reuse, including uncommitted changes, confirm **Complete** and a saved baseline for the current generator and test scripts. If either is missing, return to [step 4](#check-the-results).
 
-Look for repeated exceptions that follow a compiler or file format rule. For example, Dynasty replaced 23 table offsets with a shared check for alignment padding. Apply the [ownership rules](../AGENTS.md#when-to-change-pcrecomp). If no reusable rule remains, skip extraction and go to the final report.
+Review the entire change for this game, including code written before a context switch or rebase. Compare it with the pinned APIs and at least one related port. Search outside the generator for local fixes to generated instructions, flags and CPU state. Apply the [ownership rules](../AGENTS.md#when-to-change-pcrecomp).
+
+| What to inspect | How to decide |
+| --- | --- |
+| Lifter subclasses, string replacements in generated C, private flag helpers and extra runtime includes | Can a small instruction sequence reproduce the behavior without a game? Heroes I and K.K.N.D. both worked around byte and word carry flags. The destination width belongs in the lifter. K.K.N.D.’s branch on an undefined flag at 00422DA2 stays local. |
+| Table starts, excluded gaps, repeated roots and handwritten decoding | Derive the proposed rule from bytes. Test malformed and ambiguous inputs. Theme Hospital’s 19 switch prefixes are zero fill to a 16-byte boundary. Two exceptional addresses stay in the port. |
+| Media requests, input timing, save layouts, scripted callbacks and packaging | Keep title data in the port and share host policy here. Compare ED1 and ED2’s script encodings before sharing any interpretation. |
+
+Write a short **pcrecomp review** in the game notes. Identify the candidate, the related port or existing API, the evidence and the decision. If a general rule is confirmed, extract it in this task and verify it below. When there is no candidate, state what was checked and why it stays local. If publication needs authorization, keep the change local and report the pending publication and pin explicitly. A working local override is still a candidate for review.
 
 For an extraction, follow [Maintaining the fork](build.md#maintaining-the-fork). Before committing, rerun `--verify --coverage` with the same inputs and cases. Compare the ordered `blocks.txt` files first. Bitmap positions depend on block order. With matching inventories, compare each replay bitmap, observable checkpoints and DOS comparison results. Investigate any differences. If the inventory or gameplay coverage changes, reopen verification as **In progress** and repeat step 4 before proceeding.
 
 ### Final report
 
-Check that Git lists only intended source, build definitions and documentation. Report gameplay and all-tests coverage, save-based verification status, remaining limits and any toolchain changes. If the pin changed, record the new revision and comparison results alongside the original baseline.
+Before handing off each new port, read the final files and answer all three questions. Return to the corresponding step for any missing result.
+
+1. Does the row match the final `summary.csv` Total line, and do the linked notes justify **Complete** with concrete remaining gaps and a run without counters? Include gameplay hits/eligible, percentage, All tests, the explicit status, and a link to the notes in the answer.
+2. Do the notes contain the pcrecomp review and its outcome? Include what moved or why it stayed local. For a changed pin, record the old and new revisions, affected ports, comparison results and publication status.
+3. Are the reported files and evidence from the final generator, runtime and tests? Check the diff for accidental game data or build output. State any prepared starting point, untested platforms and limits.
+
+A real blocker warrants an unfinished report with the failed check, retained evidence and next case. An available executable alone is a progress update. A completed save survey with a pending toolchain review still leaves step 5 open.

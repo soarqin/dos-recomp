@@ -3,6 +3,13 @@
 This log covers the build system, project architecture and shared code in `common/`.
 The [game table](README.md#description) links to each port's own changelog.
 
+## Unreleased
+
+### Changed
+
+- Grouped the game table by company and series. Coverage reports now finish with both percentages and the remaining verification steps for new ports.
+- Updated pcrecomp to share width-aware carry flags and switch table alignment checks. Kept the recorded timer byte order for affected DOS32 replays.
+
 ## [0.2.0] - 2026-12-27
 
 - Expanded the desktop builder from 43 to 57 games, including Heroes of Might and Magic I and II, SimCity 2000 and Warlords II.

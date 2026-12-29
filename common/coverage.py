@@ -75,3 +75,10 @@ def report(path, dead=(), compared=()):
         for i in range(0, len(addresses), 8):
             lines.append(" ".join(addresses[i:i + 8]))
     (path / "uncovered.md").write_text("\n".join(lines) + "\n", encoding="ascii")
+    # The union can reach 100% on the first run, before any save survey.
+    eligible = len(blocks) - len(dead)
+    print(f"\nGameplay {len(play):,}/{eligible:,} ({len(play)/eligible:.2%})"
+          f" | All tests {len(reached)/eligible:.2%}")
+    print(f"Gameplay gaps: {path / 'uncovered.md'}")
+    print("New ports still require a save survey, verification without counters and "
+          "a pcrecomp review. See docs/adding-a-game.md, steps 4 and 5.")
