@@ -1,0 +1,6 @@
+foreach(id RANGE 0 463)
+    list(APPEND ed2_images ${id})
+endforeach()
+add_dos_port(Ed2Native ${ed2_images})
+target_include_directories(ed2_core PRIVATE "${GENERATED}")
+add_cd_audio(ed2_core)

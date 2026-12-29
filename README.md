@@ -25,6 +25,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Romance of the Three Kingdoms IV with Power Up Kit (三国志 IV 威力加强版)](games/san4pk/README.md) | `san4pk` | [Changelog](games/san4pk/CHANGELOG.md) | [53.14%](games/san4pk/docs/port.md#extended-coverage) | 100% | Complete |
 | [Romance of the Three Kingdoms V with Power Up Kit (三国志 V 威力加强版)](games/san5pk/README.md) | `san5pk` | [Changelog](games/san5pk/CHANGELOG.md) | [48.64%](games/san5pk/docs/port.md#coverage) | 100% | Complete |
 | [Dragon Slayer: The Legend of Heroes (英雄传说 I)](games/ed1/README.md) | `ed1` | [Changelog](games/ed1/CHANGELOG.md) | [63.07%](games/ed1/docs/port.md#coverage) | 100% | Complete |
+| [The Legend of Heroes II (英雄传说 II)](games/ed2/README.md) | `ed2` | [Changelog](games/ed2/CHANGELOG.md) | [51.51%](games/ed2/docs/port.md#coverage) | 100% | Complete |
 | [The Legend of Heroes III: The White Witch (英雄传说 III 白发魔女)](games/ed3/README.md) | `ed3` | [Changelog](games/ed3/CHANGELOG.md) | [75.18%](games/ed3/docs/port.md#reading-the-block-results) | 100% | Complete · [83.57% in extended survey](games/ed3/docs/uncovered.md) |
 | [The Legend of Heroes IV: A Tear of Vermilion (英雄传说 IV 朱红血)](games/ed4/README.md) | `ed4` | [Changelog](games/ed4/CHANGELOG.md) | [78.26%](games/ed4/docs/port.md#coverage) | 100% | Complete |
 | [Super (超时空英雄传说)](games/super/README.md) | `super` | [Changelog](games/super/CHANGELOG.md) | [69.20%](games/super/docs/port.md#coverage) | 100% | Complete |
