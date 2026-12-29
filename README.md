@@ -63,6 +63,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 | [Dune (沙丘魔堡)](games/dune/README.md) | `dune` | [Changelog](games/dune/CHANGELOG.md) | [70.70%](games/dune/docs/port.md#coverage) | 100% | Complete |
 | [嬉笑春秋](games/xxwar/README.md) | `xxwar` | [Changelog](games/xxwar/CHANGELOG.md) | [49.31%](games/xxwar/docs/port.md#coverage) | 100% | Complete |
 | [Farland Story (古大陆物语)](games/fs1/README.md) | `fs1` | [Changelog](games/fs1/CHANGELOG.md) | [57.81%](games/fs1/docs/port.md#coverage) | 100% | Complete |
+| [中国球王](games/fstar/README.md) | `fstar` | [Changelog](games/fstar/CHANGELOG.md) | [52.21%](games/fstar/docs/port.md#coverage) | 100% | Complete |
 | [殖民计划](games/aps/README.md) | `aps` | [Changelog](games/aps/CHANGELOG.md) | [74.72%](games/aps/docs/port.md#coverage) | 100% | Complete |
 | [Dart (运镖天下)](games/dart/README.md) | `dart` | [Changelog](games/dart/CHANGELOG.md) | [56.81%](games/dart/docs/port.md#coverage) | 100% | Complete |
 | [Celtic Tales (魔眼邪神)](games/celtict/README.md) | `celtict` | [Changelog](games/celtict/CHANGELOG.md) | [49.63%](games/celtict/docs/port.md#coverage) | 100% | Complete |

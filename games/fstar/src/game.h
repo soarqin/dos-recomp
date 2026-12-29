@@ -1,0 +1,21 @@
+#define GAME_TITLE "中国球王"
+#define GAME_ID "FSTAR"
+#define GAME_ARCHIVE "GAMEBMP/AGENIUS.GMP"
+#define IMAGE_COUNT 7
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 480
+#define MOUSE_SCALE 1
+#define BLOCKS_PER_MS 2000
+#define DOS_DOUBLE_MODE13
+#define DOS_SVGA_61
+#define DOS_INTERRUPT_HOOK
+#define DOS_BIOS_TIMER
+#define BIOS_KEYBOARD
+#define DOS_REUSE_MEMORY
+#define DOS_READONLY_ASSETS
+#define DOS_MOUSE_CURSOR
+#define DOS_EMS_DEVICE
+#define DOS_VGA_READ
+#define DOS_IRQ0_EOI
+#define DOS_TICKS_PER_MS 10
+void xms(CPU *);
