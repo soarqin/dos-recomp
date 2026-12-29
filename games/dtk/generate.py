@@ -1,11 +1,11 @@
 """Dragon Sango, Watcom C++ / DOS/4GW."""
-import shutil
 
 from blocks32 import discover, interrupt_stubs, watcom_stack_checks
 from le_parse import LEImage, code_pointers, relocated_callbacks, watcom_destructors
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_assets, copy_folders
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "DtkPort"
@@ -86,9 +86,5 @@ def generate(game, out):
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("DATA", "FRAME", "MAP", "PEO", "SOUND"):
-        shutil.copytree(dos_file(game, name), out / name, dirs_exist_ok=True)
-    for path in game.iterdir():
-        if path.suffix.upper() in (".RAW", ".PAT", ".LEN", ".NDX", ".CEL", ".DAT", ".FLI"):
-            shutil.copyfile(path, out / path.name.upper())
+    copy_folders(game, out, "DATA FRAME MAP PEO SOUND")
+    copy_assets(game, out, "*.RAW *.PAT *.LEN *.NDX *.CEL *.DAT *.FLI")

@@ -6,6 +6,7 @@ import blocks16
 import step16
 from analyze import load_dos
 
+from common.assets import copy_files, copy_folders
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -138,3 +139,10 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze, movable=(4, 5, 6))
+
+
+def package_assets(game, out, *, exclude_saves=""):
+    copy_folders(game, out, "GAMEBMP GAMECITY GAMEDATA GAMEDRV GAMEFACE GAMEHELP "
+                 "GAMEMIDI GAMEQUES GAMERES GAMEWIDE")
+    copy_folders(game, out, "GAMESAVE", exclude=exclude_saves)
+    copy_files(game, out, ("FSTAR.INI",))

@@ -1,11 +1,10 @@
 """Super 2 Gaiden: Northern Envoy, Taiwanese DOS/4GW release 1.3."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_frames
 from le_parse import LEImage, code_pointers, relocated_stores
 from step32 import Step32
 
+from common.assets import copy_files
 from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
@@ -59,11 +58,8 @@ def package_assets(game, out):
     disc = [f"SUPERSP_{n}.{ext}" for n in (1, 2) for ext in ("cue", "iso")]
     disc.extend(f"Track{n:02}.ogg" for n in range(2, 25))
     disc.extend(f"Track {n:02}.ogg" for n in (3, 4, 6, 7, 8, 9, 10, 11, 13, 14))
-    for folder, names in (("", files), ("CD", disc)):
-        dest = out / folder
-        dest.mkdir(parents=True, exist_ok=True)
-        for name in names:
-            shutil.copyfile(dos_file(game / folder, name), dest / name)
+    copy_files(game, out, files)
+    copy_files(game, out, disc, folder="CD")
     (out / "SAVE").mkdir(exist_ok=True)
 
 
@@ -87,6 +83,6 @@ def analyze(game):
 
 def generate(game, out):
     for n in (1, 2):
-        checked_file(game / "CD", f"SUPERSP_{n}.iso", HASHES)
+        checked_file(dos_file(game, "CD"), f"SUPERSP_{n}.iso", HASHES)
     generate_flat(out, "super2sp", *analyze(game), HANDLERS,
                   Step32(idtr=IDTR, flat_far=True), executable="SUPERSP.EXE")

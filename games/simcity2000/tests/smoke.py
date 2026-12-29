@@ -5,7 +5,7 @@ import re
 
 from common import replay
 
-from ..generate import CITIES, package_assets as prepare
+from ..generate import package_assets as prepare
 
 
 def key(t, scan):

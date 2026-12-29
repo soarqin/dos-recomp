@@ -1,11 +1,10 @@
 """Super 2 (U&J, DOS/4GW)."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_frames
 from le_parse import LEImage, code_pointers, relocated_stores
 from step32 import Step32
 
+from common.assets import copy_files
 from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
@@ -39,11 +38,9 @@ def package_assets(game, out):
     files = ("SUPER2.CFG", "SUPER2.BIN", "SUPER2.CEL", "SUPER2.PAL", "FSTAGE2.BIN")
     drivers = ("MIDPAK.AD", "MIDPAK.ADV", "MIDPAK.COM", "SOUNDRV.COM", "VECTOR.COM")
     disc = ("SUPER2.cue", "Track01.iso", *(f"Track{n:02}.ogg" for n in range(2, 16)))
-    for folder, names in (("", files), ("DRV", drivers), ("CD", disc)):
-        dest = out / folder
-        dest.mkdir(parents=True, exist_ok=True)
-        for name in names:
-            shutil.copyfile(dos_file(game / folder, name), dest / name)
+    copy_files(game, out, files)
+    copy_files(game, out, drivers, folder="DRV")
+    copy_files(game, out, disc, folder="CD")
     (out / "SAVE").mkdir(exist_ok=True)
     (out / "SAVE/FILE.IND").write_bytes(bytes(500))
 
@@ -175,7 +172,7 @@ def analyze(game):
 
 
 def generate(game, out):
-    checked_file(game / "CD", "Track01.iso", HASHES)
+    checked_file(dos_file(game, "CD"), "Track01.iso", HASHES)
     generate_flat(
         out, "super2", *analyze(game), HANDLERS, Step32(idtr=IDTR, flat_far=True)
     )

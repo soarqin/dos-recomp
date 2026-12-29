@@ -1,12 +1,11 @@
 """Translate the real-mode Borland FSMAIN program."""
 
-import shutil
-
 import step16
 
 from analyze import Analyzer, load_dos, relocated_far_immediates, relocated_far_pointers
 from blocks16 import discover, near_table, switch_targets
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -74,10 +73,5 @@ def generate(game, out):
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for path in game.iterdir():
-        if path.is_file() and path.suffix.upper() in {
-            ".DAT", ".DRV", ".DSK", ".GEM", ".IDX", ".LST", ".MAP", ".MID", ".MPZ",
-            ".MSG", ".PCM", ".SPZ", ".UNT", ".FNT", ".MFM", ".MCP", ".OJZ", ".ATR",
-        }:
-            shutil.copyfile(path, out / path.name.upper())
+    copy_assets(game, out, "*.DAT *.DRV *.DSK *.GEM *.IDX *.LST *.MAP *.MID *.MPZ *.MSG "
+                "*.PCM *.SPZ *.UNT *.FNT *.MFM *.MCP *.OJZ *.ATR")

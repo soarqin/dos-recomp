@@ -1,12 +1,11 @@
 """Jagged Alliance 1.13, Chinese DOS/4GW edition."""
 
-import shutil
-
 from blocks32 import discover, interrupt_stubs, watcom_frames
 from le_parse import LEImage, code_pointers, relocated_callbacks
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_files, copy_folders
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 from . import sprites
@@ -50,9 +49,6 @@ def generate(game, out):
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("CD.ROM", "SOUND.CFG", "JA_BIG.FNT", "JA_M_ENG.FNT", "JA_SMALL.FNT",
-                 "NLOGO.PCX", "MBLOGO.PCX", "TITLE.PCX"):
-        shutil.copyfile(dos_file(game, name), out / name)
-    for folder in ("DAT", "EDT", "FX", "MISC", "SNDS"):
-        shutil.copytree(dos_file(game, folder), out / folder, dirs_exist_ok=True)
+    copy_files(game, out, ("CD.ROM", "SOUND.CFG", "JA_BIG.FNT", "JA_M_ENG.FNT", "JA_SMALL.FNT",
+                           "NLOGO.PCX", "MBLOGO.PCX", "TITLE.PCX"))
+    copy_folders(game, out, "DAT EDT FX MISC SNDS")

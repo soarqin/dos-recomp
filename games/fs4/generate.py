@@ -5,7 +5,8 @@ import shutil
 from analyze import Analyzer, load_dos, relocated_far_immediates, relocated_far_tables
 from blocks16 import discover, switch_targets
 
-from common.dos import checked_file, word
+from common.assets import copy_assets
+from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Fs4Native"
@@ -60,15 +61,10 @@ def generate(game, out):
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for path in game.iterdir():
-        if path.is_file() and path.suffix.upper() in {
-            ".DAT", ".GEM", ".IDX", ".LST", ".MAP", ".MBP", ".MPZ", ".MSG", ".PCM",
-            ".SPZ", ".UNT",
-        }:
-            shutil.copyfile(path, out / path.name.upper())
+    copy_assets(game, out, "*.DAT *.GEM *.IDX *.LST *.MAP *.MBP *.MPZ *.MSG *.PCM *.SPZ "
+                "*.UNT")
     disc = out / "CD"
     disc.mkdir(exist_ok=True)
-    for path in (game / "CD").iterdir():
+    for path in dos_file(game, "CD").iterdir():
         if path.is_file() and path.suffix.upper() in (".CUE", ".ISO", ".OGG"):
             shutil.copyfile(path, disc / path.name)

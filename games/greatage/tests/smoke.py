@@ -2,16 +2,14 @@
 
 import hashlib
 import re
-import shutil
 
 from common.replay import directory, replay
+from ..generate import package_assets
 
 
 def fresh(game, work, name="smoke"):
     run = directory(work, name + "-")
-    for path in game.iterdir():
-        if path.is_file() and path.suffix.upper() not in {".EXE", ".DLL", ".BAT", ".INI"}:
-            shutil.copyfile(path, run / path.name.upper())
+    package_assets(game, run)
     return run
 
 

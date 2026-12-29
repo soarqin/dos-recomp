@@ -5,34 +5,61 @@ import tempfile
 from fnmatch import fnmatchcase
 from pathlib import Path
 
+from common.dos import dos_file
+
+
+def _copy(src, dest, skip, *, files=None, folders=(), uppercase=True):
+    if src.is_symlink() or src.is_junction():
+        raise ValueError(f"Linked resource directory: {src}")
+    if dest.resolve().is_relative_to(src.resolve()):
+        raise ValueError(f"Cannot copy resources into their source: {src}")
+    dest.mkdir(parents=True, exist_ok=True)
+    selected = set()
+    for path in src.iterdir():
+        name = path.name.upper()
+        if name.startswith(".") or any(fnmatchcase(name, pat) for pat in skip):
+            continue
+        if path.is_symlink() or path.is_junction():
+            continue
+        folder = path.is_dir() and (files is None or name in folders)
+        resource = path.is_file() and (files is None or any(fnmatchcase(name, pat) for pat in files))
+        if not folder and not resource:
+            continue
+        if name in selected:
+            raise ValueError(f"Duplicate DOS name in {src}: {name}")
+        selected.add(name)
+        target = dest / (name if uppercase else path.name)
+        if folder:
+            _copy(path, target, skip, uppercase=uppercase)
+        else:
+            shutil.copyfile(path, target)
+
 
 def copy_assets(game, out, patterns, *, folders="", exclude=""):
-    """Select DOS names case-insensitively. Never follow links into other trees."""
-    out.mkdir(parents=True, exist_ok=True)
-    files, dirs, skip = patterns.split(), folders.split(), exclude.split()
+    """Select DOS names case-insensitively and use uppercase destination names."""
+    _copy(game, out, exclude.upper().split(), files=patterns.upper().split(),
+          folders=folders.upper().split())
 
-    def copy(src, dest, nested=False):
-        selected = set()
-        for p in src.iterdir():
-            name = p.name.upper()
-            if name.startswith(".") or any(fnmatchcase(name, pat) for pat in skip):
-                continue
-            if p.is_symlink() or p.is_junction():
-                continue
-            folder = p.is_dir() and (nested or name in dirs)
-            resource = p.is_file() and (nested or any(fnmatchcase(name, pat) for pat in files))
-            if not folder and not resource:
-                continue
-            if name in selected:
-                raise ValueError(f"Duplicate DOS name in {src}: {name}")
-            selected.add(name)
-            if folder:
-                (dest / name).mkdir(exist_ok=True)
-                copy(p, dest / name, True)
-            else:
-                shutil.copyfile(p, dest / name)
 
-    copy(game, out)
+def copy_folders(game, out, names, *, exclude=""):
+    """Copy required directories, preserving the spelling used by native file lookups."""
+    skip = exclude.upper().split()
+    for name in names.split():
+        _copy(dos_file(game, name), out / name, skip, uppercase=False)
+
+
+def copy_files(game, out, names, *, folder=""):
+    """Require every named file and preserve spaces and case in disc track names."""
+    source = dos_file(game, folder)
+    if source.is_symlink() or source.is_junction():
+        raise ValueError(f"Linked resource directory: {source}")
+    dest = out / folder
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        path = dos_file(source, name)
+        if path.is_symlink():
+            raise ValueError(f"Linked resource: {path}")
+        shutil.copyfile(path, dest / name)
 
 
 def package(port, game, generated):

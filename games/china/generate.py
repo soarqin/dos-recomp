@@ -1,12 +1,11 @@
 """China 2.0 (1996-09-10), Watcom C / DOS/4GW."""
 
-import shutil
-
 from blocks32 import discover, interrupt_stubs, watcom_stack_checks
 from le_parse import LEImage, code_pointers, relocated_callbacks
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_files, copy_folders
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "ChinaPort"
@@ -44,10 +43,6 @@ def generate(game, out):
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("ASCII.EMG", "BIG5.IMG", "BIG5.TAB", "PALETTE", "PALETTE1"):
-        shutil.copyfile(dos_file(game, name), out / name)
-    for name in ("GRAPH", "HELP", "HISTORY", "IMAGE", "MUSIC", "SCIENCE"):
-        shutil.copytree(dos_file(game, name), out / name, dirs_exist_ok=True)
-    (out / "SAVE").mkdir(exist_ok=True)
-    shutil.copyfile(dos_file(dos_file(game, "SAVE"), "DYNA-00.DAT"), out / "SAVE/DYNA-00.DAT")
+    copy_files(game, out, ("ASCII.EMG", "BIG5.IMG", "BIG5.TAB", "PALETTE", "PALETTE1"))
+    copy_folders(game, out, "GRAPH HELP HISTORY IMAGE MUSIC SCIENCE")
+    copy_files(game, out, ("DYNA-00.DAT",), folder="SAVE")

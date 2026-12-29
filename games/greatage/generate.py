@@ -8,6 +8,7 @@ from unicorn.x86_const import (
     UC_X86_REG_SP, UC_X86_REG_SS,
 )
 
+from common.assets import copy_assets
 from common.dos import checked_file, word
 from common.translate import generate_images
 
@@ -147,3 +148,8 @@ def analyze(module, base, data):
 
 def generate(game, out):
     generate_images(out, images(game), analyze, movable={5})
+
+
+def package_assets(game, out):
+    # The DOS programs share a flat resource directory, including paired save files.
+    copy_assets(game, out, "*", exclude="*.EXE *.DLL *.BAT *.INI *.SO *.DYLIB DOSPORTS.LST")

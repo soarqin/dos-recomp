@@ -1,12 +1,11 @@
 """Magic Dynasty, Chinese version 1.0 (Watcom C++ / DOS/4GW)."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_frames, watcom_stack_checks
 from le_parse import LEImage, code_pointers, watcom_destructors
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_files, copy_folders
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "DynastyPort"
@@ -24,11 +23,8 @@ EXTRA = (
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("DYNASTY.CFG", "CONFIG.SYS"):
-        shutil.copyfile(dos_file(game, name), out / name)
-    for name in ("FLI", "FNT", "FST", "MAP", "MUSIC", "WAV"):
-        shutil.copytree(dos_file(game, name), out / name, dirs_exist_ok=True)
+    copy_files(game, out, ("DYNASTY.CFG", "CONFIG.SYS"))
+    copy_folders(game, out, "FLI FNT FST MAP MUSIC WAV")
 
 
 def analyze(game):

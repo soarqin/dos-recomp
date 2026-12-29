@@ -4,8 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
-from common.assets import copy_assets, package
+from common.assets import copy_assets, copy_files, copy_folders, package
 from common.dos import dos_file
 
 
@@ -63,6 +64,49 @@ class AssetsTest(unittest.TestCase):
         (self.game / "TRACK01.ISO").touch()
         with self.assertRaises(ValueError):
             copy_assets(self.game, self.assets, "*.ISO")
+
+    def test_dos_path_resolves_parent_and_leaf(self):
+        folder = self.game / "Driver"
+        folder.mkdir()
+        (folder / "Sound.Drv").write_bytes(b"driver")
+        self.assertEqual(dos_file(self.game, r"DRIVER\sound.drv").read_bytes(), b"driver")
+        with self.assertRaises(FileNotFoundError):
+            dos_file(self.game, "missing/file").read_bytes()
+
+    def test_required_folders_keep_spelling_and_filter_recursively(self):
+        folder = self.game / "dAtA" / "Maps"
+        folder.mkdir(parents=True)
+        (folder / "Scenario.Dat").write_bytes(b"map")
+        (folder / "setup.exe").touch()
+        (folder / ".hidden").touch()
+        copy_folders(self.game, self.assets, "DATA", exclude="*.EXE")
+        dest = self.assets / "DATA/Maps"
+        self.assertEqual([p.name for p in dest.iterdir()], ["Scenario.Dat"])
+        self.assertEqual((dest / "Scenario.Dat").read_bytes(), b"map")
+        with self.assertRaises(FileNotFoundError):
+            copy_folders(self.game, self.assets, "MISSING")
+        with self.assertRaisesRegex(ValueError, "source"):
+            copy_folders(self.game, folder, "DATA")
+
+    def test_named_disc_tracks_are_required(self):
+        disc = self.game / "cd"
+        disc.mkdir()
+        (disc / "TRACK 02.OGG").write_bytes(b"track")
+        copy_files(self.game, self.assets, ["Track 02.ogg"], folder="CD")
+        self.assertEqual([p.name for p in (self.assets / "CD").iterdir()], ["Track 02.ogg"])
+        with self.assertRaises(FileNotFoundError):
+            copy_files(self.game, self.assets, ["Track 03.ogg"], folder="CD")
+
+    def test_directory_links_are_not_traversed(self):
+        data = self.game / "DATA"
+        linked = data / "linked"
+        linked.mkdir(parents=True)
+        (linked / "private.bin").touch()
+        with patch.object(Path, "is_junction", lambda p: p == linked):
+            copy_folders(self.game, self.assets, "DATA")
+            self.assertFalse((self.assets / "DATA/linked").exists())
+            with self.assertRaisesRegex(ValueError, "Linked resource"):
+                copy_folders(data, self.assets, "linked")
 
 
 if __name__ == "__main__":

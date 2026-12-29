@@ -1,11 +1,10 @@
 """Heroes of Might and Magic II, Chinese DOS/4G CD edition."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_stack_checks
 from le_parse import LEImage, code_pointers, relocated_callbacks
 from step32 import Step32
 
+from common.assets import copy_files, copy_folders
 from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
@@ -81,11 +80,9 @@ def generate(game, out):
 
 
 def package_assets(game, out, *, saves=True):
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("DATA", "MAPS", "SOUND", "CD"):
-        shutil.copytree(dos_file(game, name), out / name, dirs_exist_ok=True)
+    copy_folders(game, out, "DATA MAPS SOUND CD")
     if saves:
-        shutil.copytree(dos_file(game, "GAMES"), out / "GAMES", dirs_exist_ok=True)
+        copy_folders(game, out, "GAMES")
     else:
         (out / "GAMES").mkdir(exist_ok=True)
-    shutil.copyfile(dos_file(game, "HEROES2.CFG"), out / "HEROES2.CFG")
+    copy_files(game, out, ("HEROES2.CFG",))

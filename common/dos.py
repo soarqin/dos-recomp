@@ -9,11 +9,15 @@ def word(data, pos):
 
 
 def dos_file(game, name):
-    path = game / name
-    if path.exists():
-        return path
-    wanted = name.upper()
-    return next((p for p in game.iterdir() if p.name.upper() == wanted), path)
+    """Resolve the spelling of every DOS path component, including driver directories."""
+    path = game
+    for part in name.replace("\\", "/").split("/"):
+        exact = path / part
+        if not exact.exists() and path.is_dir():
+            wanted = part.upper()
+            exact = next((p for p in path.iterdir() if p.name.upper() == wanted), exact)
+        path = exact
+    return path
 
 
 def checked_file(game, name, hashes):

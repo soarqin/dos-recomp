@@ -1,11 +1,10 @@
 """Translate FSMAIN and the six MZ children it runs through MIMIC."""
 
-import shutil
-
 from analyze import Analyzer, load_dos, relocated_far_immediates, relocated_far_pointers
 from blocks16 import discover, switch_targets
 
-from common.dos import checked_file, word
+from common.assets import copy_assets, copy_files
+from common.dos import checked_file, dos_file, word
 from common.translate import generate_images
 
 TARGET = "Fs5Native"
@@ -64,23 +63,16 @@ def analyze(module, base, data, raw):
 
 
 def generate(game, out):
-    checked_file(game / "img", "FS5.cue", {
+    checked_file(dos_file(game, "img"), "FS5.cue", {
         "FS5.cue": "005eda71151c839ded563716d9b1eff34dee221a53deb502a453e4115f616cd7",
     })
-    if (game / "img" / "FS5.bin").stat().st_size != 405884640:
+    if dos_file(game, "img/FS5.bin").stat().st_size != 405884640:
         raise ValueError("Expected the 21-track FS5.bin")
     inputs = [checked_file(game, name, HASHES) for name in HASHES]
     generate_images(out, images(inputs), lambda m, b, d: analyze(m, b, d, inputs[m]))
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
-    for path in game.iterdir():
-        if path.is_file() and path.suffix.upper() in {
-            ".CD", ".DAT", ".DSK", ".GEM", ".IDX", ".LST", ".MAP", ".MBP", ".MPZ",
-            ".MSG", ".PCM", ".RCP", ".RGB", ".SPZ", ".UNT",
-        }:
-            shutil.copyfile(path, out / path.name.upper())
-    (out / "img").mkdir(exist_ok=True)
-    for name in ("FS5.cue", "FS5.bin"):
-        shutil.copyfile(game / "img" / name, out / "img" / name)
+    copy_assets(game, out, "*.CD *.DAT *.DSK *.GEM *.IDX *.LST *.MAP *.MBP *.MPZ *.MSG "
+                "*.PCM *.RCP *.RGB *.SPZ *.UNT")
+    copy_files(game, out, ("FS5.cue", "FS5.bin"), folder="img")

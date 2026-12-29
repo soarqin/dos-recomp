@@ -1,12 +1,11 @@
 """Theme Hospital, Chinese DOS/4GW release."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_frames
 from le_parse import LEImage, code_pointers, relocated_callbacks
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_files, copy_folders
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "HospitalPort"
@@ -74,15 +73,10 @@ def generate(game, out):
 
 
 def package_assets(game, out, *, saves=False):
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("HOSPITAL.CFG", "MODEM.INI"):
-        shutil.copyfile(dos_file(game, name), out / name)
-    for name in ("ANIMS", "DATA", "DATAM", "LEVELS", "QDATA", "QDATAM", "SOUND", "hosp"):
-        shutil.copytree(dos_file(game, name), out / name, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("*.EXE", "*.BAT"))
-    save = dos_file(game, "SAVE")
+    copy_files(game, out, ("HOSPITAL.CFG", "MODEM.INI"))
+    copy_folders(game, out, "ANIMS DATA DATAM LEVELS QDATA QDATAM SOUND hosp",
+                 exclude="*.EXE *.BAT")
     if saves:
-        shutil.copytree(save, out / "SAVE", dirs_exist_ok=True)
+        copy_folders(game, out, "SAVE")
     else:
-        (out / "SAVE").mkdir(exist_ok=True)
-        shutil.copyfile(dos_file(save, "HISCORE.DAT"), out / "SAVE/HISCORE.DAT")
+        copy_files(game, out, ("HISCORE.DAT",), folder="SAVE")

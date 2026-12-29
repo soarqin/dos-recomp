@@ -5,7 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 from common import replay
 
 from . import campaign, smoke
-from .smoke import CITIES, click, key, load, menu, region, start
+from .smoke import click, key, load, menu, region, start
+from ..generate import CITIES
 
 
 BALANCES = ("301f8627a13cd6de5ae6ca0d", "3f00f779dd690a7e89c87c8d", "3bdaa50065e08fbc40fb3b1a",

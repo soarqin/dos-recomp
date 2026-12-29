@@ -2,20 +2,14 @@
 
 import hashlib
 import re
-import shutil
 
 from common.replay import directory, replay
+from ..generate import package_assets
 
 
 def prepare(game, work):
     run = directory(work)
-    for name in (
-        "GAMEBMP", "GAMECITY", "GAMEDATA", "GAMEDRV", "GAMEFACE", "GAMEHELP",
-        "GAMEMIDI", "GAMEQUES", "GAMERES", "GAMESAVE", "GAMEWIDE",
-    ):
-        shutil.copytree(game / name, run / name, ignore=shutil.ignore_patterns("B", "B.*")
-                        if name == "GAMESAVE" else None)
-    shutil.copyfile(game / "FSTAR.INI", run / "FSTAR.INI")
+    package_assets(game, run, exclude_saves="B B.*")
     return run
 
 

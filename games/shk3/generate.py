@@ -1,13 +1,13 @@
 """SHK3, PMODE/W Watcom LE release."""
 
 import re
-import shutil
 import struct
 
 from blocks32 import discover, interrupt_stubs, watcom_stack_checks
 from le_parse import LEImage, code_pointers, relocated_immediates, relocated_stores
 from step32 import Step32
 
+from common.assets import copy_files
 from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
@@ -66,13 +66,12 @@ def sound_blocks(image, end, roots):
 
 
 def package_assets(game, out):
-    (out / "CD").mkdir(parents=True, exist_ok=True)
-    for name in ("PUBDATA.YIN", "SSFIGHT.YIN", "SETUP.CFG", *(f"LOADING{i}.PCX" for i in range(4))):
-        shutil.copyfile(dos_file(game, name), out / name)
-    for name in [f"SHK3_{i}.{ext}" for i in (1, 2) for ext in ("cue", "iso")] + [
+    copy_files(game, out, ("PUBDATA.YIN", "SSFIGHT.YIN", "SETUP.CFG",
+                           *(f"LOADING{i}.PCX" for i in range(4))))
+    tracks = [f"SHK3_{i}.{ext}" for i in (1, 2) for ext in ("cue", "iso")] + [
         f"track{i:02}.ogg" for i in range(2, 17)
-    ]:
-        shutil.copyfile(dos_file(game / "CD", name.upper()), out / "CD" / name)
+    ]
+    copy_files(game, out, tracks, folder="CD")
 
 
 def analyze(game):
@@ -98,6 +97,6 @@ def analyze(game):
 
 def generate(game, out):
     for n in (1, 2):
-        checked_file(game / "CD", f"SHK3_{n}.iso", HASHES)
+        checked_file(dos_file(game, "CD"), f"SHK3_{n}.iso", HASHES)
     generate_flat(out, "shk3", *analyze(game), HANDLERS, SoundStep(idtr=IDTR, flat_far=True),
                   executable="SHK3_.EXE")

@@ -1,12 +1,12 @@
 """K.K.N.D., Chinese DOS/4G CD edition."""
 
 import re
-import shutil
 
 from blocks32 import discover, interrupt_stubs
 from le_parse import LEImage, code_pointers, relocated_callbacks
 from step32 import Step32
 
+from common.assets import copy_files, copy_folders
 from common.dos import checked_file, dos_file
 from common.iso9660 import iso_file
 from common.translate32 import generate_flat
@@ -64,8 +64,6 @@ def generate(game, out):
 
 
 def package_assets(game, out):
-    (out / "CD").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(dos_file(dos_file(game, "CD"), "kknd.iso"), out / "CD/kknd.iso")
-    shutil.copytree(dos_file(game, "LEVELS"), out / "LEVELS", dirs_exist_ok=True)
-    for name in ("KKND.CFG", "UNITS.CFG", "SERIAL.CFG", "KKND.SVE"):
-        shutil.copyfile(dos_file(game, name), out / name)
+    copy_files(game, out, ("kknd.iso",), folder="CD")
+    copy_folders(game, out, "LEVELS")
+    copy_files(game, out, ("KKND.CFG", "UNITS.CFG", "SERIAL.CFG", "KKND.SVE"))

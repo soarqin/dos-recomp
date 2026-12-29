@@ -1,13 +1,13 @@
 """TunTown, traditional Chinese DOS edition."""
 
 import re
-import shutil
 
 from blocks32 import audit_switch_tables, discover, interrupt_stubs
 from le_parse import LEImage, code_pointers, relocated_immediates, relocated_stores
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_files, copy_folders
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "TunTownPort"
@@ -31,17 +31,12 @@ TAILS = (
 
 
 def package_assets(game, out):
-    out.mkdir(parents=True, exist_ok=True)
     # The engine reads MZ/LE containers as data, including both DOMO tables.
-    for name in ("CHAIN.DSK", "NAME.DSK", "SETUP.SAV", "MAPA.EXE", "MAPZ.EXE",
-                 "MAPW.EXE", "MAPWA.EXE", "ORC.EXE",
-                 *(f"CHNA{c}.EXE" for c in "12456789ABCDEFG")):
-        shutil.copyfile(dos_file(game, name), out / name)
-    for folder in ("MAP", "MVE", "WAV", "WSK", "XMI", "DEMO"):
-        shutil.copytree(dos_file(game, folder), out / folder, dirs_exist_ok=True)
-    (out / "DRIVERS").mkdir(exist_ok=True)
-    for name in ("DIG.INI", "MDI.INI"):
-        shutil.copyfile(dos_file(dos_file(game, "DRIVERS"), name), out / "DRIVERS" / name)
+    copy_files(game, out, ("CHAIN.DSK", "NAME.DSK", "SETUP.SAV", "MAPA.EXE", "MAPZ.EXE",
+                           "MAPW.EXE", "MAPWA.EXE", "ORC.EXE",
+                           *(f"CHNA{c}.EXE" for c in "12456789ABCDEFG")))
+    copy_folders(game, out, "MAP MVE WAV WSK XMI DEMO")
+    copy_files(game, out, ("DIG.INI", "MDI.INI"), folder="DRIVERS")
     for folder in ("SAVE", "PCX"):
         (out / folder).mkdir(exist_ok=True)
 

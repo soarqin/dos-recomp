@@ -1,12 +1,12 @@
 """SimCity 2000 Chinese DOS/4GW Professional edition."""
 
 import re
-import shutil
 
 from blocks32 import discover, interrupt_stubs
 from le_parse import LEImage, code_pointers, relocated_callbacks
 from step32 import Step32
 
+from common.assets import copy_files, copy_folders
 from common.dos import checked_file
 from common.translate32 import generate_flat
 
@@ -64,9 +64,6 @@ CITIES = ("HAPPYLND", "LAKELAND", "MAXISLND", "NEWCITY", "VOLCANO")
 
 
 def package_assets(game, run):
-    run.mkdir(parents=True, exist_ok=True)
-    for name in ("SC2000.CFG", "SC2000.DAT", "CHINESE.15", "MAXIS.CIM", "POSTCARD.CIM"):
-        shutil.copyfile(game / name, run / name)
-    for city in CITIES:
-        shutil.copyfile(game / f"{city}.SC2", run / f"{city}.SC2")
-    shutil.copytree(game / "SCENARIO", run / "SCENARIO")
+    copy_files(game, run, ("SC2000.CFG", "SC2000.DAT", "CHINESE.15", "MAXIS.CIM", "POSTCARD.CIM"))
+    copy_files(game, run, (f"{city}.SC2" for city in CITIES))
+    copy_folders(game, run, "SCENARIO")

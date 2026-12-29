@@ -9,6 +9,7 @@ The [game table](README.md#description) links to each port's own changelog.
 
 - Remove obsolete DOS/4GW code pages after successful generation, including switches between the two M3K2 revisions.
 - Require fresh trace and coverage files after a replay restart. Reject an empty coverage denominator before writing reports.
+- Stage FSTAR and Great Age resources for packaged builds. Resolve nested DOS paths case-insensitively and skip directory links during recursive resource copies.
 
 ### Changed
 

@@ -6,6 +6,7 @@ from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_stac
 from le_parse import LEImage, code_pointers, relocated_immediates, relocated_stores
 from step32 import Step32
 
+from common.assets import copy_folders
 from common.dos import checked_file, dos_file
 from common.translate32 import generate_flat
 
@@ -69,8 +70,7 @@ def generate(game, out):
 
 def package_assets(game, out):
     out.mkdir(parents=True, exist_ok=True)
-    for folder in ("ANI", "cd", "CEL", "DAT", "IMG", "MAPANI", "PCX", "SCE", "WAR", "WAV", "XMI"):
-        shutil.copytree(dos_file(game, folder), out / folder, dirs_exist_ok=True)
+    copy_folders(game, out, "ANI cd CEL DAT IMG MAPANI PCX SCE WAR WAV XMI")
     for path in game.iterdir():
         if path.name.upper().startswith(("DIALOG.", "LEVEL.", "MAP-", "TITLE.ANI")):
             shutil.copyfile(path, out / path.name)

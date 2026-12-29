@@ -92,5 +92,5 @@ def package_assets(game, out):
         shutil.copyfile(dos_file(game, name), out / name)
     for n in (0, 1, 3, 5, 6, 8):
         name = f"RES.{n:03}"
-        shutil.copyfile(dos_file(dos_file(game, "DATA"), name), out / "DATA" / name)
-    shutil.copyfile(dos_file(dos_file(game, "CD"), "AOD.iso"), out / "CD/AOD.iso")
+        shutil.copyfile(dos_file(game, f"DATA/{name}"), out / "DATA" / name)
+    shutil.copyfile(dos_file(game, "CD/AOD.iso"), out / "CD/AOD.iso")

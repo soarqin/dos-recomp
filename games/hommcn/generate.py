@@ -1,12 +1,11 @@
 """Translate the bound DOS/4G executable from the Chinese CD release."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_stack_checks
 from le_parse import LEImage, code_pointers, relocated_immediates, relocated_stores
 from step32 import Step32
 
-from common.dos import checked_file
+from common.assets import copy_files, copy_folders
+from common.dos import checked_file, dos_file
 from common.iso9660 import iso_file
 from common.translate32 import generate_flat
 
@@ -56,7 +55,7 @@ def analyze(game):
 
 
 def generate(game, out):
-    disc = checked_file(game / "CD", "HEROES.iso", HASHES)
+    disc = checked_file(dos_file(game, "CD"), "HEROES.iso", HASHES)
     iso_file(disc, "HEROES/SOUND/HEROES01.62S")
     del disc
     generate_flat(out, "hommcn", *analyze(game), HANDLERS,
@@ -64,12 +63,9 @@ def generate(game, out):
 
 
 def package_assets(game, run):
-    run.mkdir(parents=True, exist_ok=True)
-    for name in ("DATA", "MAPS"):
-        shutil.copytree(game / name, run / name)
+    copy_folders(game, run, "DATA MAPS")
     (run / "GAMES").mkdir()
-    (run / "CD").mkdir()
-    shutil.copyfile(game / "CD/HEROES.iso", run / "CD/HEROES.iso")
+    copy_files(game, run, ("HEROES.iso",), folder="CD")
     # Restore defaults even if the player has changed local options and scores.
     image = (run / "CD/HEROES.iso").read_bytes()
     for name in ("HEROES.CFG", "DATA/CAMPAIGN.HS", "DATA/STANDARD.HS"):

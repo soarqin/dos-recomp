@@ -20,7 +20,7 @@ Create `games/<id>/` with a README, a [changelog](https://keepachangelog.com/en/
 | --- | --- |
 | `TARGET` | CMake executable target without a filename suffix. |
 | `generate(game, out)` | Read the original installation and write deterministic files directly into the staging directory. The builder adds `midi_bank.h` and `notices.c`. |
-| `package_assets(game, out)` | Optional hook for `--package-assets`. Copy only required resources to the staging directory. |
+| `package_assets(game, out)` | Stage resources for `--package-assets`. Use [copy_assets](../common/assets.py) for DOS patterns, `copy_files` for required filenames and `copy_folders` for complete directories. |
 
 Reconstruct the loader's memory layout, relocations, initial registers and overlay switches. Use Unicorn for extraction and reference tests only. Verify entry points, interrupt vectors, callback tables and writable code operands against the DOS instructions. Fail on unresolved transfers with the module and guest address.
 

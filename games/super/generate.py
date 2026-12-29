@@ -1,12 +1,11 @@
 """Super (U&J 1.70, DOS/4GW)."""
 
-import shutil
-
 from blocks32 import audit_switch_tables, discover, interrupt_stubs, watcom_frames
 from le_parse import LEImage, code_pointers
 from step32 import Step32
 
-from common.dos import checked_file, dos_file
+from common.assets import copy_files
+from common.dos import checked_file
 from common.translate32 import generate_flat
 
 TARGET = "SuperPort"
@@ -71,12 +70,9 @@ def package_assets(game, out):
     )
     drivers = ("MIDPAK.AD", "MIDPAK.ADV", "MIDPAK.COM", "SOUNDRV.COM", "VECTOR.COM")
     disc = ("SUPER.cue", "Track01.iso", *(f"Track{n:02}.ogg" for n in range(2, 25)))
-    for folder, names in (("", files), ("DRV", drivers), ("CD", disc)):
-        source = dos_file(game, folder)
-        dest = out / folder
-        dest.mkdir(parents=True, exist_ok=True)
-        for name in names:
-            shutil.copyfile(dos_file(source, name.upper()), dest / name)
+    copy_files(game, out, files)
+    copy_files(game, out, drivers, folder="DRV")
+    copy_files(game, out, disc, folder="CD")
     (out / "FILE.IND").write_bytes(bytes(150))
 
 
