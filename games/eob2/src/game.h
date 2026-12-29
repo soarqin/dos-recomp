@@ -1,0 +1,16 @@
+#define GAME_TITLE "魔眼殺機 II"
+#define GAME_ID "EOB2"
+#define GAME_ARCHIVE "MENU.CPS"
+#define IMAGE_COUNT 2
+#define SCREEN_WIDTH 320
+#define SCREEN_HEIGHT 200
+#define MOUSE_SCALE 2
+#define MOUSE_SCALE_Y 1
+#define BLOCKS_PER_MS 1000
+#define DOS_TICKS_PER_MS 4
+#define DOS_READONLY_ASSETS
+#define DOS_REUSE_MEMORY
+#define DOS_BIOS_TIMER
+#define DOS_DSP_F2
+#define DOS_DSP_IRQ 13
+#define DOS_VGA_70HZ
