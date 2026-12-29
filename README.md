@@ -8,6 +8,7 @@ See the [project changelog](CHANGELOG.md) for changes to the builder and shared 
 
 | Game | Build ID | Changes | Gameplay coverage | All tests | Save-based verification |
 | --- | --- | --- | ---: | ---: | --- |
+| [Legends of Valour (勇士传奇中文版)](games/lov/README.md) | `lov` | [Changelog](games/lov/CHANGELOG.md) | [56.84%](games/lov/docs/port.md#coverage) | 100% | Complete |
 | [Eye of the Beholder II (魔眼杀机2中文版)](games/eob2/README.md) | `eob2` | [Changelog](games/eob2/CHANGELOG.md) | [60.02%](games/eob2/docs/port.md#coverage) | 100% | Complete |
 | [Eye of the Beholder III (魔眼杀机3中文版)](games/eob3/README.md) | `eob3` | [Changelog](games/eob3/CHANGELOG.md) | [47.14%](games/eob3/docs/port.md#coverage) | 100% | Complete |
 | [新世纪兴亡史](games/df/README.md) | `df` | [Changelog](games/df/CHANGELOG.md) | [71.43%](games/df/docs/port.md#coverage) | 100% | Complete |

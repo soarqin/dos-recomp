@@ -1,0 +1,14 @@
+#define GAME_TITLE "勇士傳奇"
+#define GAME_ID "Lov"
+#define GAME_ARCHIVE "MAINMENU.FCB"
+#define IMAGE_COUNT 9
+#define SCREEN_WIDTH 320
+#define SCREEN_HEIGHT 200
+#define MOUSE_SCALE 2
+#define MOUSE_SCALE_Y 1
+#define DOS_MOUSE_CURSOR
+#define DOS_READONLY_ASSETS
+#define DOS_INTERRUPT_HOOK
+#define DOS_PIC_MASK
+#define DOS_VGA_70HZ
+#define BLOCKS_PER_MS 2000
