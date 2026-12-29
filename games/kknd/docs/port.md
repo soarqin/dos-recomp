@@ -40,6 +40,12 @@ Tests use isolated copies under `.work/kknd/`. The smoke test checks the Chinese
 
 ## Coverage
 
+### pcrecomp review
+
+The [shared carry fix](../../../docs/build.md#dos32-reuse-review) covers byte and word ADC without a local C adapter. Only the address-specific IMUL condition remains in KkndStep. The 80 gameplay and six special bitmaps, 35,154 ordered block keys and DOS probes matched the previous pin on Windows x64. The regular build also passed.
+
+### Original survey
+
 Save-based verification is **Complete** on Windows x64.
 
 The first Windows x64 coverage run reached 8,183 of 35,154 blocks (23.28%) in two normal launches. The x86 comparison matched 35,154 blocks. The first Survivors mission saved 30,048 bytes. A cold load reproduced the battle frame, then the selected vehicle moved northwest.

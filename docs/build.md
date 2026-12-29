@@ -122,8 +122,23 @@ For a port, apply [When to change pcrecomp](../AGENTS.md#when-to-change-pcrecomp
 
 1. In `.work/deps/pcrecomp/`, check `git status -sb`, `git remote -v` and `git rev-parse HEAD`. Use [soarqin/pcrecomp](https://github.com/soarqin/pcrecomp/tree/dos-recomp) on `dos-recomp` with HEAD at the pin. Preserve local work. Keep the bootstrap URL and tracking branch in [cmake/CMakeLists.txt](../cmake/CMakeLists.txt) aligned with this fork. Handle upstream PRs and merges separately.
 2. Add a synthetic regression test beside the changed component. Cover invalid inputs where applicable. Run the toolchain tests while HEAD still matches the pin. If the fix unblocks an unfinished port, resume its development with the local fix. For an extraction, run the [before-and-after comparison](adding-a-game.md#5-review-the-generator-for-reusable-logic).
-3. Run `--verify` on the affected port and another port that exercises the same component, each with its own installation. Commit the toolchain change separately. Set `cmake/pcrecomp.rev` in DOS Ports to the full new commit ID and verify both ports again with that pin.
-4. Publish the verified fork commit on `dos-recomp` before committing the pin in DOS Ports. A fresh checkout must be able to fetch that commit.
+3. When rebasing onto upstream, fetch the current upstream and fork tips. Check which patches upstream has already accepted and keep previously published pins reachable. Confirm the candidate contains the upstream tip and supports a fast-forward push to the fork.
+4. Run `--verify` on the affected port and another port that exercises the same component, each with its own installation. Commit the toolchain change separately. Set `cmake/pcrecomp.rev` in DOS Ports to the full new commit ID and verify both ports again with that pin.
+5. Publish the verified fork commit on `dos-recomp` before committing the pin in DOS Ports. A fresh checkout must be able to fetch that commit.
+
+### DOS32 reuse review
+
+The review of DOS Ports 5f2e276...fcede7f covered 23 new generators and found two toolchain rules. The [carry fix](https://github.com/soarqin/pcrecomp/commit/cb0ea1e4deda304a58bd78c4eb792198236c31f8) uses the destination width for ADC and SBB, including sign-extended immediates. The [switch audit](https://github.com/soarqin/pcrecomp/commit/bfebf57615190eb0adc48a4dcae5cee2d0174583) optionally accepts zero alignment to 16 bytes and isolated Watcom NOPs. The game still provides nonstandard prefixes and exceptions. The 16-bit ports already use shared switch, stack interrupt and opcode patch hooks. Khan III still provides its table lengths and glyph locations. The DOS Ports host owns file policy, packaging and replay timing. Game-specific dialogue opcodes, graphics data, media selection and the K.K.N.D. IMUL condition remain local.
+
+The Windows x64 comparison used DOS Ports fcede7f with the changes under test, pcrecomp f682cc3e0baff31f9bbf730afae43e762eef4c7c and then bfebf57615190eb0adc48a4dcae5cee2d0174583 on upstream a21419f. The Theme Hospital baseline already included its ten new saves and chart routes. Each row used identical input cases on both revisions.
+
+| Port | Ordered blocks | Gameplay hits | Normal replays | Special replays |
+| --- | ---: | ---: | ---: | ---: |
+| Heroes of Might and Magic | 39,417 | 18,680 | 43 | 0 |
+| K.K.N.D. | 35,154 | 14,474 | 80 | 6 |
+| Theme Hospital | 55,653 | 20,507 | 50 | 0 |
+
+The ordered inventories, per-class multisets of replay bitmap hashes (including multiplicity), DOS probe tables and CSV summaries were identical. All three suites also passed without counters. The retained frame files matched byte for byte across the two builds (Heroes 118, K.K.N.D. 260, Theme Hospital 247). The tests exercised the Windows x64 desktop builds only.
 
 ## Separate generation and CMake steps
 
@@ -176,7 +191,7 @@ For a synchronous host callback, the shared checker executes the DOS CALL, check
 
 [coverage.py](../common/coverage.py) counts each eligible block once in **All tests**, the union of gameplay, special entries and compared DOS paths. Standalone rule checks and DOS-only runs contribute no hits. Exclude only proven unreachable blocks via `DEAD_BLOCKS` in `generate.py`. Document each reason and keep uncertain blocks in the denominator. Unknown exclusions and hits on excluded blocks fail the report.
 
-Claim 100% block coverage only when the union equals the eligible inventory. **Save-based verification** has [separate completion criteria](adding-a-game.md#check-the-results).
+The console ends with both percentages and a path to the gameplay gaps. Claim 100% in **All tests** only when the union equals the eligible inventory. For a new static port, continue through the [save survey and completion checks](adding-a-game.md#extend-gameplay-coverage) and the [pcrecomp review](adding-a-game.md#5-review-the-generator-for-reusable-logic) before handing it off. No command calculates **Complete** from a percentage.
 
 ## Startup and save survey
 

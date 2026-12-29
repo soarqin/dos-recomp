@@ -65,24 +65,9 @@ def analyze(game):
     roots.update(set(relocated_callbacks(image, base, relocs, base, end)) - data)
     # The floating point helper pops the address of a powers-of-ten table.
     blocks = discover(image, base, end, roots, noreturn_calls=(0x4DA865,), loop_tails_until=entry)
-    # Some switch vectors use 16-byte zero alignment. The two exceptions
-    # are the initial NOP sled and a LEA NOP followed by four zeroes.
-    tables = {a: (a + 15) & ~15 for a in (
-        0x40137C, 0x4028B3, 0x41CA8B, 0x42A7D6, 0x42AB64, 0x42AEE8, 0x42BFE7,
-        0x43BEE1, 0x440E52, 0x4493E8, 0x44F723, 0x453508, 0x460116, 0x4712BB,
-        0x473731, 0x47FCF6, 0x484949, 0x49163C, 0x495B49,
-    )}
-    skip = {0x400003, 0x42FBF9}
-    previous = base
-    for address, block in blocks.items():
-        if address >= entry:
-            break
-        if address > previous and image[previous - base:address - base] in (
-            b"\x90", b"\x8b\xc0", b"\x8d\x40\0"
-        ):
-            skip.add(previous)
-        previous = block[-1].end_address
-    audit_switch_tables(image, base, entry, blocks, table_starts=tables, skip=skip)
+    # The initial NOP sled and a LEA NOP followed by zeroes are not vectors.
+    audit_switch_tables(image, base, entry, blocks, align16=True, nop_gaps=True,
+                        skip={0x400003, 0x42FBF9})
     return image, entry, le.stack(objects), blocks
 
 

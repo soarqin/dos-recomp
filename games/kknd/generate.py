@@ -32,15 +32,6 @@ class KkndStep(Step32):
             return "ebx == 0"
         return super().condition(i)
 
-    def lift_instruction(self, insn):
-        lines = super().lift_instruction(insn)
-        # The banked graphics loops chain carries between byte and word
-        # indices. Keep the generated writes and use the narrow CPU helpers.
-        if insn.mnemonic != "adc" or insn.operands[0].size == 4:
-            return lines
-        width = insn.operands[0].size * 8
-        return [line.replace("recomp_flags_adc(", f"kknd_adc{width}(") for line in lines]
-
 
 def analyze(game):
     le = LEImage.from_dos4g(checked_file(game, "KKND.EXE", HASHES))

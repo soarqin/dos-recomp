@@ -24,19 +24,6 @@ HANDLERS = (0x401B30, 0x401C7E, 0x45B0EC, 0x467410, 0x46A890, 0x46A9A4,
             0x46F0C4, 0x46F0F0, 0x4820E4, 0x48BC48)
 
 
-class HeroesStep(Step32):
-    def lift_instruction(self, insn):
-        # The clock mixer at 46D939h chains word carries. Smacker and the
-        # Watcom math library also branch on byte signs. Route these sites
-        # to the pinned CPU's width-aware helpers, keeping Step32's writes.
-        lines = super().lift_instruction(insn)
-        if insn.mnemonic not in ("adc", "sbb") or insn.operands[0].size == 4:
-            return lines
-        width = insn.operands[0].size * 8
-        helper = f"heroes_{insn.mnemonic}{width}"
-        return [line.replace(f"recomp_flags_{insn.mnemonic}(", f"{helper}(") for line in lines]
-
-
 def analyze(game):
     le = LEImage.from_dos4g(checked_file(game, "HEROES.EXE", HASHES))
     image, base, objects, relocs = le.build(BASE)
@@ -75,7 +62,7 @@ def generate(game, out):
     iso_file(disc, "HEROES/SOUND/HEROES01.62S")
     del disc
     generate_flat(out, "hommcn", *analyze(game), HANDLERS,
-                  HeroesStep(idtr=IDTR, flat_far=True), executable="HEROES.EXE")
+                  Step32(idtr=IDTR, flat_far=True), executable="HEROES.EXE")
 
 
 def package_assets(game, run):

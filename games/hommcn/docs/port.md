@@ -24,7 +24,7 @@ Drive C permits game writes to HEROES.CFG, the two DATA score files and DOS save
 
 The generator uses LE fixups, Watcom stack checks and the 256 interrupt stubs at 0048B244h. The call at 0049325Dh leaves an inline powers-of-ten table on the stack for POP EDI. Both Smacker row decoders jump to 16-byte slots selected by a pixel mask. The dispatcher has 39,417 blocks and 166,008 instructions.
 
-The clock routine at 0046D939h needs 16-bit carries across successive ADC and SBB instructions. The pinned flat lifter's flag helpers assume 32 bits. This port binds the narrow operations to pcrecomp's existing width-aware CPU helpers. The DOS test also feeds an overflowing CX into the clock routine. No change to the fork or its pin is required.
+The clock routine at 0046D939h needs 16-bit carries across successive ADC and SBB instructions. The shared 32-bit lifter now derives flags at the destination width. The DOS test also feeds an overflowing CX into the clock routine.
 
 HEROES resets the mouse driver before selecting 640 × 480 VESA mode 101h. The host returns motion counts using the game's cursor position and divisor and leaves button callbacks to the DOS32 driver. Desktop and replay use the same 70 Hz virtual clock. The native Miles adapter runs the translated timer callbacks and mixes PCM voices and alternating streaming buffers. It handles the calls from this game and its movie library. The real-mode sound drivers and their stack-switch template are not executed.
 
@@ -59,6 +59,12 @@ The campaign starts with the first ruler. The suite saves and reloads NEWGAME.CG
 | 8 | At (41, 38), one step south of Dragon City. Confirm the attack, win and watch the ending through the king's dialogue. |
 
 ## Coverage
+
+### pcrecomp review
+
+The [carry fix](../../../docs/build.md#dos32-reuse-review) replaces generated string substitutions and the local 16-bit CPU adapter. K.K.N.D. needed the same rule. The 43 gameplay bitmaps, 39,417 ordered block keys and DOS probes matched the previous pin on Windows x64. The regular build also passed.
+
+### Original survey
 
 Save-based verification is **Complete** on Windows x64. The project base was `4fbb7629b8509b24395d6c9df085320b165e400b` with pcrecomp `f682cc3e0baff31f9bbf730afae43e762eef4c7c`.
 

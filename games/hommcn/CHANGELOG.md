@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Use the shared pcrecomp carry and borrow flags in the clock routine and graphics code.
+
 ## [20261227]
 
 ### Added

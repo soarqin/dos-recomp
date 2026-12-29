@@ -12,8 +12,6 @@ uint32_t missing_pc(uint32_t pc);
 int dos32_selector_limit(uint16_t selector, uint32_t *limit);
 uint32_t step(uint32_t pc);
 void run_guest(uint32_t pc);
-uint32_t kknd_adc8(uint32_t, uint32_t, uint32_t);
-uint32_t kknd_adc16(uint32_t, uint32_t, uint32_t);
 
 #ifdef RECOMP_GENERATED_CODE
 #define _df direction
