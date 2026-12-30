@@ -22,6 +22,26 @@ at `0200:0F18`. The handlers remain below the game overlays in memory.
 The host reports no MSCDEX driver. The installation supplied no CD audio tracks.
 The clock uses local time for play and 1996-01-01 for deterministic replays.
 
+### Short clicks and Escape
+
+The [window test](../tests/mouse.c) moves to (300, 166), clicks New Game at
+14,500 ms and presses Escape at 15,500 ms. Each down/up pair reaches SDL's
+application handler before another guest block runs. The original title
+handler at `2586:00FA` could see both button changes before the menu checked
+the result. Separating the changes opened VIS, but a 32 ms key press could
+still leave the story playing.
+
+HIOSYS reads port 60h at `0200:213F` and stores the Escape state at
+`0200:20BF`. It builds a key mask at `0040:001E`. The VIS timer at
+`5020:0E14` calls `5020:37BC` to test bit 1000h. At 15,500 ms the timer
+had counted about 13,169 of 65,536 input clocks. Its next read was 43.9 ms
+away. A break before that read cleared the bit.
+
+The shared host now uses the remaining timer interval when spacing live
+transitions. No VIS address or special Escape handling is needed at runtime.
+The test checks the first map at 17,000 ms against the same hash as the
+[ordinary click and 100 ms Escape replay](../tests/smoke.py).
+
 ## Coverage
 
 Windows x64, Traditional Chinese DOS release. No exclusions or special entries.

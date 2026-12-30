@@ -267,7 +267,7 @@ def main():
     exe = compile_game(args, port, work)
     print(exe, flush=True)
     if args.verify:
-        for check in ("dos_audio_test", "dos_display_test", "dos_files_test"):
+        for check in ("dos_audio_test", "dos_display_test", "dos_input_test", "dos_files_test"):
             subprocess.run([exe.with_name(check + exe.suffix)], cwd=work, check=True, timeout=15)
     if args.test or args.verify:
         suite = "verify" if args.verify else "smoke"

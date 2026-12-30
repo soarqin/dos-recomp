@@ -22,6 +22,8 @@ extern const Image images[IMAGE_COUNT];
 void interrupt(CPU *, unsigned);
 void far_slot(CPU *, unsigned);
 void missing(CPU *);
+void dos_advance(unsigned ms);
+const void *dos_render(int *width, int *height);
 void recomp_div0(const char *);
 void port_out8(CPU *, uint16_t, uint8_t);
 void port_out16(CPU *, uint16_t, uint16_t);

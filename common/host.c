@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include "host.h"
+#include "input.h"
 #include "opl.h"
 #include "midi.h"
 #include "platform/font8x8.h"
@@ -33,8 +34,7 @@ static struct {
 static bool mouse_visible;
 static int mouse_left, mouse_top, mouse_right = SCREEN_WIDTH - 1, mouse_bottom = SCREEN_HEIGHT - 1;
 #endif
-static unsigned char keys[256], keycode;
-static unsigned first, last;
+static unsigned char keycode;
 static int pit_low = -1, period = 65536;
 static unsigned long long elapsed;
 static double pit;
@@ -73,6 +73,8 @@ static unsigned block_count;
 static void load(int id);
 static void position_mouse(int x, int y);
 static void reset_mouse_anchor(void);
+static void flush_motion(void);
+static void update_pointer(void);
 static SDL_IOStream *game_file(const char *path, const char *mode);
 #ifdef DOS_CDROM
 #include "cdrom.h"
@@ -494,6 +496,8 @@ void interrupt(CPU *c, unsigned n) {
             c->ax = 0xffff;
             c->bx = 2;
             mouse_mask = 0;
+            if (!headless)
+                events = 0;
             mouse_dx = mouse_dy = 0;
             reset_mouse_anchor();
             memset(mouse_changes, 0, sizeof mouse_changes);
@@ -517,6 +521,7 @@ void interrupt(CPU *c, unsigned n) {
 #endif
             break;
         case 3:
+            flush_motion();
             c->cx = mx;
             c->dx = my;
             c->bx = buttons;
@@ -535,6 +540,8 @@ void interrupt(CPU *c, unsigned n) {
             break;
         }
         case 12:
+            if (!headless)
+                events = 0;
             mouse_mask = c->cx;
             mouse_cs = c->es;
             mouse_ip = c->dx;
@@ -552,12 +559,42 @@ void interrupt(CPU *c, unsigned n) {
     }
 }
 
+static InputTime input_time(void) {
+    // Some IRQ1 and mouse handlers only update a bit map. IRQ0 samples it
+    // as slowly as every 54.9 ms. Wait for the next tick, not a full period
+    // from every event. The guest clock still advances if IRQ0 is masked.
+    InputTime time = {elapsed, 16000};
+    if (cpu.mem && pit < period && (mem_read16(&cpu, 0, 8 * 4 + 2) != 0xf000 ||
+                                   mem_read16(&cpu, 0, 0x1c * 4 + 2) != 0xf000))
+        time.until_timer = (unsigned)((period - pit) / 1.193182) + 1;
+    return time;
+}
+
+static bool next_scan(void) {
+    if (first == last)
+        return false;
+    if (headless) {
+        keycode = keys[first++ & 255];
+        return true;
+    }
+#ifdef BIOS_KEYBOARD
+    // The BIOS ring already retains key presses and typematic repeats.
+    return take_key((InputTime){0}, &keycode);
+#else
+    return take_key(input_time(), &keycode);
+#endif
+}
+
 static void tick(unsigned us) {
     audio_advance(us);
     elapsed += us;
     pit += us * 1.193182;
-    if (!(cpu.flags & FLAG_IF))
+    if (!(cpu.flags & FLAG_IF)) {
+        // A polling-only driver can wait for release with interrupts off.
+        if (!mouse_mask && pointer_pending())
+            update_pointer();
         return;
+    }
     if (pit >= period) {
         pit -= period;
 #ifdef DOS_PIC_MASK
@@ -581,14 +618,15 @@ static void tick(unsigned us) {
             }
 #endif
     }
-    if ((cpu.flags & FLAG_IF) && first != last) {
-        keycode = keys[first++ & 255];
+    if ((cpu.flags & FLAG_IF) && next_scan()) {
 #ifdef BIOS_KEYBOARD
         bios_key(keycode);
 #else
         callback(9);
 #endif
     }
+    if (pointer_pending() && (cpu.flags & FLAG_IF))
+        update_pointer();
     if ((cpu.flags & FLAG_IF) && (events & mouse_mask))
         callback(0);
 }
@@ -605,11 +643,15 @@ static void guest_ms(void) {
     for (int poll = 0; poll < DOS_TICKS_PER_MS; ++poll) {
         for (int j = 0; j < BLOCKS_PER_MS / DOS_TICKS_PER_MS && !quit; j++)
             step(&cpu);
-#if defined(BIOS_KEYBOARD) || DOS_TICKS_PER_MS > 1
         // Avoid phase-locking the polling interval to a short CLI/STI loop.
-        for (int j = 0; j < 32 && !quit && !(cpu.flags & FLAG_IF); j++)
-            step(&cpu);
+#if defined(BIOS_KEYBOARD) || DOS_TICKS_PER_MS > 1
+        bool scan = true;
+#else
+        bool scan = !headless && (first != last || (events & mouse_mask) || pointer_pending());
 #endif
+        if (scan)
+            for (int j = 0; j < 32 && !quit && !(cpu.flags & FLAG_IF); j++)
+                step(&cpu);
 #ifdef DOS_PRELUDE_IMAGE
         // A keyboard scan can run with interrupts masked across an entire
         // polling interval. Allow it to finish before delivering a key.
@@ -676,6 +718,12 @@ static void run_ms(void) {
 #endif
     LOG("prelude %u ms\n", prelude_time);
     first = last = events = 0;
+    if (!headless) {
+        memset(sent_keys, 0, sizeof sent_keys);
+        release_keys();
+        release_pointer();
+        buttons = 0;
+    }
     prelude = false;
     start_game();
 }
@@ -731,7 +779,7 @@ static void replay(void) {
             char name[48];
             sprintf(name, "frame%d.raw", arg);
             int width, height;
-            const void *frame = render(&width, &height);
+            const void *frame = dos_render(&width, &height);
             FILE *out = fopen(name, "wb");
             if (!out)
                 fail("Cannot write frame");

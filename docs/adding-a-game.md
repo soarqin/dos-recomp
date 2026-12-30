@@ -38,6 +38,29 @@ Put native code in `src/` and call the matching [CMake helper](../common/port.cm
 
 Resolve original resources relative to the executable. Restrict game writes to the expected save and configuration files. Include the generated notices and document how to view them.
 
+### Check keyboard and mouse input
+
+Check the launcher, title, gameplay and any overlay that replaces an interrupt handler. A successful replay with a long press can hide a dropped tap. Run the following checks before adding a game-specific workaround.
+
+1. **Find the consumer.** Trace one action from SDL through the driver to the instruction that decides what to do. For a key, check INT 16h, the BIOS ring at `0040:001A–003D`, IRQ1 (vector 09h) and ports 60h/64h. For a pointer, check INT 33h functions 03h (state), 05h/06h (counts and positions), 0Bh (relative counts), 0Ch/14h (callbacks) and 04h (position). Follow writes from an interrupt handler into the game loop or timer that reads them. Record the address, mask, time between reads and when the game clears the value.
+2. **Reproduce a missed action.** On an isolated copy, compare a normal press with down and up in one SDL event batch. Vary the time relative to the guest timer. Try two quick taps, a held direction, a modifier chord, a drag followed by movement, and losing focus while pressed. Check the resulting menu, frame or save. The ordinary replay script feeds DOS directly and bypasses SDL timing. For a real-mode example see the [Hiōden II test](../games/hio2/tests/mouse.c) and [timer trace](../games/hio2/docs/port.md#short-clicks-and-escape). The [shared input test](../common/tests/input.c) feeds SDL events through the DOS/4GW window with a recording driver.
+3. **Check coordinates.** Compare the SDL point, viewport pixel, driver range and the game's own cursor at a click. Test a stationary click after 04h, movement during repeated recentring and a change of resolution. Count each physical movement once. Check for stale motion before a warp, a second scale conversion, or a game reading relative counts after resetting the driver in a different mode.
+4. **Fix the first incorrect value.** Run `dos_input_test` from the verification build to check the shared SDL path. Compare the times at which the guest receives each transition with the sampling intervals below. Check whether the interrupt flag is clear. A callback must wait for interrupts, while a game that only polls INT 33h/03h can still read a release. Keep SDL timing policy in DOS Ports and use the pinned pcrecomp driver for DOS/4GW services and interrupt execution.
+5. **Scope any remaining patch.** If the driver delivered both transitions but the game missed one, identify the specific reader and its reset point. Limit a pending edge or coordinate conversion to that reader and mode. Consume an edge once and clear it on a mode change. Preserve deliberate input flushes, held keys and release-to-confirm menus. Examples include [Jagged Alliance navigation prefixes](../games/ja/src/main.c), [Nana II list recentring](../games/nana2/docs/port.md#stationary-clicks-in-lists) and [China button counts](../games/china/src/machine.c). Keep addresses in the port. Document the before/after trace and add the failing input and a normal control to its suite.
+
+For a menu that recentres, trace a click across two successive lists. Log physical and DOS coordinates, callback flags and the movement count consumed by each list. In Nana II the press selected Save, the game switched modes, and the stationary release converted the old physical Y into another 75 pixels of movement. Check for a release with zero movement and verify the resulting slot. Use the [live test helpers](../common/tests/live.h) with an isolated `tests/mouse.c` to exercise these transitions without a physical display.
+
+The [shared adapter](../common/input.h) keeps button positions in order and combines consecutive motion. It applies the following minimum intervals to live input. A longer physical hold lasts until release. A blocked guest can delay delivery further.
+
+| Reader | Press | Release before the next press |
+| --- | --- | --- |
+| [Real-mode IRQ1 and mouse](../common/host.c) | 32 ms or until the next guest timer tick, whichever is later | 16 ms or until that tick, whichever is later |
+| [DOS/4GW window](../common/window32.h) | Two retraces | One retrace |
+| Real-mode BIOS keyboard | The BIOS ring retains presses and repeats | No added delay |
+| Replay scripts | Script time | Script time |
+
+The queues hold 256 scans and 64 button transitions. On overflow the adapter reconciles the guest state with the physical controls. Intermediate taps can be lost in a prolonged stall. On focus loss it discards pending presses and releases held controls.
+
 ### CD-ROM games
 
 Use the [media reference](port-reference.md#iso-and-mixed-mode-media) to configure the disc reader and audio. For multi-disc games, include the following cases in the verification suite.
@@ -78,7 +101,7 @@ $game = Read-Host "Original game directory"
 .\build.cmd "$id" --game "$game" --test
 ```
 
-Check startup, input and audio. Where saves exist, save, exit and reload through the menus in a new process. Fix missing targets in discovery and missing DOS services in the host. Then run the full suite to establish the baseline.
+Check startup, [keyboard and mouse input](#check-keyboard-and-mouse-input) and audio. Where saves exist, save, exit and reload through the menus in a new process. Fix missing targets in discovery and missing DOS services in the host. Then run the full suite to establish the baseline.
 
 ```powershell
 .\build.cmd "$id" --game "$game" --verify --coverage

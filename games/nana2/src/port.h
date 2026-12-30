@@ -21,6 +21,10 @@ static void mouse_input(int x, int y, int state);
 static void game_mouse_point(int x, int y, int state) {
     static int previous_x, previous_y;
     static bool seen;
+    // The selector can return to absolute mode between down and up. A
+    // stationary release must not undo its last recenter and move the next list.
+    if (seen && x == previous_x && y == previous_y)
+        return;
     if (relative_menu && seen)
         mouse_input(mx + x - previous_x, my + y - previous_y, state);
     else if (!relative_menu)

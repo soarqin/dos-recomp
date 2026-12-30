@@ -3,10 +3,11 @@
 import hashlib
 import re
 import struct
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from common.dos import checked_file, dos_file
-from common.replay import replay
+from common.replay import replay, stage_binary
 
 from . import gameplay, smoke
 from .smoke import click, copy_game, frame, key
@@ -295,6 +296,11 @@ def check(exe, game, work):
     }
     for name in hashes:
         checked_file(game, name, hashes)
+    run = copy_game(game, work)
+    live = stage_binary(exe.with_name("hio2_mouse" + exe.suffix), run)
+    subprocess.run([live], cwd=run, check=True, timeout=30)
+    assert hashlib.sha256((run / "tap.raw").read_bytes()).hexdigest() == smoke.FIRST_MAP
+    print("Verified same-pump New Game click and Escape tap through SDL")
     with ThreadPoolExecutor(max_workers=4) as pool:
         final_floor = pool.submit(campaign, exe, game, work)
         runs = [pool.submit(case, exe, game, work)

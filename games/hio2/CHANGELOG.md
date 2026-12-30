@@ -1,5 +1,9 @@
 # Hiōden II changelog
 
+## [Unreleased]
+
+- Fixed short New Game clicks and Escape taps during the story through shared host timing. Added a [window input regression](docs/port.md#short-clicks-and-escape).
+
 ## [20261227]
 
 ### Added

@@ -3,6 +3,12 @@
 This log covers the build system, project architecture and shared code in `common/`.
 The [game table](README.md#description) links to each port's own changelog.
 
+## [Unreleased]
+
+### Fixed
+
+- Kept short keyboard presses and mouse clicks visible between guest polls. Live input preserves click coordinates, combines consecutive pointer motion and releases held controls on focus loss. Added [input checks for new ports](docs/adding-a-game.md#check-keyboard-and-mouse-input).
+
 ## [0.2.1] - 2026-12-29
 
 ### Added

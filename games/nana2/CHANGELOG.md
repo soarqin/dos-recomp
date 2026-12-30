@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Fixed a [stationary button release](docs/port.md#stationary-clicks-in-lists) moving the selection in the next menu. Added an SDL test that saves the first battle in slot one.
+
 ## [20261220]
 
 ### Fixed

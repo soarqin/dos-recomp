@@ -17,6 +17,32 @@ The Windows x64 port targets the installed Traditional Chinese DOS game with the
 - The main image contains packed graphics and audio code. Analysis extracts it with the original decoder at `1306:49C0` into a private image at segment `6097`. At runtime the compiled startup executes the decompression again. The native executable uses statically lifted code throughout. Unicorn is used only by the build and tests.
 - The DOS mouse callback is at `1DF3:02DA`. The list selector resets the DOS cursor to the centre on each poll. The desktop hook converts SDL positions to movement deltas while that selector is active. The board uses absolute coordinates. The supplied configuration uses Sound Blaster port 220h and IRQ7. Headless runs fix the save date at 1996-05-25. Desktop saves use local time.
 
+### Stationary clicks in lists
+
+The battle menu switches between absolute board coordinates and a list
+that recentres the DOS pointer at (320, 200). The list reads the button
+word at `1DF3:0BA8` and movement counts at `1DF3:0BB2/0BB4` from
+`1DF3:0173`. It calls INT 33h/04h, returns at `1DF3:01D6` and clears the
+counts. The caller at `1306:482D` handles vertical motion before buttons.
+At `1306:48BB` the selector starts waiting for release in absolute mode.
+
+The [SDL test](../tests/mouse.c) opens the battle menu and moves down
+three times by 25 pixels to select Save. The physical pointer stays at
+(320, 275) for the next three clicks. Reapplying that absolute point on
+release produced a movement-and-release callback (AX=5) at `1DF3:02DA`.
+The next list read a spurious +75 in `0BB4`. Neither a tap nor a 120 ms
+click produced the expected first-slot save.
+
+[The port](../src/port.h) now converts a physical point only when it
+changes. The shared host still delivers both button transitions. The
+release callback receives AX=4 at (320, 200) and the next list starts
+with zero movement. Both press lengths reproduced the reference save.
+The automated test compares the tap result byte for byte with
+`first_save` in [verify.py](../tests/verify.py). The desktop save index
+contains the local date, so the comparison uses the battle record.
+The rule stays here because the selector changes coordinate systems at
+game-specific addresses.
+
 ## Save files
 
 The program reads `N2TMR.DAT` before the first menu. Its 202 bytes hold eight Big5 labels and the slot and completion flags. A packaged game starts with empty labels. To continue an existing game, copy the index and its matching `N2UNT0.DAT` through `N2UNT7.DAT` files together into the writable game directory. Back up any saves already there first.

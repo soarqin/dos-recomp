@@ -5,6 +5,8 @@ import shutil
 
 from common.replay import directory, replay
 
+FIRST_MAP = "3dddebac0490de88866146ee5e6ee4674bf16e963b5249494baaea3493048c7c"
+
 
 def copy_game(game, work):
     run = directory(work, "hio2-")
@@ -31,7 +33,7 @@ def check(exe, game, work):
     assert "rb VIS.EXE " in trace and "rb MP01.HMF " in trace
     for ms, expected in (
         (14200, "09cd4685d8a60cfb3a5b602d948930c7f759c6f4d5bedf3113f7076e31e87bc2"),
-        (17000, "3dddebac0490de88866146ee5e6ee4674bf16e963b5249494baaea3493048c7c"),
+        (17000, FIRST_MAP),
     ):
         assert hashlib.sha256((run / f"frame{ms}.raw").read_bytes()).hexdigest() == expected, ms
     return run

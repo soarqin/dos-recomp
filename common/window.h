@@ -1,10 +1,5 @@
 #include "display.h"
 
-static void queue_key(int code) {
-    if (last - first < 256)
-        keys[last++ & 255] = code;
-}
-
 static void mouse_buttons(int state) {
     for (int i = 0; i < 2; ++i) {
         if ((buttons ^ state) & (1 << i)) {
@@ -35,12 +30,10 @@ static void mouse_input(int x, int y, int state) {
     mouse_buttons(state);
 }
 
-static bool pressed[128], paused, touching;
+static bool paused, touching;
 static Uint64 touch_release, escape_release;
 static SDL_FingerID finger;
 static Uint64 previous, next_frame, touch_start;
-
-#include "scancode.h"
 
 // Last physical pointer position in frame pixels, independent of DOS units.
 static SDL_Point mouse_anchor;
@@ -101,6 +94,28 @@ static void point(float x, float y, Uint64 timestamp) {
 #endif
 }
 
+// Convert once per guest update, even with a high polling rate mouse. Never
+// move across an undelivered release (that would extend the drag).
+static void flush_motion(void) {
+    PointerSample sample;
+    if (take_motion(&sample))
+        point(sample.x, sample.y, sample.timestamp);
+}
+
+static void update_pointer(void) {
+    // A callback with IF clear cannot consume the press yet. Keep its
+    // coordinates and the following release together until it can run.
+    if (mouse_mask && !(cpu.flags & FLAG_IF))
+        return;
+    PointerSample sample;
+    if (!take_pointer(input_time(), &sample))
+        return;
+    // A click at the warp anchor must retain the exact DOS coordinates.
+    if (!warp_time || sample.timestamp)
+        point(sample.x, sample.y, sample.timestamp);
+    deliver(sample.buttons);
+}
+
 SDL_AppResult SDL_AppEvent(void *state, SDL_Event *e) {
     switch (e->type) {
     case SDL_EVENT_WINDOW_MOUSE_LEAVE:
@@ -119,48 +134,29 @@ SDL_AppResult SDL_AppEvent(void *state, SDL_Event *e) {
         break;
     case SDL_EVENT_WINDOW_FOCUS_LOST:
         reset_mouse_anchor();
-        for (int n = 0; n < 128; ++n)
-            if (pressed[n]) {
-                pressed[n] = false;
-                queue_key(n + 128);
-            }
-        if (escape_release) {
-            queue_key(129);
-            escape_release = 0;
-        }
+        release_keys();
+        release_pointer();
+        escape_release = 0;
         touching = false;
         touch_release = 0;
         deliver(0);
         break;
     case SDL_EVENT_KEY_DOWN:
-    case SDL_EVENT_KEY_UP: {
-        int code = scan_code(e->key.scancode);
-        if (code == 87 || (code == 28 && (e->key.mod & SDL_KMOD_ALT))) {
-            if (e->key.down && !e->key.repeat)
-                SDL_SetWindowFullscreen(window,
-                                        !(SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN));
+    case SDL_EVENT_KEY_UP:
 #ifdef BIOS_KEYBOARD
-        } else if (code && e->key.down && e->key.repeat) {
-            queue_key(code);
+        window_key(window, &e->key, true);
+#else
+        window_key(window, &e->key, false);
 #endif
-        } else if (code && pressed[code] != e->key.down) {
-            pressed[code] = e->key.down;
-            queue_key(code + (e->key.down ? 0 : 128));
-        }
         break;
-    }
     case SDL_EVENT_MOUSE_MOTION:
-        point(e->motion.x, e->motion.y, e->motion.timestamp);
+        pointer_motion(e->motion.x, e->motion.y, e->motion.timestamp);
         break;
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
-    case SDL_EVENT_MOUSE_BUTTON_UP: {
-        // INT 33h/04h may have repositioned the cursor since the last move.
-        int bit = e->button.button == SDL_BUTTON_LEFT    ? 1
-                  : e->button.button == SDL_BUTTON_RIGHT ? 2
-                                                         : 0;
-        deliver(e->button.down ? buttons | bit : buttons & ~bit);
+    case SDL_EVENT_MOUSE_BUTTON_UP:
+        window_button(&e->button);
+        update_pointer();
         break;
-    }
     case SDL_EVENT_FINGER_DOWN:
     case SDL_EVENT_FINGER_MOTION:
     case SDL_EVENT_FINGER_UP:
@@ -200,6 +196,12 @@ SDL_AppResult SDL_AppEvent(void *state, SDL_Event *e) {
     return SDL_APP_CONTINUE;
 }
 
+void dos_advance(unsigned ms) {
+    flush_motion();
+    for (unsigned i = 0; i < ms && !quit; ++i)
+        run_ms();
+}
+
 static void open_window(int scale) {
     window = dos_open_window(GAME_TITLE, SCREEN_WIDTH, SCREEN_HEIGHT, scale);
     if (!window)
@@ -234,11 +236,10 @@ SDL_AppResult SDL_AppIterate(void *state) {
     else if (ms > 50)
         ms = 50;
     previous = now;
-    for (unsigned i = 0; i < ms && !quit; ++i)
-        run_ms();
+    dos_advance((unsigned)ms);
     if (now >= next_frame) {
         int width, height;
-        const void *frame = render(&width, &height);
+        const void *frame = dos_render(&width, &height);
         if (!dos_present(frame, width, height))
             fail("Presentation failed: %s", SDL_GetError());
         next_frame = now + 16;

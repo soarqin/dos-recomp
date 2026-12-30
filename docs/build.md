@@ -32,7 +32,7 @@ $game = Read-Host "Original game directory"
 | `--package-assets` | Stage the selected game's resources for web and mobile. Combine with `--generate-only` to skip desktop compilation. |
 | `--debug` | Use a separate Debug build tree. Release is the default. |
 | `--test` | Run the port's short replay test. |
-| `--verify` | Check DOS file paths, display settings, audio ports and built-in MIDI instruments, then run the full game suite. Choose this or `--test`. |
+| `--verify` | Check DOS file paths, display settings, [live keyboard and mouse input](adding-a-game.md#check-keyboard-and-mouse-input), audio ports and built-in MIDI instruments, then run the full game suite. Choose this or `--test`. |
 | `--coverage` | Collect [guest block coverage](#guest-block-coverage). Requires `--verify` and excludes `--install`. |
 | `--install` | Copy the executable and runtime libraries into the game directory after any requested tests pass, replacing same-named files. Add the default `dosports.ini` if missing. |
 

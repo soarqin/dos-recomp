@@ -371,7 +371,7 @@ static void render_screen(void) {
     }
 }
 
-static const void *render(int *width, int *height) {
+const void *dos_render(int *width, int *height) {
 #ifdef DOS_PRELUDE
     if (prelude) {
         *width = SCREEN_WIDTH;

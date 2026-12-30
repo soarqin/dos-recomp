@@ -1,9 +1,10 @@
 """Cold starts, normal saves, extended battles and post-game menus."""
 
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from common.replay import replay
+from common.replay import replay, stage_binary
 from .routes import abilities, battles, menus, missions, outcomes
 from .saves import STATE, stages, validate, write_slot
 from .smoke import check as smoke, click, digest, events, load, menu, move, stage, title
@@ -28,6 +29,11 @@ def first_save(exe, game, work):
 def check(exe, game, work):
     smoke(exe, game, work)
     index, seed = first_save(exe, game, work)
+    live = stage(game, work, "live")
+    mouse = stage_binary(exe.with_name("nana2_mouse" + exe.suffix), live)
+    subprocess.run([mouse], cwd=live, check=True, timeout=60)
+    assert (live / "N2UNT0.DAT").read_bytes() == seed
+    print("Verified SDL clicks and list recentring against the first battle save")
     saves, maps = stages(game, seed)
     routes = [*menus(saves), *battles(saves), *abilities(saves), *missions(saves), *outcomes(saves)]
     expected = dict(line.split() for line in Path(__file__).with_name("frames.txt").read_text().splitlines())
